@@ -1,0 +1,42 @@
+# Guide for AI assistants (ChatGPT, Codex, Claude, etc.)
+
+This repository is the personal website of Dr. Jahwarhar Izuan Abdul Rashid ("Dr J"), served at https://jahwarhar.com by GitHub Pages from the `main` branch, root folder. Any commit to `main` goes live in about one minute. The owner writes in Bahasa Melayu; reply to him in Bahasa Melayu unless he writes in English.
+
+## Purpose of the site
+
+The home page is a professional profile for research collaboration, research consultation and MSc/PhD recruitment. Professional content comes first; science communication ("Dr J" on TikTok, essays) comes after it.
+
+## Structure
+
+| Path | What it is | Language |
+|---|---|---|
+| `index.html` | Home: profile, Work with me, Research 01 (biosensors) and 02 (gut microbiome & digital mental health), consultation, publications, grants, Join my lab, career, Beyond the lab | English |
+| `dr-j/index.html` | Dr J hub: TikTok videos, books, essays, tools, newsletter | Malay |
+| `catatan/` | Essays, one folder per essay; `catatan/index.html` is generated | Malay |
+| `research/index.html` | Redirect to `/` (old link). Do not add content here | — |
+| `assets/css/site.css` | All styles. Colour tokens in `:root` only | — |
+| `assets/js/site.js` | Menu, slider, metrics, videos, posts, publication filter, newsletter | — |
+| `assets/img/` | Images. `bs-*.svg` are biosensor illustrations | — |
+| `data/*.json` | Data read by `site.js` | — |
+| `scripts/` | `build.py` (essay index, RSS, sitemap), `update_data.py` (OpenAlex) | — |
+| `.github/workflows/kemaskini-data.yml` | Weekly OpenAlex update and build on push | — |
+
+## Rules
+
+1. Do not delete or rename `CNAME`, `.nojekyll`, `data/*.json` keys, element ids used by `site.js` (`video-list`, `post-list`, `pub-list`, `pub-more`, `pub-count`) or `data-metric` attributes.
+2. Keep paths relative. Pages set `data-base` on `<html>` (`.` at root, `..` one level down); keep it correct if you move a page.
+3. No build step, no frameworks, no external JavaScript libraries. Plain HTML, CSS and JS only.
+4. Facts must come from the owner or his publications. Do not invent figures, awards, job titles, equipment or results.
+5. New essay: copy an existing folder in `catatan/`, edit it, add an entry to `data/posts.json`, then run `python3 scripts/build.py`.
+6. Keep the teal theme and existing components (`.card`, `.svc`, `.path`, `.chip`, `.btn`, `.ticks`, `.apps`, `.evo`) instead of new ad-hoc styles.
+7. Check pages at phone width (390 px) as well as desktop before committing.
+8. Prefer a pull request or a separate branch for large changes; small text fixes can go straight to `main`.
+9. Before editing, pull the latest `main`: more than one assistant edits this repository.
+
+## Key facts (verified by the owner)
+
+- Senior Lecturer, Department of Chemistry & Biology, and Deputy Dean (Academic & Undergraduate), Centre for Defence Foundation Studies, UPNM.
+- Acting Deputy Director (Postgraduate & Research), Mar–Aug 2023. Head of Department, Jan 2025–Apr 2026. CENTROP Research Fellow since Nov 2023. 18th Malaysian MIF Fellow, Kyutech, Jul–Dec 2025.
+- 20 grants, 5 active, RM2,477,962. Supervision: 1 PhD and 3 MSc graduated; 1 PhD and 2 MSc ongoing.
+- UPNM Rising Star Award (lecturers, 2007–2017); Promising Academician Award, UKM 2018; 21+ expo awards; 2 patents, 3 copyrights, 3 book chapters; 57 verified peer reviews and 26 editor records (Web of Science).
+- Contact: jahwarhar@upnm.edu.my. ORCID 0000-0002-2071-4954.
