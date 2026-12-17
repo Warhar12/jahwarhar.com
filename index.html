@@ -70,7 +70,7 @@
       <div class="stack" style="flex:999 1 520px;gap:20px">
         <p class="eyebrow">Senior Lecturer &amp; Researcher · UPNM</p>
         <h1>Dr. Jahwarhar Izuan Abdul Rashid</h1>
-        <p class="role">Biosensor technology · Microbiology · Gut–brain biomarkers</p>
+        <p class="role">Electrochemical &amp; colorimetric biosensors · Gut microbiome · Digital mental health</p>
         <p class="lead">I lead research that turns biological signals into practical tools: nanomaterial biosensors for pathogens and chemical threats, microbial and fungal studies for defence assets, and gut microbiome and blood biomarkers for mental health.</p>
         <p class="muted" style="font-size:16px">Senior Lecturer, Department of Chemistry &amp; Biology · Deputy Dean (Academic &amp; Undergraduate)<br>Centre for Defence Foundation Studies, Universiti Pertahanan Nasional Malaysia (UPNM), Kuala Lumpur</p>
         <div class="row" style="gap:12px">
@@ -138,14 +138,60 @@
     </div>
   </section>
 
-  <section id="research" class="dark">
-    <div class="wrap section stack" style="gap:40px">
-      <div class="stack" style="gap:12px;max-width:720px"><h2 class="h2">Research themes</h2><p style="font-size:18px">Three connected themes: sensing the signal, finding the biomarker, and making sense of the data.</p></div>
-      <div class="grid">
-        <div class="card" style="background:var(--dark2);border-color:transparent;color:#fff"><h3>Electrochemical biosensing</h3><p style="color:#C9D6D9">AuNPs/rGO-modified screen-printed carbon electrodes, voltammetric signal processing and response-surface optimisation for point-of-care detection of pathogens, nerve agents and pesticides.</p></div>
-        <div class="card" style="background:var(--dark2);border-color:transparent;color:#fff"><h3>Gut–brain axis &amp; psychiatric biomarkers</h3><p style="color:#C9D6D9">16S rRNA microbiome profiling and serum biomarkers (ELISA) in bipolar and major depressive disorder, including glutamate-linked pathways.</p></div>
-        <div class="card" style="background:var(--dark2);border-color:transparent;color:#fff"><h3>AI-driven diagnostics</h3><p style="color:#C9D6D9">Machine-learning classification of healthy, bipolar and depressed states from microbiome and protein data, with MaAsLin2, PERMANOVA and ROC/AUC analysis in R and Python.</p></div>
+  <section id="research" style="border-top:1px solid var(--line)">
+    <div class="wrap section stack" style="gap:44px">
+      <div class="stack" style="gap:12px;max-width:780px">
+        <p class="eyebrow">Research · 01</p>
+        <h2 class="h2">Biosensors: electrochemical and colorimetric</h2>
+        <p style="font-size:18px;color:var(--ink2)">I specialise in two families of sensors. Electrochemical sensors read a target as a change in current or impedance at a nanomaterial-modified electrode; colorimetric sensors read it as a colour change, often from gold nanoparticles, that a camera can quantify. I build the sensing layer from silicon nanowires, gold nanoparticles, reduced graphene oxide and conducting polymers, and pair it with DNA probes, aptamers, enzymes or antibodies.</p>
       </div>
+
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+        <div class="svc" style="border:1px solid var(--line)"><span class="eyebrow">Electrochemical sensors</span><h3>Voltammetric, impedimetric &amp; DNA sensors</h3>
+          <ul class="ticks"><li>SiNWs/AuNPs electrodes for dengue virus DNA, from ITO to disposable screen-printed electrodes</li><li>AuNPs/rGO screen-printed sensor for pyocyanin, a biomarker of <em>Pseudomonas aeruginosa</em> infection</li><li>Non-enzymatic SiNWs sensor for uric acid</li><li>rGO immunosensor on screen-printed gold for cortisol, the stress hormone</li><li>Enzyme (phosphotriesterase) and aptamer sensors for organophosphates and DMMP, a sarin simulant</li></ul></div>
+        <div class="svc" style="border:1px solid var(--line)"><span class="eyebrow">Colorimetric sensors</span><h3>Nanoparticle assays read by image analysis</h3>
+          <ul class="ticks"><li>Gold-nanoparticle aptasensors for the pesticides acephate and malathion</li><li>Colorimetric aptasensor for methylphosphonic acid, a nerve-agent hydrolysis product</li><li>Digital image colorimetry for arsenic(III)</li><li>Paper-based assays quantified from a photo, for testing outside the lab</li></ul></div>
+      </div>
+
+      <div class="stack" style="gap:14px">
+        <p class="eyebrow" style="color:var(--muted)">What the sensors detect</p>
+        <div class="apps">
+          <div class="app"><b>Biological molecules</b><span>Uric acid · cortisol · DNA</span></div>
+          <div class="app"><b>Microbes</b><span>Dengue virus · <em>P. aeruginosa</em> (pyocyanin)</span></div>
+          <div class="app"><b>Nerve agents</b><span>Sarin simulant DMMP · hydrolysis products</span></div>
+          <div class="app"><b>Pesticides</b><span>Organophosphates · acephate · malathion</span></div>
+          <div class="app"><b>Heavy metals</b><span>Arsenic(III)</span></div>
+        </div>
+      </div>
+
+      <div class="stack" style="gap:18px">
+        <div class="stack" style="gap:6px;max-width:760px">
+          <h3 style="font-size:24px">From the lab bench to the smartphone</h3>
+          <p class="muted" style="font-size:16px">Over fifteen years the work has moved from bulky lab set-ups toward sensors that a technician, soldier or clinician can use on site.</p>
+        </div>
+        <div class="evo">
+          <figure><img src="assets/img/bs-1-bench.svg" alt="Benchtop electrochemical cell with three electrodes connected to a potentiostat" loading="lazy" width="320" height="220"><figcaption><small>1 · Benchtop</small><b>Batch electrochemical cells</b><span>Modified ITO and three-electrode cells to prove the sensing chemistry.</span></figcaption></figure>
+          <figure><img src="assets/img/bs-2-spe.svg" alt="Disposable screen-printed electrode with a drop of sample" loading="lazy" width="320" height="220"><figcaption><small>2 · Disposable</small><b>Screen-printed electrodes</b><span>Single-use SPCE and gold electrodes that need only a drop of sample.</span></figcaption></figure>
+          <figure><img src="assets/img/bs-3-colour.svg" alt="Gold nanoparticle tubes changing from red to blue" loading="lazy" width="320" height="220"><figcaption><small>3 · Colorimetric</small><b>Read by colour</b><span>Nanoparticle aptasensors where the result is visible by eye and measured from an image.</span></figcaption></figure>
+          <figure><img src="assets/img/bs-4-phone.svg" alt="Smartphone reading a paper-based sensor strip" loading="lazy" width="320" height="220"><figcaption><small>4 · Portable</small><b>Smartphone &amp; paper sensors</b><span>Paper-based tests and portable smart biosensors analysed on a phone.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research-gut" class="dark">
+    <div class="wrap section stack" style="gap:40px">
+      <div class="stack" style="gap:12px;max-width:780px">
+        <p class="eyebrow" style="color:var(--hi)">Research · 02</p>
+        <h2 class="h2">Gut microbiome &amp; digital mental health</h2>
+        <p style="font-size:18px">My second line of work asks whether the gut and the blood carry measurable signs of mental illness, and how to turn those signs into tools that clinicians can use.</p>
+      </div>
+      <div class="grid">
+        <div class="card" style="background:var(--dark2);border-color:transparent;color:#fff"><span class="eyebrow" style="color:var(--hi)">Gut–brain axis</span><h3>Microbiome in mood disorders</h3><p style="color:#C9D6D9">16S rRNA profiling of people with bipolar disorder and major depression, and how diet and lifestyle shape their gut microbiota.</p></div>
+        <div class="card" style="background:var(--dark2);border-color:transparent;color:#fff"><span class="eyebrow" style="color:var(--hi)">Blood biomarkers</span><h3>Neurotransmitters &amp; stress</h3><p style="color:#C9D6D9">Serum markers such as glutamate and other neurotransmitters measured by ELISA, linked to microbiome profiles, and cortisol sensing for occupational stress.</p></div>
+        <div class="card" style="background:var(--dark2);border-color:transparent;color:#fff"><span class="eyebrow" style="color:var(--hi)">AI &amp; digital health</span><h3>From data to decision support</h3><p style="color:#C9D6D9">Machine-learning classification of healthy, bipolar and depressed states from microbiome and protein data, built toward MindaDx, a biomarker-enabled platform for neuro-health assessment.</p></div>
+      </div>
+      <p style="font-size:15px">Where the two lines meet: the cortisol immunosensor brings my biosensor work to stress and mental-health monitoring.</p>
     </div>
   </section>
 
@@ -177,9 +223,8 @@
     </div>
     <div class="filters" role="group" aria-label="Filter by theme">
       <button class="filter" type="button" data-topic="all" aria-pressed="true">All</button>
-      <button class="filter" type="button" data-topic="biosensor" aria-pressed="false">Biosensors</button>
-      <button class="filter" type="button" data-topic="chemical" aria-pressed="false">Nerve agents &amp; pesticides</button>
-      <button class="filter" type="button" data-topic="gut-brain" aria-pressed="false">Gut–brain</button>
+      <button class="filter" type="button" data-topic="biosensor chemical" aria-pressed="false">Biosensors</button>
+      <button class="filter" type="button" data-topic="gut-brain" aria-pressed="false">Gut microbiome &amp; mental health</button>
       <button class="filter" type="button" data-topic="other" aria-pressed="false">Other</button>
     </div>
     <div id="pub-list">

@@ -18,11 +18,11 @@ def get(url):
 
 def topic(t):
     t = t.lower()
-    if any(k in t for k in ["gut", "bipolar", "depress"]):
+    if any(k in t for k in ["gut", "bipolar", "depress", "microbiom", "mental health"]):
         return "gut-brain"
     if any(k in t for k in ["organophosph", "nerve agent", "warfare", "malathion", "acephate", "methylphosphonic", "pesticide", "sarin"]):
         return "chemical"
-    if any(k in t for k in ["dengue", "dna", "pyocyanin", "pseudomonas", "cortisol", "uric", "sensor", "nanowire", "electrochem", "polypyrrole", "graphene", "aptamer"]):
+    if any(k in t for k in ["dengue", "dna", "pyocyanin", "pseudomonas", "cortisol", "uric", "sensor", "nanowire", "electrochem", "polypyrrole", "graphene", "aptamer", "colorimetr", "arsenic"]):
         return "biosensor"
     return "other"
 

@@ -124,7 +124,7 @@ async function getJSON(path) {
   const count = $('#pub-count');
   let topic = 'all', showAll = false;
   const render = () => {
-    const list = works.filter((w) => topic === 'all' || w.topic === topic);
+    const list = works.filter((w) => topic === 'all' || topic.split(' ').includes(w.topic));
     const shown = showAll ? list : list.slice(0, 8);
     box.innerHTML = shown.map((w) => {
       const link = w.doi ? `https://doi.org/${w.doi}` : `https://scholar.google.com/scholar?q=${encodeURIComponent(w.title)}`;
