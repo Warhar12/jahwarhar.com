@@ -6,8 +6,9 @@ Laman peribadi Dr. Jahwarhar Izuan Abdul Rashid (Dr J). Laman statik, dihoskan p
 
 | Fail / folder | Isi |
 |---|---|
-| `index.html` | Laman utama (hub Dr J, Bahasa Melayu) |
-| `research/index.html` | Profil akademik (English) |
+| `index.html` | Laman utama profesional (English): kolaborasi, konsultasi, penyeliaan |
+| `dr-j/index.html` | Hub Dr J (BM): TikTok, penulisan, alat |
+| `research/index.html` | Lencongan ke laman utama (pautan lama) |
 | `catatan/` | Catatan / artikel. Setiap catatan satu folder |
 | `data/videos.json` | Senarai video TikTok yang dipaparkan |
 | `data/posts.json` | Senarai catatan (juga menjana RSS & sitemap) |
@@ -30,17 +31,17 @@ Laman peribadi Dr. Jahwarhar Izuan Abdul Rashid (Dr J). Laman statik, dihoskan p
 4. Commit. Senarai catatan, RSS dan sitemap dijana semula secara automatik.
 
 ### Tukar gambar slideshow
-Muat naik gambar (lebar ±1600 piksel, format JPG/WebP) ke `assets/img/`, kemudian dalam `index.html` tukar `assets/img/slide-1.svg` kepada nama fail gambar baru. Tukar juga teks dalam `<figcaption>`.
+Muat naik gambar (lebar ±1600 piksel, format JPG/WebP) ke `assets/img/`, kemudian dalam `dr-j/index.html` tukar `../assets/img/slide-1.svg` kepada nama fail gambar baru. Tukar juga teks dalam `<figcaption>`.
 
 ### Gambar profil (laman research)
-Muat naik `assets/img/profile.jpg`, kemudian dalam `research/index.html` gantikan
+Muat naik `assets/img/profile.jpg`, kemudian dalam `index.html` gantikan
 `<span class="monogram" aria-hidden="true">JI</span>` dengan
 `<img src="../assets/img/profile.jpg" alt="Dr. Jahwarhar Izuan Abdul Rashid">`.
 
 ### Kemas kini angka
 - **Sitasi, h-index, publikasi**: automatik setiap Isnin dari OpenAlex.
 - Laman memaparkan angka Google Scholar secara lalai (`METRICS_DISPLAY: 'scholar'` dalam `assets/js/site.js`). Kemas kini `scholar_citations` dll. dalam `data/metrics.json` tiga bulan sekali, atau tukar kepada `'openalex'` untuk angka automatik sepenuhnya.
-- **TikTok, geran, penyeliaan**: edit `data/metrics.json` (dan teks dalam `research/index.html` untuk carta geran) bila berubah.
+- **TikTok, geran, penyeliaan**: edit `data/metrics.json` (dan teks dalam `index.html` untuk carta geran) bila berubah.
 
 ## Automasi (GitHub Actions)
 Fail `.github/workflows/kemaskini-data.yml`:

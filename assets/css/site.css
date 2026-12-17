@@ -242,3 +242,21 @@ img { max-width: 100%; display: block; }
   .bar-row .k { flex-basis: 100%; }
   .bar-row .v { flex: 0 0 auto; text-align: left; }
 }
+
+/* ---- laman utama profesional (EN) ---- */
+.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+.path { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.path .num { font-family: "Space Grotesk", sans-serif; font-size: 14px; font-weight: 700; color: var(--ac); letter-spacing: .06em; }
+.path h3 { font-size: 22px; }
+.path p { font-size: 15px; color: var(--ink2); line-height: 1.6; }
+.path a.go { margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px; }
+.ticks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.ticks li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.55; color: var(--ink2); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--ac); }
+.svc { background: #fff; border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.svc h3 { font-size: 21px; }
+.howto { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.howto li { list-style: none; counter-increment: s; background: rgba(255,255,255,.1); border-radius: 14px; padding: 18px 18px 18px 56px; position: relative; font-size: 15px; line-height: 1.5; color: var(--onac); }
+.howto li::before { content: counter(s); position: absolute; left: 16px; top: 16px; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--ac); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.howto b { color: #fff; display: block; margin-bottom: 2px; }
+.role { font-size: 20px; font-weight: 600; color: var(--ink); }
