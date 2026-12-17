@@ -1,20 +1,26 @@
 {
-  "_panduan": "Angka di jalur impak. 'citations', 'h_index', 'i10_index', 'works' dikemas kini automatik setiap minggu dari OpenAlex (jika auto=true). Angka lain kemas kini manual.",
-  "auto": true,
-  "source": "OpenAlex",
-  "updated": "2026-12-17",
-  "citations": 1353,
-  "h_index": 17,
-  "i10_index": 21,
-  "works": 42,
-  "scholar_citations": 1497,
-  "scholar_h_index": 17,
-  "scholar_i10_index": 23,
-  "tiktok_followers": "33.9K",
-  "tiktok_likes": "589K",
-  "grants_count": 20,
-  "grants_active": 5,
-  "grants_total_rm": 2477962,
-  "phd": { "graduated": 1, "ongoing": 1 },
-  "msc": { "graduated": 3, "ongoing": 2 }
+ "_panduan": "Angka di jalur impak. 'citations', 'h_index', 'i10_index', 'works' dikemas kini automatik setiap minggu dari OpenAlex (jika auto=true). Angka lain kemas kini manual.",
+ "auto": true,
+ "source": "OpenAlex",
+ "updated": "2026-12-17",
+ "citations": 1353,
+ "h_index": 17,
+ "i10_index": 21,
+ "works": 42,
+ "scholar_citations": 1497,
+ "scholar_h_index": 17,
+ "scholar_i10_index": 23,
+ "tiktok_followers": "33.9K",
+ "tiktok_likes": "589K",
+ "grants_count": 20,
+ "grants_active": 5,
+ "grants_total_rm": 2477962,
+ "phd": {
+  "graduated": 1,
+  "ongoing": 1
+ },
+ "msc": {
+  "graduated": 3,
+  "ongoing": 2
+ }
 }
