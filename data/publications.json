@@ -1,0 +1,311 @@
+{
+ "_panduan": "Senarai ini dikemas kini automatik setiap minggu dari OpenAlex (lihat .github/workflows/kemaskini-data.yml). Jangan risau jika anda edit manual — skrip hanya menggantikan senarai jika OpenAlex memulangkan sekurang-kurangnya 20 karya.",
+ "source": "Google Scholar (disemak manual)",
+ "updated": "2026-12-17",
+ "works": [
+  {
+   "year": 2026,
+   "title": "An immunosensor utilizing reduced graphene oxide as a potential sensing material for cortisol detection: optimized screen-printed gold electrode design for stress hormone monitoring",
+   "venue": "Zulfaqar Journal of Defence Science, Engineering & Technology 9(1)",
+   "doi": "",
+   "cites": 0,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2026,
+   "title": "Gut microbiota and its associations with lifestyle factors in bipolar and major depressive disorders: a preliminary analysis",
+   "venue": "Malaysian Journal of Medicine and Health Sciences 22(1)",
+   "doi": "10.47836/mjmhs.v22i1.1475",
+   "cites": 0,
+   "topic": "gut-brain"
+  },
+  {
+   "year": 2025,
+   "title": "Methodological insights into gut microbiome profiling: a comprehensive review with emphasis on bipolar disorder and major depressive disorder",
+   "venue": "Malaysian Journal of Medicine and Health Sciences 21(6)",
+   "doi": "10.47836/mjmhs.v21.i6.1359",
+   "cites": 1,
+   "topic": "gut-brain"
+  },
+  {
+   "year": 2025,
+   "title": "Portable detection of malathion: gold nanoparticle-based colorimetric aptasensor coupled with image analysis",
+   "venue": "Journal of Advanced Research in Micro and Nano Engineering 33(1), 33–51",
+   "doi": "10.37934/armne.33.1.3351",
+   "cites": 1,
+   "topic": "chemical"
+  },
+  {
+   "year": 2025,
+   "title": "Ultrasensitive non-enzymatic uric acid electrochemical sensor based on silicon nanowires (SiNWs) modified screen-printed carbon electrode (SPCE)",
+   "venue": "Journal of Advanced Research in Micro and Nano Engineering 34(1), 82–92",
+   "doi": "10.37934/armne.34.1.8292",
+   "cites": 0,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2025,
+   "title": "Engineering metal oxide nanofluids for enhanced heat transfer performance",
+   "venue": "Journal of Advanced Research in Fluid Mechanics and Thermal Sciences",
+   "doi": "",
+   "cites": 2,
+   "topic": "other"
+  },
+  {
+   "year": 2024,
+   "title": "Amidine containing compounds: antimicrobial activity and its potential in combating antimicrobial resistance",
+   "venue": "Heliyon 10(15)",
+   "doi": "10.1016/j.heliyon.2024.e32010",
+   "cites": 30,
+   "topic": "other"
+  },
+  {
+   "year": 2024,
+   "title": "Modern technology advances of Pseudomonas aeruginosa based biosensor approach",
+   "venue": "Biosensors and Bioelectronics: X 17, 100441",
+   "doi": "10.1016/j.biosx.2024.100441",
+   "cites": 14,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2024,
+   "title": "Response surface methodology for optimization of nitrocellulose preparation from nata de coco bacterial cellulose for propellant formulation",
+   "venue": "Heliyon 10(4)",
+   "doi": "",
+   "cites": 26,
+   "topic": "other"
+  },
+  {
+   "year": 2024,
+   "title": "Computational analysis of interactions between human and bovine proteins and organophosphorus pesticides",
+   "venue": "Malaysian Journal of Chemistry 26(6), 58–64",
+   "doi": "10.55373/mjchem.v26i6.58",
+   "cites": 0,
+   "topic": "chemical"
+  },
+  {
+   "year": 2023,
+   "title": "Strategies in the optimization of DNA hybridization conditions and its role in electrochemical detection of dengue virus (DENV) using response surface methodology (RSM)",
+   "venue": "RSC Advances 13(27), 18748–18759",
+   "doi": "10.1039/D3RA00216K",
+   "cites": 41,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2023,
+   "title": "A review on surface modification in the development of electrochemical biosensor for malathion",
+   "venue": "Biosensors and Bioelectronics: X 13, 100291",
+   "doi": "10.1016/j.biosx.2022.100291",
+   "cites": 38,
+   "topic": "chemical"
+  },
+  {
+   "year": 2023,
+   "title": "Identification of marine iron reducing bacteria (IRB) isolated from Pasir Panjang, Port Dickson, Negeri Sembilan and its antimicrobial activities",
+   "venue": "Zulfaqar Journal of Defence Science, Engineering & Technology",
+   "doi": "",
+   "cites": 0,
+   "topic": "other"
+  },
+  {
+   "year": 2021,
+   "title": "Strategies for the preparation of non-amplified and amplified genomic dengue gene samples for electrochemical DNA biosensing applications",
+   "venue": "RSC Advances 12(1), 1–10",
+   "doi": "10.1039/D1RA06753B",
+   "cites": 5,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2021,
+   "title": "A review on impedimetric and voltammetric analysis based on polypyrrole conducting polymers for electrochemical sensing applications",
+   "venue": "Polymers 13(16), 2728",
+   "doi": "10.3390/polym13162728",
+   "cites": 86,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2021,
+   "title": "Optimisation of a gold nanoparticle-based aptasensor integrated with image processing for the colorimetric detection of acephate using response surface methodology",
+   "venue": "RSC Advances 11(42), 25933–25942",
+   "doi": "10.1039/D1RA04318H",
+   "cites": 14,
+   "topic": "chemical"
+  },
+  {
+   "year": 2021,
+   "title": "An enzyme-based biosensor for the detection of organophosphate compounds using mutant phosphotriesterase immobilized onto reduced graphene oxide",
+   "venue": "Journal of Chemistry 2021, 2231089",
+   "doi": "10.1155/2021/2231089",
+   "cites": 20,
+   "topic": "chemical"
+  },
+  {
+   "year": 2021,
+   "title": "An electrochemical sensor based on gold nanoparticles-functionalized reduced graphene oxide screen printed electrode for the detection of pyocyanin biomarker in Pseudomonas aeruginosa infection",
+   "venue": "Materials Science and Engineering: C 120, 111625",
+   "doi": "10.1016/j.msec.2020.111625",
+   "cites": 74,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2021,
+   "title": "Effect of gold nanoparticles size on detection of methylphosphonic acid hydrolysis product of nerve agent",
+   "venue": "Research Journal of Chemistry and Environment",
+   "doi": "",
+   "cites": 0,
+   "topic": "chemical"
+  },
+  {
+   "year": 2020,
+   "title": "A review on analysis methods for nerve agent hydrolysis products",
+   "venue": "Forensic Toxicology 38(2), 297–313",
+   "doi": "10.1007/s11419-019-00513-x",
+   "cites": 42,
+   "topic": "chemical"
+  },
+  {
+   "year": 2020,
+   "title": "A review on colorimetric methods for determination of organophosphate pesticides using gold and silver nanoparticles",
+   "venue": "Microchimica Acta 187(2), 131",
+   "doi": "10.1007/s00604-019-3893-8",
+   "cites": 174,
+   "topic": "chemical"
+  },
+  {
+   "year": 2020,
+   "title": "Preparation and characterisation of polypyrrole-iron oxyhydroxide nanocomposite as sensing material",
+   "venue": "Advances in Materials Science and Engineering 2020, 8762969",
+   "doi": "10.1155/2020/8762969",
+   "cites": 16,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2020,
+   "title": "Image digitization of colorimetric detection of acephate based on its complexation with citrate-capped gold nanoparticles",
+   "venue": "Journal of Chemistry 2020, 8872048",
+   "doi": "10.1155/2020/8872048",
+   "cites": 3,
+   "topic": "chemical"
+  },
+  {
+   "year": 2020,
+   "title": "Effect of time and temperature on reduced graphene oxide (rGO) layer stability and cyclic voltammetric behaviour of modified screen-printed carbon electrode",
+   "venue": "Malaysian Journal of Analytical Sciences 24(5), 800–809",
+   "doi": "",
+   "cites": 6,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2020,
+   "title": "Chapter 1: Immobilisation strategies for biomolecules in sensor development",
+   "venue": "Biosensors and Chemical Sensors: A Practical Approach, 1–9",
+   "doi": "",
+   "cites": 0,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2020,
+   "title": "Chapter 2: Labelling strategies for electrochemical and optical biosensor",
+   "venue": "Biosensors and Chemical Sensors: A Practical Approach, 10–20",
+   "doi": "",
+   "cites": 0,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2019,
+   "title": "A review of current advances in the detection of organophosphorus chemical warfare agents based biosensor approaches",
+   "venue": "Sensing and Bio-Sensing Research 26, 100305",
+   "doi": "",
+   "cites": 98,
+   "topic": "chemical"
+  },
+  {
+   "year": 2019,
+   "title": "Recent advances techniques for detection of organophosphates: a review",
+   "venue": "Zulfaqar Journal of Defence Science, Engineering & Technology 2(2)",
+   "doi": "",
+   "cites": 8,
+   "topic": "chemical"
+  },
+  {
+   "year": 2018,
+   "title": "Laboratory diagnosis and potential application of nucleic acid biosensor approach for early detection of dengue virus infections",
+   "venue": "",
+   "doi": "",
+   "cites": 14,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2017,
+   "title": "The strategies of DNA immobilization and hybridization detection mechanism in the construction of electrochemical DNA sensor: a review",
+   "venue": "Sensing and Bio-Sensing Research 16, 19–31",
+   "doi": "",
+   "cites": 408,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2017,
+   "title": "Development of cortisol immunosensor based reduced graphene oxide (rGO) for future application in monitoring stress levels among military personnel",
+   "venue": "Defence S&T Technical Bulletin 10(2), 142–149",
+   "doi": "",
+   "cites": 8,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2016,
+   "title": "Surface modifications to boost sensitivities of electrochemical biosensors using gold nanoparticles/silicon nanowires and response surface methodology approach",
+   "venue": "Journal of Materials Science 51(2), 1083–1097",
+   "doi": "",
+   "cites": 39,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2015,
+   "title": "A novel disposable biosensor based on SiNWs/AuNPs modified-screen printed electrode for dengue virus DNA oligomer detection",
+   "venue": "IEEE Sensors Journal, 4420–4427",
+   "doi": "",
+   "cites": 60,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2014,
+   "title": "The utilization of SiNWs/AuNPs-modified indium tin oxide (ITO) in fabrication of electrochemical DNA sensor",
+   "venue": "Materials Science and Engineering: C 45, 270–276",
+   "doi": "",
+   "cites": 54,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2013,
+   "title": "The development of silicon nanowire as sensing material and its applications",
+   "venue": "Journal of Nanomaterials 2013, 328093",
+   "doi": "",
+   "cites": 103,
+   "topic": "biosensor"
+  },
+  {
+   "year": 2013,
+   "title": "Studies on extraction of mannanase enzyme by Aspergillus terreus SUK-1 from fermented palm kernel cake",
+   "venue": "Pakistan Journal of Biological Sciences 16(18), 933",
+   "doi": "",
+   "cites": 8,
+   "topic": "other"
+  },
+  {
+   "year": 2012,
+   "title": "Screening and optimization of medium composition for mannanase production by Aspergillus terreus SUK-1 in solid state fermentation using statistical experimental methods",
+   "venue": "Research Journal of Microbiology 7(5), 242",
+   "doi": "",
+   "cites": 17,
+   "topic": "other"
+  },
+  {
+   "year": 2011,
+   "title": "Optimization of temperature, moisture content and inoculum size in solid state fermentation to enhance mannanase production by Aspergillus terreus SUK-1 using RSM",
+   "venue": "Pakistan Journal of Biological Sciences 14(9), 533–539",
+   "doi": "",
+   "cites": 28,
+   "topic": "other"
+  }
+ ]
+}
