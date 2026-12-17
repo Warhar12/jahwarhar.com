@@ -271,3 +271,4 @@ img { max-width: 100%; display: block; }
 .evo small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ac); }
 .evo b { font-size: 17px; }
 .evo span { font-size: 14px; color: var(--ink2); line-height: 1.5; }
+@media (max-width: 600px) { .evo { grid-template-columns: 1fr 1fr; gap: 14px; } .evo b { font-size: 15px; } .evo span { font-size: 13px; } }
