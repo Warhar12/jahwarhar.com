@@ -10,10 +10,13 @@ The home page is a professional profile for research collaboration, research con
 
 | Path | What it is | Language |
 |---|---|---|
-| `index.html` | Home: profile, Work with me, Research 01 (biosensors) and 02 (gut microbiome & digital mental health), consultation, publications, grants, Join my lab, career, Beyond the lab | English |
+| `index.html` | Home: hero, metrics, Work with me summary, research overview, MindaDx teaser, About, Beyond the lab | English |
+| `research/` | Research 01 biosensors, 02 gut microbiome & mental health, defence applications, publications, grants | English |
+| `innovation/` | MindaDx (research stage), smartphone sensors, TropicShield, Warhar Lab, docking training | English |
+| `leadership/` | Deputy Dean role, MIF fellowship Japan, career timeline, service | English |
+| `work-with-me/` | Collaboration, consultation, talks, MSc/PhD supervision | English |
 | `dr-j/index.html` | Dr J hub: TikTok videos, books, essays, tools, newsletter | Malay |
 | `catatan/` | Essays, one folder per essay; `catatan/index.html` is generated | Malay |
-| `research/index.html` | Redirect to `/` (old link). Do not add content here | — |
 | `assets/css/site.css` | All styles. Colour tokens in `:root` only | — |
 | `assets/js/site.js` | Menu, slider, metrics, videos, posts, publication filter, newsletter | — |
 | `assets/img/` | Images. `bs-*.svg` are biosensor illustrations | — |

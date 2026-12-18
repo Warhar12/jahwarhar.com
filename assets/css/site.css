@@ -272,3 +272,19 @@ img { max-width: 100%; display: block; }
 .evo b { font-size: 17px; }
 .evo span { font-size: 14px; color: var(--ink2); line-height: 1.5; }
 @media (max-width: 600px) { .evo { grid-template-columns: 1fr 1fr; gap: 14px; } .evo b { font-size: 15px; } .evo span { font-size: 13px; } }
+
+/* ---- v2: menu semasa, aliran MindaDx ---- */
+.nav-links a[aria-current="page"] { color: var(--ac); }
+.flow { display: grid; grid-template-columns: 1fr 1fr auto 1.1fr auto 1fr; gap: 14px; align-items: stretch; }
+.flow-step { background: var(--tint); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 4px; }
+.flow-step small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ac); }
+.flow-step b { font-size: 17px; }
+.flow-step span { font-size: 14px; color: var(--ink2); line-height: 1.45; }
+.flow-key { background: var(--ac); }
+.flow-key small, .flow-key b, .flow-key span { color: #fff; }
+.flow-arrow { display: flex; align-items: center; font-size: 26px; color: var(--ac); font-weight: 700; }
+@media (max-width: 900px) { .flow { grid-template-columns: 1fr 1fr; } .flow-arrow { display: none; } .flow-key { grid-column: 1 / -1; } }
+.dark .tl-body small { color: var(--hi); }
+.dark .tl-body b { color: #fff; }
+.dark .tl-mark u { background: var(--dark3); }
+@media (max-width: 900px) { .flow > .flow-step:last-child { grid-column: 1 / -1; } }

@@ -68,7 +68,8 @@ async function getJSON(path) {
     grants_count: m.grants_count, grants_active: m.grants_active,
     grants_rm_m: 'RM' + (m.grants_total_rm / 1e6).toFixed(2) + 'M',
     grants_rm_j: 'RM' + (m.grants_total_rm / 1e6).toFixed(2) + 'J',
-    citations_source: useScholar ? 'Google Scholar' : 'OpenAlex'
+    citations_source: useScholar ? 'Google Scholar' : 'OpenAlex',
+    updated: (() => { try { return new Date(m.updated + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return m.updated; } })()
   };
   els.forEach((el) => {
     const k = el.dataset.metric, v = val[k];
