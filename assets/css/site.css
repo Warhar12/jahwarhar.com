@@ -310,3 +310,6 @@ img { max-width: 100%; display: block; }
 .gallery img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; }
 .gallery figcaption { font-size: 13px; color: #C9D6D9; }
 @media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; } .gallery img { height: 170px; } }
+.insilico-fig { margin: 0; background: #000; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.insilico-fig img { width: 100%; height: auto; border-radius: 8px; }
+.insilico-fig figcaption { font-size: 13px; color: #C9D6D9; }
