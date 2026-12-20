@@ -315,3 +315,6 @@ img { max-width: 100%; display: block; }
 .insilico-fig figcaption { font-size: 13px; color: #C9D6D9; }
 .flow-fig { margin: 0; background: #F2F7F6; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .flow-fig img { display: block; width: 100%; height: auto; }
+.hero-photo { flex: 1 1 320px; max-width: 420px; min-width: 0; border-radius: 18px; overflow: hidden; background: var(--slot); }
+.hero-photo img { display: block; width: 100%; height: 280px; object-fit: cover; }
+@media (max-width: 760px) { .hero-photo { max-width: 100%; } .hero-photo img { height: 200px; } }
