@@ -12,9 +12,10 @@ The home page is a professional profile for research collaboration, research con
 |---|---|---|
 | `index.html` | Home: hero, metrics, Work with me summary, research overview, MindaDx teaser, About, Beyond the lab | English |
 | `research/` | Research 01 biosensors, 02 gut microbiome & mental health, defence applications, publications, grants | English |
-| `innovation/` | MindaDx (research stage), smartphone sensors, TropicShield, Warhar Lab, docking training | English |
+| `innovation/` | Smartphone sensors, PseudoSens, TropicShield, Warhar Lab, docking training | English |
+| `ventures/` | MindaDx: flagship venture page for clinical, funding and industry partners | English |
 | `leadership/` | Deputy Dean role, MIF fellowship Japan, career timeline, service | English |
-| `work-with-me/` | Collaboration, consultation, talks, MSc/PhD supervision | English |
+| `work-with-me/` | Collaboration, consultation, talks, MSc/PhD supervision (nav label: Collaborate) | English |
 | `dr-j/index.html` | Dr J hub: TikTok videos, books, essays, tools, newsletter | Malay |
 | `catatan/` | Essays, one folder per essay; `catatan/index.html` is generated | Malay |
 | `assets/css/site.css` | All styles. Colour tokens in `:root` only | — |
