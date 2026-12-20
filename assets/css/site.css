@@ -313,3 +313,5 @@ img { max-width: 100%; display: block; }
 .insilico-fig { margin: 0; background: #000; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 .insilico-fig img { width: 100%; height: auto; border-radius: 8px; }
 .insilico-fig figcaption { font-size: 13px; color: #C9D6D9; }
+.flow-fig { margin: 0; background: #F2F7F6; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.flow-fig img { display: block; width: 100%; height: auto; }
