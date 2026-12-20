@@ -318,3 +318,5 @@ img { max-width: 100%; display: block; }
 .hero-photo { flex: 1 1 320px; max-width: 420px; min-width: 0; border-radius: 18px; overflow: hidden; background: var(--slot); }
 .hero-photo img { display: block; width: 100%; height: 280px; object-fit: cover; }
 @media (max-width: 760px) { .hero-photo { max-width: 100%; } .hero-photo img { height: 200px; } }
+.svc-for { font-size: 13px; color: var(--ac); font-weight: 600; margin-top: auto; padding-top: 6px; line-height: 1.5; }
+.note { font-size: 14px; color: var(--ink2); line-height: 1.6; max-width: 860px; border-left: 3px solid var(--line); padding-left: 16px; }
