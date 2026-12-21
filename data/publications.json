@@ -1,7 +1,7 @@
 {
  "_panduan": "Senarai ini dikemas kini automatik setiap minggu dari OpenAlex (lihat .github/workflows/kemaskini-data.yml). Jangan risau jika anda edit manual — skrip hanya menggantikan senarai jika OpenAlex memulangkan sekurang-kurangnya 20 karya.",
  "source": "OpenAlex (automatik)",
- "updated": "2026-12-17",
+ "updated": "2026-12-21",
  "works": [
   {
    "year": 2026,
@@ -272,7 +272,7 @@
    "title": "The strategies of DNA immobilization and hybridization detection mechanism in the construction of electrochemical DNA sensor: A review",
    "venue": "Sensing and Bio-Sensing Research",
    "doi": "10.1016/j.sbsr.2017.09.001",
-   "cites": 375,
+   "cites": 376,
    "topic": "biosensor"
   },
   {
@@ -312,7 +312,7 @@
    "title": "The Development of Silicon Nanowire as Sensing Material and Its Applications",
    "venue": "Journal of Nanomaterials",
    "doi": "10.1155/2013/328093",
-   "cites": 91,
+   "cites": 92,
    "topic": "biosensor"
   },
   {
