@@ -25,7 +25,7 @@
       // The real figure stays until the stat is on screen, so nobody ever reads a 0.
       M.inView(b, () => {
         b.style.minWidth = b.offsetWidth + 'px';
-        try { M.animate(0, target, { duration: 1.4, ease: [0.16, 1, 0.3, 1], onUpdate: v => { b.textContent = fmt(v); }, onComplete: () => { b.textContent = raw; } }); }
+        try { M.animate(0, target, { duration: 1.4, ease: [0.16, 1, 0.3, 1], onUpdate: v => { b.textContent = fmt(Math.min(target, Math.max(0, v))); }, onComplete: () => { b.textContent = raw; } }); }
         catch (e) { b.textContent = raw; }
         setTimeout(() => { b.textContent = raw; }, 1800);
       }, { amount: 0.3 });
