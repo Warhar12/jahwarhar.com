@@ -158,7 +158,7 @@ window.__metrics = (async () => {
         // Belum ada akaun Kit: hantar permintaan langganan terus ke e-mel Dr J supaya tiada yang hilang.
         const subj = encodeURIComponent(EN ? 'Subscribe to Surat Dr J' : 'Langgan Surat Dr J');
         const body = encodeURIComponent((EN ? 'Please add this address to Surat Dr J: ' : 'Sila masukkan e-mel ini ke senarai Surat Dr J: ') + email);
-        window.location.href = `mailto:jahwarhar@upnm.edu.my?subject=${subj}&body=${body}`;
+        window.location.href = `mailto:jahwarhar@upnm.edu.my?cc=jahwarharizuan%40gmail.com&subject=${subj}&body=${body}`;
         say(EN ? 'Your email app will open. Press Send to finish subscribing.' : 'Aplikasi e-mel anda akan dibuka. Tekan Hantar untuk melengkapkan langganan.');
         return;
       }

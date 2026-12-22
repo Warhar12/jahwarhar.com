@@ -452,3 +452,5 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 @media (max-width: 860px) { .brand img { height: 28px; } }
 
 .mdx-logo { display: block; width: auto; max-width: 100%; }
+.bio-text p { font-size: 17px; line-height: 1.7; color: var(--ink2); }
+.bio-text p b { color: var(--ink); }

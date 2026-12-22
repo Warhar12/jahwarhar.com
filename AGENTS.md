@@ -14,9 +14,10 @@ The home page is a professional profile for research collaboration, research con
 | `research/` | Research 01 biosensors, 02 gut microbiome & mental health, defence applications, publications, grants | English |
 | `innovation/` | MindaDx, smartphone sensors, PseudoSens, TropicShield, docking training | English |
 | `industry/` | What Dr J offers industry: sectors (illustrations in `assets/img/industry/`), engagement models, process | English |
-| `ventures/` | MindaDx: flagship venture page for clinical, funding and industry partners | English |
-| `leadership/` | Deputy Dean role, MIF fellowship Japan, career timeline, service | English |
-| `work-with-me/` | Collaboration, consultation, talks, MSc/PhD supervision (nav label: Collaborate) | English |
+| `ventures/` | Opportunities (nav label): MindaDx flagship venture page for clinical, funding and industry partners | English |
+| `leadership/` | Career journey (nav label: Career Journey): long biodata, career timeline, Deputy Dean role, MIF fellowship Japan, service | English |
+| `work-with-me/` | For industry & academia (nav label: Industry & Academia): collaboration, microbiology and digital-biology ideas, instruments, consultation, talks | English |
+| `students/` | Student opportunities (nav label: Students): open MSc/PhD projects and how to apply | English |
 | `dr-j/index.html` | Dr J hub: TikTok videos, books, essays, tools, newsletter | Malay |
 | `dr-j/en/index.html` | English version of the Dr J hub (same layout; keep both in step; `lang` switch in the nav) | English |
 | `catatan/` | Essays, one folder per essay; `catatan/index.html` is generated | Malay |
@@ -53,3 +54,5 @@ The home page is a professional profile for research collaboration, research con
 - Digital biology is the owner's newest field (AI on biological data, in silico design, smartphone health tools); MindaDx Wellness is its flagship. See Home research area 04 and work-with-me #digital-bio.
 - CV PDF: assets/docs/Jahwarhar-Izuan-CV.pdf, built by `python3 scripts/make_cv.py assets/docs/Jahwarhar-Izuan-CV.pdf` (needs reportlab). Update the script, not the PDF, and keep it in step with the site. No mobile number in the CV.
 - Brand (22 Dec 2026): header logo assets/img/brand/jahwarhar-logo.png (exact crop of the approved master PNG; do not redraw), favicon = JI monogram isolated from it (favicon.ico, assets/img/brand/icon-*.png). Palette: teal #087E83, ivory #F2EDE3, charcoal #292929; use sparingly, no gold accents.
+
+- Nav order (owner's flow, 22 Dec 2026): Home, My Research, Industry & Academia, Opportunities, Students, Innovation, Career Journey, Social Media, Contact. Every mailto to jahwarhar@upnm.edu.my carries cc=jahwarharizuan@gmail.com (owner asked).
