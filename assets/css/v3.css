@@ -117,3 +117,6 @@ h3 { font-weight: 500; }
   .reveal { filter: none; } .v3-marquee .affil-list { animation: none; flex-wrap: wrap; width: auto; } .cta-box::before { animation: none; }
 }
 .v3-word { display: inline-block; will-change: transform, opacity, filter; }
+
+/* old per-card label colours (amber, indigo) fold into the single teal accent */
+.eyebrow[style*="#B45309"], .eyebrow[style*="#4338CA"] { color: var(--ac) !important; }
