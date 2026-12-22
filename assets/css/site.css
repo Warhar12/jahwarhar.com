@@ -443,3 +443,7 @@ a.hl-item:hover .hl-text { color: var(--ac); }
   .steps-line::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
   .steps-line li { padding: 0 0 0 30px; }
 }
+
+.flow-img { display: block; width: 100%; aspect-ratio: 200 / 130; height: auto; border-radius: 10px; margin-bottom: 10px; }
+.flow-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.flow-imgs .flow-img { margin-bottom: 0; }
