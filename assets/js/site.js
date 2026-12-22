@@ -13,6 +13,7 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const base = document.documentElement.dataset.base || '';
+const EN = (document.documentElement.lang || '').startsWith('en');
 async function getJSON(path) {
   try { const r = await fetch(base + path, { cache: 'no-cache' }); if (!r.ok) throw 0; return await r.json(); }
   catch (e) { return null; }
@@ -90,9 +91,9 @@ async function getJSON(path) {
     const id = (v.url.match(/video\/(\d+)/) || [])[1];
     return `<article class="video lift">
       <div class="video-frame" data-id="${esc(id)}">
-        <button class="video-play" type="button" aria-label="Main video: ${esc(v.title)}">${play}<span>Main di sini</span></button>
+        <button class="video-play" type="button" aria-label="${EN ? 'Play video' : 'Main video'}: ${esc(v.title)}">${play}<span>${EN ? 'Play here' : 'Main di sini'}</span></button>
       </div>
-      <div class="video-meta"><b>${esc(v.title)}</b><span>${esc(v.views)} tontonan · <a href="${esc(v.url)}" style="color:#C9D6D9" target="_blank" rel="noopener">buka di TikTok</a></span></div>
+      <div class="video-meta"><b>${esc(v.title)}</b><span>${esc(v.views)} ${EN ? 'views' : 'tontonan'} · <a href="${esc(v.url)}" style="color:#C9D6D9" target="_blank" rel="noopener">${EN ? 'open on TikTok' : 'buka di TikTok'}</a></span></div>
     </article>`;
   }).join('');
   $$('.video-frame', box).forEach((f) => {
@@ -110,7 +111,7 @@ async function getJSON(path) {
   const data = await getJSON('/data/posts.json');
   if (!data) return;
   const n = parseInt(box.dataset.count || '99', 10);
-  const fmt = (d) => { try { return new Date(d + 'T00:00:00').toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } };
+  const fmt = (d) => { try { return new Date(d + 'T00:00:00').toLocaleDateString(EN ? 'en-GB' : 'ms-MY', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } };
   box.innerHTML = data.posts.slice(0, n).map((p) => `<a class="post-row" href="${base}${esc(p.url)}">
       <span class="tag">${esc(p.tag)}</span><span class="title">${esc(p.title)}</span><span class="date">${esc(fmt(p.date))}</span></a>`).join('');
 })();
@@ -133,7 +134,7 @@ async function getJSON(path) {
       return `<div class="pub"><span class="pub-year">${w.year}</span><div class="pub-body"><b>${esc(w.title)}</b>
         <span><em>${esc(w.venue || '')}</em>${cites} · <a href="${link}" target="_blank" rel="noopener">${w.doi ? 'DOI' : 'Find'}</a></span></div></div>`;
     }).join('');
-    if (count) count.textContent = `${list.length} works`;
+    if (count) count.textContent = `${list.length} listed here`;
     const more = $('#pub-more');
     if (more) { more.hidden = list.length <= 8; more.textContent = showAll ? 'Show fewer' : `Show all ${list.length}`; }
   };
@@ -153,14 +154,21 @@ async function getJSON(path) {
       e.preventDefault();
       const msg = $('.form-msg', form), email = $('input[type=email]', form).value.trim();
       const say = (t) => { if (msg) { msg.textContent = t; msg.hidden = false; } };
-      if (!CONFIG.KIT_FORM_ID) { say('Terima kasih! Surat Dr J akan dilancarkan tidak lama lagi.'); return; }
+      if (!CONFIG.KIT_FORM_ID) {
+        // Belum ada akaun Kit: hantar permintaan langganan terus ke e-mel Dr J supaya tiada yang hilang.
+        const subj = encodeURIComponent(EN ? 'Subscribe to Surat Dr J' : 'Langgan Surat Dr J');
+        const body = encodeURIComponent((EN ? 'Please add this address to Surat Dr J: ' : 'Sila masukkan e-mel ini ke senarai Surat Dr J: ') + email);
+        window.location.href = `mailto:jahwarhar@upnm.edu.my?subject=${subj}&body=${body}`;
+        say(EN ? 'Your email app will open. Press Send to finish subscribing.' : 'Aplikasi e-mel anda akan dibuka. Tekan Hantar untuk melengkapkan langganan.');
+        return;
+      }
       try {
         const r = await fetch(`https://app.kit.com/forms/${CONFIG.KIT_FORM_ID}/subscriptions`, {
           method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams({ email_address: email })
         });
-        say(r.ok ? 'Terima kasih! Sila semak e-mel anda untuk mengesahkan langganan.' : 'Maaf, ada masalah. Cuba lagi sebentar.');
+        say(r.ok ? (EN ? 'Thank you! Please check your email to confirm.' : 'Terima kasih! Sila semak e-mel anda untuk mengesahkan langganan.') : (EN ? 'Sorry, something went wrong. Please try again.' : 'Maaf, ada masalah. Cuba lagi sebentar.'));
         if (r.ok) form.reset();
-      } catch (err) { say('Maaf, ada masalah sambungan. Cuba lagi sebentar.'); }
+      } catch (err) { say(EN ? 'Sorry, connection problem. Please try again.' : 'Maaf, ada masalah sambungan. Cuba lagi sebentar.'); }
     });
   });
 })();

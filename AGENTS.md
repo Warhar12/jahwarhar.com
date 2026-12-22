@@ -17,6 +17,7 @@ The home page is a professional profile for research collaboration, research con
 | `leadership/` | Deputy Dean role, MIF fellowship Japan, career timeline, service | English |
 | `work-with-me/` | Collaboration, consultation, talks, MSc/PhD supervision (nav label: Collaborate) | English |
 | `dr-j/index.html` | Dr J hub: TikTok videos, books, essays, tools, newsletter | Malay |
+| `dr-j/en/index.html` | English version of the Dr J hub (same layout; keep both in step; `lang` switch in the nav) | English |
 | `catatan/` | Essays, one folder per essay; `catatan/index.html` is generated | Malay |
 | `assets/css/site.css` | All styles. Colour tokens in `:root` only | — |
 | `assets/js/site.js` | Menu, slider, metrics, videos, posts, publication filter, newsletter | — |
