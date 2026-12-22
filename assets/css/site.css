@@ -445,5 +445,5 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 }
 
 .flow-img { display: block; width: 100%; aspect-ratio: 200 / 130; height: auto; border-radius: 10px; margin-bottom: 10px; }
-.flow-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.flow-imgs { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
 .flow-imgs .flow-img { margin-bottom: 0; }
