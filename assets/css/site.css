@@ -450,3 +450,5 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 .brand { display: inline-flex; align-items: center; line-height: 0; }
 .brand img { display: block; height: 34px; width: auto; }
 @media (max-width: 860px) { .brand img { height: 28px; } }
+
+.mdx-logo { display: block; width: auto; max-width: 100%; }
