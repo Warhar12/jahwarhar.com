@@ -405,6 +405,8 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 .chip-c5 { background: var(--c5b); color: var(--c5); border-color: transparent; }
 .r-hero { background: radial-gradient(700px 360px at 92% 0%, rgba(94,234,212,.24), transparent 62%), radial-gradient(520px 300px at 70% 100%, rgba(251,191,36,.14), transparent 60%), radial-gradient(600px 340px at 0% 100%, rgba(99,102,241,.08), transparent 60%), var(--tint); }
 .sectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.sectors-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.sector .ticks li { font-size: 14.5px; }
 .sector { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .sector img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .sector h3 { font-size: 19px; }
