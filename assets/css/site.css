@@ -418,3 +418,8 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 .process b { font-size: 17px; }
 .process span { font-size: 14px; color: var(--ink2); line-height: 1.5; }
 @media (min-width: 861px) and (max-width: 1360px) { .nav-links { gap: 4px 16px; } }
+
+/* ---- v5: slaid foto di hero Home ---- */
+.hero-slider { flex: 1 1 420px; max-width: 540px; min-width: 0; }
+.hero-slider .slider { box-shadow: 0 24px 48px rgba(19,33,43,.14); }
+@media (max-width: 860px) { .hero-slider { max-width: 100%; } }
