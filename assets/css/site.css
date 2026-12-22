@@ -425,3 +425,21 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 .hero-slider { flex: 1 1 420px; max-width: 540px; min-width: 0; }
 .hero-slider .slider { box-shadow: 0 24px 48px rgba(19,33,43,.14); }
 @media (max-width: 860px) { .hero-slider { max-width: 100%; } }
+
+.quals { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.qual { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c1); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+.qual:nth-child(2) { border-top-color: var(--c2); } .qual:nth-child(3) { border-top-color: var(--c4); }
+.qual-yr { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 22px; color: var(--ink); }
+.qual b { font-size: 16px; } .qual span:last-child { font-size: 14px; color: var(--muted); }
+.steps-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+.steps-line::before { content: ""; position: absolute; left: 8px; right: 8px; top: 7px; height: 2px; background: var(--line); }
+.steps-line li { position: relative; padding: 24px 12px 0 0; display: flex; flex-direction: column; gap: 2px; }
+.steps-line li::before { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--c1); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+.steps-line li:nth-child(2)::before { background: var(--c2); } .steps-line li:nth-child(3)::before { background: var(--c3); } .steps-line li:nth-child(4)::before { background: var(--c4); } .steps-line li:nth-child(5)::before { background: var(--c5); }
+.steps-line small { font-size: 13px; font-weight: 700; color: var(--ac); }
+.steps-line b { font-size: 15px; line-height: 1.35; } .steps-line span { font-size: 13.5px; color: var(--muted); }
+@media (max-width: 760px) {
+  .steps-line { grid-template-columns: 1fr; gap: 14px; }
+  .steps-line::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+  .steps-line li { padding: 0 0 0 30px; }
+}
