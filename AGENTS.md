@@ -52,3 +52,4 @@ The home page is a professional profile for research collaboration, research con
 - MSc/PhD supervision fields: microbiology, biology, biosensors, gut–brain biomarkers and related sciences.
 - Digital biology is the owner's newest field (AI on biological data, in silico design, smartphone health tools); MindaDx Wellness is its flagship. See Home research area 04 and work-with-me #digital-bio.
 - CV PDF: assets/docs/Jahwarhar-Izuan-CV.pdf, built by `python3 scripts/make_cv.py assets/docs/Jahwarhar-Izuan-CV.pdf` (needs reportlab). Update the script, not the PDF, and keep it in step with the site. No mobile number in the CV.
+- Brand (22 Dec 2026): header logo assets/img/brand/jahwarhar-logo.png (exact crop of the approved master PNG; do not redraw), favicon = JI monogram isolated from it (favicon.ico, assets/img/brand/icon-*.png). Palette: teal #087E83, ivory #F2EDE3, charcoal #292929; use sparingly, no gold accents.
