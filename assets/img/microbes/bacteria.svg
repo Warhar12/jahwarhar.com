@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Bacteria"><rect width="320" height="200" fill="#CCFBF1"/>
+<circle cx="270" cy="34" r="46" fill="#99F6E4"/><circle cx="40" cy="180" r="44" fill="#A7F3D0"/>
+<g stroke="#0F766E" stroke-width="3" fill="none" stroke-linecap="round"><path d="M62 96c-14-6-22 4-34-2"/><path d="M62 112c-12 4-16 16-30 14"/><path d="M178 80c6-12 18-14 22-28"/><path d="M196 92c12-6 24 0 34-8"/></g>
+<rect x="58" y="82" width="140" height="44" rx="22" fill="#14B8A6" stroke="#0F766E" stroke-width="4" transform="rotate(-8 128 104)"/>
+<g fill="#CCFBF1" opacity=".8"><circle cx="100" cy="104" r="6"/><circle cx="128" cy="98" r="4"/><circle cx="152" cy="100" r="7"/></g>
+<rect x="196" y="116" width="80" height="30" rx="15" fill="#F59E0B" stroke="#B45309" stroke-width="4" transform="rotate(18 236 131)"/>
+<g fill="#6366F1" stroke="#3730A3" stroke-width="3"><circle cx="96" cy="160" r="12"/><circle cx="120" cy="164" r="12"/><circle cx="144" cy="160" r="12"/><circle cx="168" cy="164" r="12"/></g>
+<g fill="#F43F5E"><circle cx="232" cy="64" r="9"/><circle cx="252" cy="78" r="9"/><circle cx="244" cy="98" r="9"/></g></svg>
