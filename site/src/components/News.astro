@@ -1,0 +1,16 @@
+---
+// "Recent highlights" on Home, built from public/data/news.json (newest first, top 6 shown).
+import { u } from '../lib/url.js';
+import data from '../../public/data/news.json';
+const { count = 6 } = Astro.props;
+const href = (l) => (!l ? null : /^https?:/.test(l) ? l : u(l));
+const parts = (t) => t.split('*').map((x, i) => ({ x, em: i % 2 === 1 }));
+---
+<div class="hl">
+  {data.news.slice(0, count).map((n) => {
+    const Tag = href(n.link) ? 'a' : 'div';
+    return (
+      <Tag class="hl-item" href={href(n.link)}><span class="hl-date">{n.date}</span><span class="hl-tag">{n.tag}</span><span class="hl-text">{parts(n.text).map((p) => (p.em ? <em>{p.x}</em> : p.x))}</span></Tag>
+    );
+  })}
+</div>

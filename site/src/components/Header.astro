@@ -1,0 +1,35 @@
+---
+// The menu, written once for every page. To add or rename a tab, edit the list below.
+import { u } from '../lib/url.js';
+const { current = '', langSwitch = null, lang = 'en', contactHref = '#contact' } = Astro.props;
+const tabs = [
+  { key: 'home', href: '', label: 'Home' },
+  { key: 'research', href: 'research/', label: 'My Research' },
+  { key: 'work-with-me', href: 'work-with-me/', long: 'Industry & Academia', short: 'Collaborate' },
+  { key: 'ventures', href: 'ventures/', label: 'Joint Ventures' },
+  { key: 'students', href: 'students/', long: 'Student Opportunities', short: 'Students' },
+  { key: 'innovation', href: 'innovation/', label: 'Innovation' },
+  { key: 'leadership', href: 'leadership/', label: 'Career Journey' },
+  { key: 'dr-j', href: 'dr-j/', label: 'Social Media' },
+];
+const menuLabel = lang === 'ms' ? 'Buka menu' : 'Open menu';
+---
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href={u()} aria-label="Jahwarhar"><img src={u('assets/img/brand/jahwarhar-logo.png')} alt="Jahwarhar" width="730" height="144"></a>
+    <div class="nav-links" id="menu">
+      {tabs.map((t) => (
+        <a href={u(t.href)} aria-current={t.key === current ? 'page' : undefined}>
+          {t.long ? <Fragment><span class="long">{t.long}</span><span class="short">{t.short}</span></Fragment> : t.label}
+        </a>
+      ))}
+      <a href={contactHref}>Contact</a>
+    </div>
+    <div class="nav-tools">
+      {langSwitch && (
+        <a class="lang" href={u(langSwitch.href)} hreflang={langSwitch.lang} lang={langSwitch.lang} aria-label={langSwitch.aria}><span class="long">{langSwitch.long}</span><span class="short">{langSwitch.short}</span></a>
+      )}
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label={menuLabel}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </nav>
+</header>

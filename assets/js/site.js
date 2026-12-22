@@ -19,28 +19,6 @@ async function getJSON(path) {
   catch (e) { return null; }
 }
 
-/* ---------- pratonton reka bentuk v3: buka dengan ?design=v3, kembali dengan ?design=old ---------- */
-(() => {
-  try {
-    const q = new URLSearchParams(location.search).get('design');
-    if (q === 'v3') sessionStorage.setItem('jw-design', 'v3');
-    if (q === 'old') sessionStorage.removeItem('jw-design');
-    if (sessionStorage.getItem('jw-design') !== 'v3') return;
-  } catch (e) { return; }
-  const me = document.currentScript || document.querySelector('script[src*="js/site.js"]');
-  const root = me.src.replace(/js\/site\.js.*$/, '');
-  const add = (tag, attrs) => { const el = document.createElement(tag); Object.assign(el, attrs); (tag === 'script' ? document.body : document.head).appendChild(el); return el; };
-  add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap' });
-  add('link', { rel: 'stylesheet', href: root + 'css/v3.css?v=5' });
-  const mot = add('script', { src: root + 'vendor/motion-15.0.3.js' });
-  mot.onload = () => add('script', { src: root + 'js/v3.js?v=3' });
-  document.documentElement.classList.add('v3');
-  const tag = document.createElement('a');
-  tag.href = '?design=old'; tag.textContent = 'Preview: new design · back to current';
-  tag.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:80;background:#1F2328;color:#F7F4EE;font:500 12px/1 "IBM Plex Mono",monospace;padding:9px 12px;border-radius:999px;text-decoration:none';
-  document.body.appendChild(tag);
-})();
-
 /* ---------- menu telefon ---------- */
 (() => {
   const btn = $('.menu-btn'), links = $('.nav-links');

@@ -66,3 +66,10 @@ The home page is a professional profile for research collaboration, research con
 ## Home hero & gallery (22 Dec 2026, J approved)
 - Hero right side is a colour studio portrait (.hero-portrait, portrait-studio.jpg); the old photo slideshow was removed (site.js slider code is guarded, harmless).
 - #moments: "Moments from my work" grayscale gallery (.bw-grid/.bw-item), colour on hover or on scroll on touch screens. Every other Home section unchanged.
+
+## Astro (sejak 22 Dis 2026)
+- Sumber laman dalam `site/` (Astro 7.5). Akar repo = hasil binaan, ditulis semula oleh `.github/workflows/bina-laman.yml` (push ke site/**, Isnin 01:17 UTC dengan kemas kini OpenAlex, atau manual). Jangan edit fail di akar terus.
+- Pautan dalaman guna `u()` dari `site/src/lib/url.js`. Menu: Header.astro; footer: Footer.astro (pro, drj-ms, drj-en, simple); data: site/public/data/*.json (news.json, projects.json baharu).
+- Reka bentuk v3 (Fraunces, IBM Plex Mono, teal, Motion) sentiasa aktif; tiada lagi ?design=v3.
+- Laman statik lama: cabang `static-site` (aeb1ff16). Cabang `astro` ialah sejarah pembinaan; tidak digunakan lagi.
+- Pratonton: `PREVIEW=1 npm run build` membina ke base /astro-preview/ dengan noindex.

@@ -1,58 +1,36 @@
 # jahwarhar.com
 
-Laman peribadi Dr. Jahwarhar Izuan Abdul Rashid (Dr J). Laman statik, dihoskan percuma di GitHub Pages, domain di Cloudflare.
+Laman peribadi Dr. Jahwarhar Izuan Abdul Rashid (Dr J), dibina dengan [Astro](https://astro.build) dan dihoskan di GitHub Pages.
 
-## Struktur
+**Edit hanya dalam folder `site/`.** Fail di luar folder itu (index.html, assets/, research/ dan lain-lain) ialah hasil binaan, dan ditulis semula secara automatik setiap kali anda simpan perubahan dalam `site/`. Laman dikemas kini dalam kira-kira 2 hingga 3 minit.
 
-| Fail / folder | Isi |
+## Di mana nak edit apa
+
+| Nak ubah | Edit fail ini |
 |---|---|
-| `index.html` | Laman utama profesional (English): kolaborasi, konsultasi, penyeliaan |
-| `dr-j/index.html` | Hub Dr J (BM): TikTok, penulisan, alat |
-| `research/index.html` | Lencongan ke laman utama (pautan lama) |
-| `catatan/` | Catatan / artikel. Setiap catatan satu folder |
-| `data/videos.json` | Senarai video TikTok yang dipaparkan |
-| `data/posts.json` | Senarai catatan (juga menjana RSS & sitemap) |
-| `data/metrics.json` | Angka impak (sitasi, geran, TikTok) |
-| `data/publications.json` | Senarai publikasi (dikemas kini automatik) |
-| `assets/` | CSS, JavaScript, gambar |
-| `scripts/` | Skrip automasi (jangan edit kecuali perlu) |
+| Menu (nama tab, susunan) | `site/src/components/Header.astro` |
+| Footer (e-mel, alamat, pautan) | `site/src/components/Footer.astro` |
+| Tag `<head>`, fon, skrip | `site/src/layouts/Layout.astro` |
+| Teks sesuatu halaman | `site/src/pages/<nama-halaman>/index.astro` (Home: `site/src/pages/index.astro`) |
+| Berita terkini di Home | `site/public/data/news.json` |
+| Projek MSc/PhD | `site/public/data/projects.json` |
+| Soal jawab Ask Dr J | `site/public/data/ask-dr-j.json` |
+| Catatan (senarai, RSS, sitemap) | `site/public/data/posts.json` |
+| Angka impak (geran, TikTok) | `site/public/data/metrics.json` |
+| Senarai publikasi | `site/public/data/publications.json` (dikemas kini automatik setiap Isnin) |
+| Gambar, CSS, skrip | `site/public/assets/` |
+| Reka bentuk | `site/public/assets/css/site.css` dan `site/public/assets/css/v3.css` |
 
-## Kerja harian (semuanya boleh dibuat terus di github.com)
+## Cuba di komputer sendiri (pilihan)
 
-### Tambah video TikTok
-1. Buka `data/videos.json`, tekan ikon pensel (Edit).
-2. Salin satu blok `{ "url": ..., "title": ..., "views": ... }`, tampal di bahagian atas senarai, tukar pautan dan tajuk.
-3. Tekan **Commit changes**. Laman dikemas kini dalam 1–2 minit. Laman memaparkan 4 video pertama.
+```
+cd site
+npm install
+npm run dev
+```
 
-### Tambah catatan baru
-1. Salin folder `catatan/wolbachia-nyamuk-denggi/` dan beri nama baru (huruf kecil, guna sempang), contoh `catatan/tajuk-baru/`.
-2. Edit `index.html` dalam folder itu: tukar tajuk, tarikh dan isi.
-3. Tambah satu blok di ATAS senarai dalam `data/posts.json`.
-4. Commit. Senarai catatan, RSS dan sitemap dijana semula secara automatik.
+Buka http://localhost:4321.
 
-### Tukar gambar slideshow
-Muat naik gambar (lebar ±1600 piksel, format JPG/WebP) ke `assets/img/`, kemudian dalam `dr-j/index.html` tukar `../assets/img/slide-1.svg` kepada nama fail gambar baru. Tukar juga teks dalam `<figcaption>`.
+## Laman lama
 
-### Gambar profil (laman research)
-Muat naik `assets/img/profile.jpg`, kemudian dalam `index.html` gantikan
-`<span class="monogram" aria-hidden="true">JI</span>` dengan
-`<img src="../assets/img/profile.jpg" alt="Dr. Jahwarhar Izuan Abdul Rashid">`.
-
-### Kemas kini angka
-- **Sitasi, h-index, publikasi**: automatik setiap Isnin dari OpenAlex.
-- Laman memaparkan angka Google Scholar secara lalai (`METRICS_DISPLAY: 'scholar'` dalam `assets/js/site.js`). Kemas kini `scholar_citations` dll. dalam `data/metrics.json` tiga bulan sekali, atau tukar kepada `'openalex'` untuk angka automatik sepenuhnya.
-- **TikTok, geran, penyeliaan**: edit `data/metrics.json` (dan teks dalam `index.html` untuk carta geran) bila berubah.
-
-## Automasi (GitHub Actions)
-Fail `.github/workflows/kemaskini-data.yml`:
-- Setiap Isnin 9:17 pagi: ambil publikasi & sitasi terkini dari OpenAlex.
-- Setiap kali `data/posts.json` diedit: jana semula `catatan/index.html`, `feed.xml`, `sitemap.xml`.
-- Boleh dijalankan manual: tab **Actions** → *Kemas kini data laman* → **Run workflow**.
-
-## Sambungan luar (isi bila sudah daftar)
-- **Kit (newsletter)**: dalam `assets/js/site.js`, isi `KIT_FORM_ID`. Di Kit, sambungkan RSS `https://jahwarhar.com/feed.xml` untuk e-mel automatik bila ada catatan baru.
-- **Cloudflare Web Analytics**: tampal skrip di tempat bertanda `<!-- Cloudflare Web Analytics -->` dalam setiap fail HTML.
-- **Google Search Console**: tambah domain `jahwarhar.com`, sahkan melalui DNS di Cloudflare, kemudian hantar `https://jahwarhar.com/sitemap.xml`.
-
-## Tukar warna tema
-Edit pemboleh ubah di atas `assets/css/site.css` (bahagian `:root`).
+Versi statik sebelum Astro (22 Disember 2026) disimpan dalam cabang `static-site`, jika perlu dipulihkan.

@@ -1,0 +1,16 @@
+---
+// Full publication list on My Research, built from public/data/publications.json
+// (updated automatically every Monday from OpenAlex). The topic buttons still filter it in the browser.
+import data from '../../public/data/publications.json';
+const works = data.works.slice().sort((a, b) => (b.year - a.year) || ((b.cites || 0) - (a.cites || 0)));
+const shown = works.slice(0, 8);
+---
+<div id="pub-list">
+  {shown.map((w) => {
+    const link = w.doi ? `https://doi.org/${w.doi}` : `https://scholar.google.com/scholar?q=${encodeURIComponent(w.title)}`;
+    return (
+      <div class="pub"><span class="pub-year">{w.year}</span><div class="pub-body"><b>{w.title}</b>
+        <span><em>{w.venue || ''}</em>{w.cites ? ` · ${w.cites} citation${w.cites === 1 ? '' : 's'}` : ''} · <a href={link} target="_blank" rel="noopener">{w.doi ? 'DOI' : 'Find'}</a></span></div></div>
+    );
+  })}
+</div>

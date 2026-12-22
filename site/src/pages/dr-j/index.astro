@@ -1,0 +1,198 @@
+---
+import { metric } from '../../lib/metrics.js';
+import PostList from '../../components/PostList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { u } from '../../lib/url.js';
+const page = {
+  "lang": "ms",
+  "title": "Dr J — Jahwarhar Izuan | Saintis biosensor, pendidik & pencipta kandungan",
+  "description": "Dr. Jahwarhar Izuan Abdul Rashid (Dr J): saintis biosensor di UPNM, pendidik dan pencipta kandungan sains. Video, penulisan, penyelidikan dan alat digital.",
+  "canonical": "https://jahwarhar.com/dr-j/",
+  "ogType": "website",
+  "ogTitle": "Dr J — Saintis biosensor. Pendidik. Pencipta kandungan.",
+  "ogDescription": "Video sains 60 saat, penulisan, dan penyelidikan biosensor serta kesihatan mental oleh Dr. Jahwarhar Izuan (UPNM).",
+  "ogUrl": "https://jahwarhar.com/dr-j/",
+  "current": "dr-j",
+  "footer": "drj-ms",
+  "skip": [
+    "#utama",
+    "Langkau ke kandungan"
+  ],
+  "langSwitch": {
+    "href": "dr-j/en/",
+    "lang": "en",
+    "aria": "Read this page in English",
+    "long": "English",
+    "short": "EN"
+  }
+};
+const jsonld = ["{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Person\",\n  \"name\": \"Jahwarhar Izuan Abdul Rashid\",\n  \"alternateName\": [\"Dr J\", \"Dr. Jahwarhar Izuan\"],\n  \"honorificPrefix\": \"Dr.\",\n  \"url\": \"https://jahwarhar.com/\",\n  \"image\": \"https://jahwarhar.com/assets/img/og-image.png\",\n  \"jobTitle\": \"Senior Lecturer and Deputy Dean (Academic & Undergraduate)\",\n  \"worksFor\": { \"@type\": \"CollegeOrUniversity\", \"name\": \"Universiti Pertahanan Nasional Malaysia\", \"url\": \"https://upnm.edu.my\" },\n  \"alumniOf\": [\n    { \"@type\": \"CollegeOrUniversity\", \"name\": \"Universiti Putra Malaysia\" },\n    { \"@type\": \"CollegeOrUniversity\", \"name\": \"Universiti Kebangsaan Malaysia\" }\n  ],\n  \"knowsAbout\": [\"Electrochemical biosensors\", \"Gut microbiome\", \"Mental health biomarkers\", \"AI diagnostics\", \"Molecular docking\", \"Microbiology\"],\n  \"sameAs\": [\n    \"https://scholar.google.com/citations?user=XlFW8UIAAAAJ\",\n    \"https://orcid.org/0000-0002-2071-4954\",\n    \"https://www.scopus.com/authid/detail.uri?authorId=51764232100\",\n    \"https://www.webofscience.com/wos/author/rid/J-1534-2019\",\n    \"https://www.linkedin.com/in/jahwarhar-izuan-abdul-rashid-phd-703aa141/\",\n    \"https://www.tiktok.com/@warhar12\",\n    \"https://www.instagram.com/warhar35/\",\n    \"https://www.threads.com/@warhar35\",\n    \"https://www.youtube.com/@warhar12\"\n  ]\n}"];
+const extraHead = ["<meta name=\"claude:search\" content=\"Laman peribadi Dr J, saintis biosensor dan pencipta kandungan sains di Malaysia. Hub dengan slideshow, video TikTok popular, catatan, profil penyelidikan dan borang langganan e-mel. Gaya bersih bertema teal.\">", "<link rel=\"alternate\" hreflang=\"ms\" href=\"https://jahwarhar.com/dr-j/\">", "<link rel=\"alternate\" hreflang=\"en\" href=\"https://jahwarhar.com/dr-j/en/\">", "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Catatan Dr J\" href=\"https://jahwarhar.com/feed.xml\">", "<meta property=\"og:site_name\" content=\"Dr J — jahwarhar.com\">", "<meta property=\"og:locale\" content=\"ms_MY\">"];
+---
+<Layout {...page} jsonld={jsonld} extraHead={extraHead}>
+<main id="utama">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow" style="font-size:16px;text-transform:none;letter-spacing:0">Hai, saya Dr J</p>
+      <h1>Saintis biosensor yang suka bercerita tentang sains.</h1>
+      <p class="lead">Saya Jahwarhar, atau <b>warhar</b> di media sosial. Saya pensyarah kanan dan Timbalan Dekan di Universiti Pertahanan Nasional Malaysia (UPNM). Latar saya mikrobiologi, dan di makmal saya membina biosensor. Di TikTok, saya cuba terangkan sains, data dan kerjaya dengan cara yang santai. Di laman ini pula, saya kumpulkan tulisan, video dan alat yang saya bina.</p>
+      <div class="row" style="gap:12px;margin-top:4px">
+        <a class="btn btn-primary lift" href="#kandungan">Tengok video saya</a>
+        <a class="btn btn-ghost" href="#penulisan">Baca tulisan saya</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="slider" role="region" aria-roledescription="carousel" aria-label="Gambar Dr J">
+        <div class="slides">
+          <figure class="slide" style="margin:0"><img src={u("assets/img/photos/pseudosens-bench.jpg")} alt="Sampel positif dan negatif di sebelah potentiostat dan komputer riba di makmal" loading="eager"><figcaption>Menguji biosensor di makmal UPNM</figcaption></figure>
+          <figure class="slide" style="margin:0"><img src={u("assets/img/photos/mif-ceremony.jpg")} alt="Menerima pingat fellowship Matsumae International Foundation di Jepun" loading="lazy"><figcaption>Felo MIF Malaysia ke-18, Jepun 2025</figcaption></figure>
+          <figure class="slide" style="margin:0"><img src={u("assets/img/photos/microbe-streak.jpg")} alt="Menggores kultur mikrob di dalam kabinet biokeselamatan" loading="lazy"><figcaption>Kerja makmal mikrobiologi, asal usul penyelidikan saya</figcaption></figure>
+          <figure class="slide" style="margin:0"><img src={u("assets/img/slide-3.svg")} alt="Ilustrasi video sains di telefon" loading="lazy"><figcaption>Sains dalam 60 saat untuk 33.9K pengikut TikTok</figcaption></figure>
+        </div>
+        <button class="slider-btn prev" type="button" aria-label="Gambar sebelum"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="slider-btn next" type="button" aria-label="Gambar seterusnya"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <div class="dots">
+        <button class="dot" type="button" aria-label="Gambar 1"><span></span></button>
+        <button class="dot" type="button" aria-label="Gambar 2"><span></span></button>
+        <button class="dot" type="button" aria-label="Gambar 3"><span></span></button>
+        <button class="dot" type="button" aria-label="Gambar 4"><span></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Dalam angka" style="padding-bottom:56px">
+    <div class="stats">
+      <div class="stat"><b data-metric="tiktok_followers">{metric("tiktok_followers")}</b><span>pengikut TikTok</span></div>
+      <div class="stat"><b data-metric="tiktok_likes">{metric("tiktok_likes")}</b><span>likes di TikTok</span></div>
+      <div class="stat"><b data-metric="citations">{metric("citations")}</b><span>sitasi penyelidikan</span></div>
+      <div class="stat"><b data-metric="grants_rm_j">{metric("grants_rm_j")}</b><span>dana daripada <span data-metric="grants_count">{metric("grants_count")}</span> geran</span></div>
+      <div class="stat"><b>69+</b><span>penerbitan</span></div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Laluan">
+    <div class="wrap section-sm grid">
+      <a class="card lift" href="#kandungan" style="border-color:transparent"><span class="eyebrow">TikTok · Instagram</span><h3>Kandungan</h3><p>Video pendek tentang data kerjaya, alat AI, sains di sebalik berita dan hidup sebagai pensyarah.</p></a>
+      <a class="card lift" href="#penulisan" style="border-color:transparent"><span class="eyebrow">Buku · Catatan</span><h3>Penulisan</h3><p>Memoir, buku panduan dan catatan ringkas yang bersandarkan data.</p></a>
+      <a class="card lift" href={u("")} style="border-color:transparent"><span class="eyebrow">Sains</span><h3>Penyelidikan</h3><p>Biosensor, biomarker usus–otak dan diagnostik AI. Profil penuh dalam bahasa Inggeris.</p></a>
+      <a class="card lift" href="#alat" style="border-color:transparent"><span class="eyebrow">Kursus</span><h3>Kursus docking</h3><p>Bengkel docking molekul dan simulasi dalam bahasa Melayu.</p></a>
+    </div>
+  </section>
+
+  <section id="perjalanan" class="wrap section stack" style="gap:32px">
+    <div class="stack" style="gap:8px;max-width:760px">
+      <h2 class="h2">Dari kulat ke biosensor</h2>
+      <p class="muted" style="font-size:17px">Semuanya bermula dengan kulat <em>Aspergillus</em> di makmal UKM. Hari ini, saya membina sensor untuk memahami kesihatan mental.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><small>2001–2003</small><b>Sekolah Sultan Alam Shah</b><span>Di sinilah saya belajar erti disiplin.</span></div>
+      <div class="step"><small>2005–2012</small><b>Mikrobiologi, UKM</b><span>Sarjana Muda dan Sarjana: enzim daripada kulat, dan membersihkan tanah tercemar minyak.</span></div>
+      <div class="step"><small>2012–2016</small><b>PhD Teknologi Sensor, UPM</b><span>Biosensor nanowayar silikon untuk mengesan virus denggi.</span></div>
+      <div class="step"><small>2011–kini</small><b>UPNM</b><span>Bermula sebagai tutor, kemudian pensyarah, Ketua Jabatan dan kini Timbalan Dekan.</span></div>
+      <div class="step"><small>2025</small><b>MIF Fellow, Jepun</b><span>Enam bulan di Kyushu Institute of Technology sebagai Felo Malaysia ke-18.</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip">RakanKPT mewakili UPNM</span>
+      <span class="chip">Pemenang #TelaahPensyarah KPT</span>
+      <span class="chip">21+ anugerah ekspo penyelidikan</span>
+      <span class="chip">Anugerah Ahli Akademik Harapan UKM 2018</span>
+      <span class="chip">2 paten · 3 hak cipta · 3 bab buku</span>
+      <span class="chip">Lembaga Editorial, Biosciences Biotechnology Research Asia</span>
+    </div>
+  </section>
+
+  <section id="kandungan" class="wrap stack" style="gap:28px;padding-bottom:88px">
+    <div class="row" style="justify-content:space-between;align-items:flex-end;gap:16px">
+      <div class="stack" style="gap:8px"><h2 class="h2">Paling ditonton</h2><p class="muted">Video 60 saat tentang data kerjaya, alat AI dan hidup sebagai pensyarah.</p></div>
+      <a class="btn btn-primary lift" href="https://www.tiktok.com/@warhar12" style="background:var(--dark)">Ikuti @warhar12 di TikTok</a>
+    </div>
+    <div class="videos" id="video-list" data-count="4">
+      <noscript><p>Tonton video saya di <a href="https://www.tiktok.com/@warhar12">TikTok @warhar12</a>.</p></noscript>
+    </div>
+    <div class="row" style="gap:24px;align-items:center;padding:28px;border-radius:20px;background:var(--tint)">
+      <div class="stack" style="flex:1 1 320px;gap:6px">
+        <h3 style="font-size:22px">Threads, Instagram &amp; YouTube</h3>
+        <p class="muted" style="font-size:15px">Di Threads, saya kongsi catatan harian tentang AI dalam pendidikan, buku dan hidup sebagai penyelidik. Di YouTube pula ada vlog perjalanan dan makmal.</p>
+      </div>
+      <div class="row" style="gap:10px">
+        <a class="btn btn-ghost" href="https://www.threads.com/@warhar35">Threads</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/warhar35/">Instagram</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@warhar12">YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="penulisan" class="paper">
+    <div class="wrap section stack" style="gap:40px">
+      <div class="stack" style="gap:8px"><h2 class="h2">Penulisan</h2><p class="muted">Buku, panduan dan catatan tentang ilmu, jiwa dan cara kita belajar.</p></div>
+      <div class="row" style="gap:28px">
+        <div class="book lift">
+          <div class="book-cover" style="background:#E6E0D4;flex-direction:column">Jalan Pulang ke Dalam<small style="display:block;margin-top:10px;font-family:Inter,sans-serif;font-weight:500;font-size:10px;line-height:1.3">Jahwarhar Izuan Abdul Rashid</small></div>
+          <div class="stack" style="gap:8px;flex:1 1 0;min-width:0">
+            <span class="badge badge-soon">Akan datang</span>
+            <h3 style="font-size:22px">Jalan Pulang ke Dalam</h3>
+            <p style="font-size:14px;font-weight:600;color:var(--ink2)">oleh Dr. Jahwarhar Izuan Abdul Rashid</p>
+            <p class="muted" style="font-size:15px">Memoir kerohanian tentang jiwa, fikiran dan cinta.</p>
+            <a href="#langgan" style="font-weight:600;font-size:14px">Mahu tahu bila buku ini terbit? →</a>
+          </div>
+        </div>
+        <div class="book lift">
+          <div class="book-cover" style="flex-direction:column">Belajar Docking dan Simulasi Molekul dengan Mudah<small style="display:block;margin-top:10px;font-family:Inter,sans-serif;font-weight:500;font-size:10px;line-height:1.3">Jahwarhar Izuan Abdul Rashid</small></div>
+          <div class="stack" style="gap:8px;flex:1 1 0;min-width:0">
+            <span class="badge">Buku panduan</span>
+            <h3 style="font-size:22px">Belajar Docking dan Simulasi Molekul dengan Mudah</h3>
+            <p style="font-size:14px;font-weight:600;color:var(--ink2)">oleh Dr. Jahwarhar Izuan Abdul Rashid</p>
+            <p class="muted" style="font-size:15px">Panduan dalam bahasa Melayu untuk anda yang mahu mula belajar kajian in silico.</p>
+            <a href="#hubungi" style="font-weight:600;font-size:14px">Tanya tentang buku ini →</a>
+          </div>
+        </div>
+      </div>
+      <div class="stack" style="gap:12px">
+        <div class="row" style="justify-content:space-between;align-items:baseline;gap:12px"><h3 style="font-size:22px">Catatan terkini</h3><a href={u("catatan/")} style="font-weight:600;font-size:15px">Semua catatan →</a></div>
+        <PostList count={3} />
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" aria-labelledby="h-penyelidikan">
+    <div class="wrap section-sm row" style="gap:40px;align-items:center;padding-top:72px;padding-bottom:72px">
+      <div class="stack" style="flex:999 1 520px;gap:16px">
+        <h2 class="h2" id="h-penyelidikan">Penyelidikan</h2>
+        <p style="font-size:18px">Saya membina biosensor elektrokimia dan alat analisis data. Tujuannya mudah: menukar isyarat biologi daripada darah dan usus kepada alat yang boleh membantu doktor menilai kesihatan mental.</p>
+        <div class="chips"><span class="chip">Biosensor elektrokimia</span><span class="chip">Paksi usus–otak</span><span class="chip">Diagnostik AI</span><span class="chip">Pengesanan agen saraf</span><span class="chip">MindaDx</span></div>
+      </div>
+      <div class="stack" style="flex:1 1 260px;gap:12px">
+        <a class="btn btn-light" href={u("research/")}>Profil akademik penuh</a>
+        <a class="btn btn-outline-light" href="https://scholar.google.com/citations?user=XlFW8UIAAAAJ">Google Scholar</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="alat" class="wrap section stack" style="gap:32px">
+    <h2 class="h2">Kursus</h2>
+    <div class="grid">
+      <div class="card lift" style="background:var(--tint);border-color:transparent"><span class="ico ico-white" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8.4 6.3l7.1 1.4M6.8 8.4l2.4 7.2M16.5 10l-5 6.1"/></svg></span><h3>Kursus docking molekul</h3><p>Bengkel in silico dalam bahasa Melayu, dari asas sampai analisis.</p><a href="#hubungi" style="font-weight:600;font-size:14px;margin-top:4px">Saya berminat →</a></div>
+    </div>
+  </section>
+
+  <section id="langgan" class="wrap" style="padding-bottom:88px">
+    <div class="newsletter">
+      <div class="stack" style="flex:1 1 380px;gap:10px">
+        <p class="eyebrow">Surat Dr J</p>
+        <h2 style="font-size:clamp(26px,3.5vw,32px)">Sains, data dan kerjaya, terus ke <span style="white-space:nowrap">e-mel</span> anda.</h2>
+        <p class="muted" style="font-size:16px">Dua kali sebulan, saya kongsi ringkasan video terbaru, alat AI yang saya guna, dan peluang untuk pelajar. Percuma, dan anda boleh berhenti bila-bila masa.</p>
+      </div>
+      <form data-newsletter style="flex:1 1 380px">
+        <label for="emel" style="font-size:14px;font-weight:600">Alamat e-mel</label>
+        <div class="field-row">
+          <input class="input" id="emel" name="email_address" type="email" required autocomplete="email" placeholder="nama@contoh.com">
+          <button class="btn btn-primary" type="submit">Langgan</button>
+        </div>
+        <p class="form-msg" role="status" hidden></p>
+        <p class="form-note">Saya tidak akan kongsi e-mel anda dengan sesiapa.</p>
+      </form>
+    </div>
+  </section>
+</main>
+</Layout>

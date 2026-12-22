@@ -1,0 +1,19 @@
+---
+// MSc/PhD project cards, built from public/data/projects.json.
+import data from '../../public/data/projects.json';
+const colours = ['chip-c1', 'chip-c2', 'chip-c4', 'chip-c5'];
+let idea = 0;
+---
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  {data.projects.map((p) => (
+    <div class="card stack" style="gap:10px">
+      <div class="row" style="gap:8px">
+        {p.status === 'open' ? <span class="chip chip-c3">Open now</span> : <span class={`chip ${colours[idea++ % colours.length]}`}>Project idea</span>}
+        <span class="chip">{p.level}</span>
+      </div>
+      <h3>{p.title}</h3>
+      <p>{p.summary}</p>
+      <p class="muted" style="font-size:14px">You will learn: {p.learn}</p>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,11 @@
+---
+// Latest essays (Dr J pages), built from public/data/posts.json.
+import { u } from '../lib/url.js';
+import data from '../../public/data/posts.json';
+const { count = 3 } = Astro.props;
+---
+<div class="posts" id="post-list" data-count={count}>
+  {data.posts.slice(0, count).map((p) => (
+    <a class="post-row" href={u(p.url)}><span class="tag">{p.tag}</span><span class="title">{p.title}</span></a>
+  ))}
+</div>

@@ -1,0 +1,56 @@
+# Automasi jahwarhar.com (Astro)
+# Sumber laman ada dalam folder site/. Fail di akar repositori (index.html, assets/ dan lain-lain)
+# ialah hasil binaan: jangan edit terus, kerana ia ditulis semula setiap kali laman dibina.
+#
+# 1) Setiap kali anda edit apa-apa dalam site/: bina semula laman.
+# 2) Setiap Isnin 9 pagi (waktu Malaysia): ambil publikasi & sitasi terkini dari OpenAlex, kemudian bina semula.
+name: Bina laman
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/bina-laman.yml"]
+  schedule:
+    - cron: "17 1 * * 1"   # 01:17 UTC Isnin = 09:17 MYT
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bina-laman
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Ambil data terkini dari OpenAlex
+        if: github.event_name != 'push'
+        run: python site/scripts/update_data.py
+      - name: Bina laman Astro
+        working-directory: site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Salin hasil binaan ke akar repositori
+        run: |
+          rsync -a --delete \
+            --exclude '.git/' --exclude '.github/' --exclude 'site/' \
+            --exclude '.nojekyll' --exclude 'README.md' --exclude 'AGENTS.md' \
+            site/dist/ ./
+      - name: Simpan perubahan
+        run: |
+          git config user.name "jahwarhar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A .
+          if git diff --cached --quiet; then echo "Tiada perubahan."; else git commit -m "Bina laman: $(date -u +%Y-%m-%d)" && git push; fi

@@ -1,0 +1,90 @@
+---
+// The footer, written once. Four versions: 'pro' (English pages), 'drj-ms' and 'drj-en' (Dr J pages), 'simple' (essays).
+import { u } from '../lib/url.js';
+const { variant = 'pro' } = Astro.props;
+---
+{variant === 'pro' && (
+<footer id="contact" class="site-footer darkfoot">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack" style="flex:1 1 420px;gap:10px">
+        <p class="display" style="font-size:26px;font-weight:700">Let's work together</p>
+        <p style="font-size:15px;color:#C9D6D9">For collaboration, consultation, supervision or speaking invitations, email me with a short note on what you have in mind.</p>
+        <a href="mailto:jahwarhar@upnm.edu.my?cc=jahwarharizuan%40gmail.com" style="color:var(--hi);font-size:17px">jahwarhar@upnm.edu.my</a>
+        <p style="font-size:15px;color:#C9D6D9">Department of Chemistry &amp; Biology, Centre for Defence Foundation Studies<br>Universiti Pertahanan Nasional Malaysia, Kem Sungai Besi, 57000 Kuala Lumpur</p>
+      </div>
+      <div class="footer-links" style="flex-direction:column;gap:6px">
+        <a href="https://orcid.org/0000-0002-2071-4954">ORCID 0000-0002-2071-4954</a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=51764232100">Scopus 51764232100</a>
+        <a href="https://www.webofscience.com/wos/author/rid/J-1534-2019">Web of Science J-1534-2019</a>
+        <a href="https://scholar.google.com/citations?user=XlFW8UIAAAAJ">Google Scholar</a>
+        <a href={u("dr-j/")}>Dr J · science in Malay</a>
+      </div>
+    </div>
+    <p class="copy">© <span data-year>2026</span> Jahwarhar Izuan Abdul Rashid · jahwarhar.com</p>
+  </div>
+</footer>
+)}
+{variant === 'drj-ms' && (
+<footer id="hubungi" class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack" style="flex:1 1 420px;gap:14px">
+        <p class="display" style="font-size:36px;font-weight:700">Jom berhubung.</p>
+        <p style="font-size:17px;color:var(--onac)">Mahu berkolaborasi, jemput saya berceramah, tanya tentang penyeliaan pascasiswazah, atau ada soalan sains? E-mel saja.</p>
+        <a href="mailto:jahwarhar@upnm.edu.my?cc=jahwarharizuan%40gmail.com" style="font-size:18px;font-weight:600">jahwarhar@upnm.edu.my</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.tiktok.com/@warhar12">TikTok</a>
+        <a href="https://www.instagram.com/warhar35/">Instagram</a>
+        <a href="https://www.threads.com/@warhar35">Threads</a>
+        <a href="https://www.youtube.com/@warhar12">YouTube</a>
+        <a href="https://www.linkedin.com/in/jahwarhar-izuan-abdul-rashid-phd-703aa141/">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=XlFW8UIAAAAJ">Google Scholar</a>
+      </div>
+    </div>
+    <p class="copy">© <span data-year>2026</span> Dr J · jahwarhar.com</p>
+  </div>
+</footer>
+)}
+{variant === 'drj-en' && (
+<footer id="hubungi" class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack" style="flex:1 1 420px;gap:14px">
+        <p class="display" style="font-size:36px;font-weight:700">Let's talk.</p>
+        <p style="font-size:17px;color:var(--onac)">Want to collaborate, invite me to speak, ask about postgraduate supervision, or just ask a science question? Send me an email.</p>
+        <a href="mailto:jahwarhar@upnm.edu.my?cc=jahwarharizuan%40gmail.com" style="font-size:18px;font-weight:600">jahwarhar@upnm.edu.my</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.tiktok.com/@warhar12">TikTok</a>
+        <a href="https://www.instagram.com/warhar35/">Instagram</a>
+        <a href="https://www.threads.com/@warhar35">Threads</a>
+        <a href="https://www.youtube.com/@warhar12">YouTube</a>
+        <a href="https://www.linkedin.com/in/jahwarhar-izuan-abdul-rashid-phd-703aa141/">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=XlFW8UIAAAAJ">Google Scholar</a>
+      </div>
+    </div>
+    <p class="copy">© <span data-year>2026</span> Dr J · jahwarhar.com</p>
+  </div>
+</footer>
+)}
+{variant === 'simple' && (
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack" style="flex:1 1 420px;gap:10px">
+        <p class="display" style="font-size:30px;font-weight:700">Dr J.</p>
+        <a href="mailto:jahwarhar@upnm.edu.my?cc=jahwarharizuan%40gmail.com" style="font-weight:600">jahwarhar@upnm.edu.my</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.tiktok.com/@warhar12">TikTok</a>
+        <a href="https://www.instagram.com/warhar35/">Instagram</a>
+        <a href="https://www.threads.com/@warhar35">Threads</a>
+        <a href="https://www.linkedin.com/in/jahwarhar-izuan-abdul-rashid-phd-703aa141/">LinkedIn</a>
+      </div>
+    </div>
+    <p class="copy">© <span data-year>2026</span> Dr J · jahwarhar.com</p>
+  </div>
+</footer>
+)}

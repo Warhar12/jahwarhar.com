@@ -1,0 +1,45 @@
+---
+import Newsletter from '../../../components/Newsletter.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { u } from '../../../lib/url.js';
+const page = {
+  "lang": "ms",
+  "title": "Kenapa DBKL lepaskan 2.6 juta nyamuk Aedes? Kenali Wolbachia | Dr J",
+  "description": "Nyamuk Aedes yang dilepaskan DBKL membawa bakteria Wolbachia, yang mengurangkan pembiakan virus denggi dalam badan nyamuk. Begini cara ia berfungsi.",
+  "canonical": "https://jahwarhar.com/catatan/wolbachia-nyamuk-denggi/",
+  "ogType": "article",
+  "ogTitle": "Kenapa DBKL lepaskan 2.6 juta nyamuk Aedes? Kenali Wolbachia",
+  "ogDescription": "Nyamuk Aedes yang dilepaskan DBKL membawa bakteria Wolbachia, yang mengurangkan pembiakan virus denggi dalam badan nyamuk. Begini cara ia berfungsi.",
+  "ogUrl": "https://jahwarhar.com/catatan/wolbachia-nyamuk-denggi/",
+  "current": "",
+  "footer": "simple",
+  "skip": [
+    "#utama",
+    "Langkau ke kandungan"
+  ]
+};
+const jsonld = ["{\"@context\": \"https://schema.org\", \"@type\": \"BlogPosting\", \"headline\": \"Kenapa DBKL lepaskan 2.6 juta nyamuk Aedes? Kenali Wolbachia\", \"description\": \"Nyamuk Aedes yang dilepaskan DBKL membawa bakteria Wolbachia, yang mengurangkan pembiakan virus denggi dalam badan nyamuk. Begini cara ia berfungsi.\", \"datePublished\": \"2026-12-15\", \"inLanguage\": \"ms\", \"author\": {\"@type\": \"Person\", \"name\": \"Jahwarhar Izuan Abdul Rashid\", \"url\": \"https://jahwarhar.com/\"}, \"mainEntityOfPage\": \"https://jahwarhar.com/catatan/wolbachia-nyamuk-denggi/\", \"image\": \"https://jahwarhar.com/assets/img/og-image.png\"}"];
+const extraHead = ["<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Catatan Dr J\" href=\"https://jahwarhar.com/feed.xml\">"];
+---
+<Layout {...page} jsonld={jsonld} extraHead={extraHead}>
+<main id="utama">
+<article class="article">
+  <p class="eyebrow">Sains</p>
+  <h1>Kenapa DBKL lepaskan 2.6 juta nyamuk Aedes? Kenali Wolbachia</h1>
+  <p class="meta">Oleh <strong style="color:var(--ink)">Dr. Jahwarhar Izuan Abdul Rashid</strong> · 15 Disember 2026 · 3 minit bacaan</p>
+  <p style="margin-top:28px">Bunyinya pelik: untuk melawan denggi, Dewan Bandaraya Kuala Lumpur (DBKL) melepaskan <strong>2.6 juta nyamuk Aedes</strong>, secara berperingkat selama 30 minggu. Bukankah nyamuk Aedes yang menyebarkan denggi?</p>
+  <p>Jawapannya terletak pada sejenis bakteria kecil bernama <strong><em>Wolbachia</em></strong>.</p>
+  <h2>Apa itu Wolbachia?</h2>
+  <p><em>Wolbachia</em> ialah bakteria yang hidup secara semula jadi di dalam sel banyak jenis serangga, termasuk rama-rama, lalat buah dan sesetengah spesies nyamuk. Ia tidak menjangkiti manusia atau haiwan peliharaan. Namun nyamuk <em>Aedes aegypti</em>, pembawa utama virus denggi, biasanya tidak membawa bakteria ini.</p>
+  <p>Saintis memasukkan <em>Wolbachia</em> ke dalam telur nyamuk <em>Aedes aegypti</em> di makmal. Nyamuk yang membawa <em>Wolbachia</em> ini kemudian dibiakkan dan dilepaskan.</p>
+  <h2>Bagaimana ia menghalang denggi?</h2>
+  <p>Di dalam badan nyamuk, <em>Wolbachia</em> bersaing dengan virus denggi untuk sumber yang sama. Hasilnya, virus sukar membiak, dan nyamuk itu menjadi kurang berupaya memindahkan denggi kepada manusia.</p>
+  <p>Kelebihannya, <em>Wolbachia</em> diwarisi melalui telur. Apabila nyamuk yang dilepaskan membiak dengan nyamuk liar, generasi seterusnya turut membawa bakteria ini. Lama-kelamaan, sebahagian besar populasi nyamuk di kawasan itu menjadi "pembawa yang lemah" bagi denggi.</p>
+  <h2>Adakah ia selamat?</h2>
+  <p>Kaedah ini tidak melibatkan pengubahsuaian genetik nyamuk dan tidak menggunakan racun serangga. <em>Wolbachia</em> juga tidak berpindah kepada manusia melalui gigitan. Sebab itu ia dilihat sebagai pelengkap yang baik kepada usaha sedia ada.</p>
+  <p>Tetapi ingat: <strong>pelepasan nyamuk Wolbachia bukan pengganti kebersihan.</strong> Membuang bekas bertakung air dan melindungi diri daripada gigitan tetap langkah paling penting.</p>
+  <p class="note">Catatan ini berdasarkan video saya di TikTok. <a href="https://www.tiktok.com/@warhar12/video/7719548072468040981">Tonton video asal →</a></p>
+</article>
+</main>
+<Newsletter />
+</Layout>
