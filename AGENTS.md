@@ -37,6 +37,7 @@ The home page is a professional profile for research collaboration, research con
 7. Check pages at phone width (390 px) as well as desktop before committing.
 8. Prefer a pull request or a separate branch for large changes; small text fixes can go straight to `main`.
 9. Before editing, pull the latest `main`: more than one assistant edits this repository.
+10. After changing `site.css` or `site.js`, bump the `?v=` tag on their links in every HTML file and in `scripts/_head.html` / `_foot.html`, so visitors get the new version.
 
 ## Key facts (verified by the owner)
 
