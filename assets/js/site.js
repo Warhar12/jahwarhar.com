@@ -277,3 +277,10 @@ $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); }
     fetch(json).then(r => r.json()).then(render).catch(() => {});
   }
 })();
+
+/* ---- Galeri hitam putih: berwarna bila ditatal di telefon ---- */
+(function () {
+  if (!('IntersectionObserver' in window) || !matchMedia('(hover: none)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
+  document.querySelectorAll('.bw-item').forEach(el => io.observe(el));
+})();
