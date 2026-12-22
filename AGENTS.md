@@ -12,7 +12,8 @@ The home page is a professional profile for research collaboration, research con
 |---|---|---|
 | `index.html` | Home: hero, metrics, Work with me summary, research overview, MindaDx teaser, About, Beyond the lab | English |
 | `research/` | Research 01 biosensors, 02 gut microbiome & mental health, defence applications, publications, grants | English |
-| `innovation/` | Smartphone sensors, PseudoSens, TropicShield, Warhar Lab, docking training | English |
+| `innovation/` | MindaDx, smartphone sensors, PseudoSens, TropicShield, docking training | English |
+| `industry/` | What Dr J offers industry: sectors (illustrations in `assets/img/industry/`), engagement models, process | English |
 | `ventures/` | MindaDx: flagship venture page for clinical, funding and industry partners | English |
 | `leadership/` | Deputy Dean role, MIF fellowship Japan, career timeline, service | English |
 | `work-with-me/` | Collaboration, consultation, talks, MSc/PhD supervision (nav label: Collaborate) | English |
@@ -46,3 +47,6 @@ The home page is a professional profile for research collaboration, research con
 - 20 grants, 5 active, RM2,477,962. Supervision: 1 PhD and 3 MSc graduated; 1 PhD and 2 MSc ongoing.
 - UPNM Rising Star Award (lecturers, 2007–2017); Promising Academician Award, UKM 2018; 21+ expo awards; 2 patents, 3 copyrights, 3 book chapters; 57 verified peer reviews and 26 editor records (Web of Science).
 - Contact: jahwarhar@upnm.edu.my. ORCID 0000-0002-2071-4954.
+
+- Pen name on social media: warhar. Do not mention Warhar Lab on the site (owner asked to remove it, 22 Dec 2026).
+- MSc/PhD supervision fields: microbiology, biology, biosensors, gut–brain biomarkers and related sciences.
