@@ -456,3 +456,20 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 .mdx-logo { display: block; width: auto; max-width: 100%; }
 .bio-text p { font-size: 17px; line-height: 1.7; color: var(--ink2); }
 .bio-text p b { color: var(--ink); }
+
+/* ---- v8: Ask Dr J ---- */
+.ask-band { background: linear-gradient(180deg, #F2EDE3 0%, #fff 100%); }
+.ask-card { border-top: 4px solid var(--ac); }
+.ask-note { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+.qa-head { font-size: 20px; }
+.qa-list { display: grid; gap: 16px; }
+.qa-empty { color: var(--ink2); background: #fff; border: 1px dashed var(--line); border-radius: 16px; padding: 22px; text-align: center; }
+.qa-item { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; display: grid; gap: 14px; }
+.qa-q, .qa-a { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.qa-av { width: 40px; height: 40px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; background: #94A3B8; font-size: 16px; }
+.qa-a .qa-av { background: #087E83; }
+.qa-meta { font-size: 13px; color: var(--ink2); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
+.qa-meta b { color: var(--ink); font-size: 14px; }
+.qa-text { white-space: pre-line; line-height: 1.6; }
+.qa-a { background: #EEF6F6; border-radius: 14px; padding: 14px; margin-left: 52px; }
+@media (max-width: 600px) { .qa-a { margin-left: 0; } }

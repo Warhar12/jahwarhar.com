@@ -220,3 +220,60 @@ $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); }
   }, { threshold: 0.4 });
   nums.forEach((el) => io.observe(el));
 })();
+
+/* ---- Ask Dr J: soal jawab yang diluluskan ---- */
+(function () {
+  const list = document.getElementById('qa-list');
+  const btn = document.getElementById('ask-btn');
+  if (btn && btn.dataset.form) btn.href = btn.dataset.form;
+  if (!list) return;
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function render(items) {
+    items = items.filter(x => x.question && x.answer);
+    if (!items.length) return;
+    list.textContent = '';
+    items.forEach(x => {
+      const card = el('article', 'qa-item');
+      const qn = (x.name || '').trim() || 'Anonymous student';
+      const q = el('div', 'qa-q');
+      q.append(el('span', 'qa-av', (x.name || '').trim() ? qn[0].toUpperCase() : '?'));
+      const qb = el('div'); const meta = el('div', 'qa-meta'); meta.append(el('b', '', qn));
+      if (x.topic) meta.append(el('span', 'chip', x.topic));
+      if (x.date) meta.append(el('span', '', x.date));
+      qb.append(meta, el('p', 'qa-text', x.question)); q.append(qb);
+      const a = el('div', 'qa-a');
+      a.append(el('span', 'qa-av', 'J'));
+      const ab = el('div'); const am = el('div', 'qa-meta'); am.append(el('b', '', 'Dr J'));
+      ab.append(am, el('p', 'qa-text', x.answer)); a.append(ab);
+      card.append(q, a); list.append(card);
+    });
+  }
+  function fmtDate(s) {
+    const m = String(s || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (!m) return String(s || '').split(' ')[0];
+    const mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return m[1] + ' ' + (mon[+m[2] - 1] || m[2]) + ' ' + m[3];
+  }
+  const csv = list.dataset.csv, json = list.dataset.json;
+  if (csv) {
+    fetch(csv).then(r => r.text()).then(t => {
+      const rows = parseCSV(t).slice(1);
+      render(rows.map(r => ({ date: fmtDate(r[0]), topic: r[1], question: r[2], name: r[3], answer: r[4] })));
+    }).catch(() => {});
+  } else if (json) {
+    fetch(json).then(r => r.json()).then(render).catch(() => {});
+  }
+})();

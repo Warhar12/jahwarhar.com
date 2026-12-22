@@ -56,3 +56,9 @@ The home page is a professional profile for research collaboration, research con
 - Brand (22 Dec 2026): header logo assets/img/brand/jahwarhar-logo.png (exact crop of the approved master PNG; do not redraw), favicon = JI monogram isolated from it (favicon.ico, assets/img/brand/icon-*.png). Palette: teal #087E83, ivory #F2EDE3, charcoal #292929; use sparingly, no gold accents.
 
 - Nav order (owner's flow, 22 Dec 2026): Home, My Research, Industry & Academia, Opportunities, Students, Innovation, Career Journey, Social Media, Contact. Every mailto to jahwarhar@upnm.edu.my carries cc=jahwarharizuan@gmail.com (owner asked).
+
+## Ask Dr J (students/#ask-dr-j)
+- Tabs renamed 22 Dec 2026: "Opportunities" -> "Joint Ventures" (ventures/), "Students" -> "Student Opportunities" (students/; short label "Students" at 861-1180px).
+- Moderated Q&A. Students submit via J's own Google Form (button #ask-btn, data-form = form URL; mailto fallback until set).
+- Public list reads a published CSV (data-csv on #qa-list) from a separate public Google Sheet with columns: Date, Topic, Question, Display name, Answer — only rows J marked "Ya". Never expose the private response sheet (it may hold emails).
+- Fallback data/ask-dr-j.json ([] = empty state). Render uses textContent only.
