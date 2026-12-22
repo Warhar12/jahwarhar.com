@@ -63,7 +63,7 @@ const extraHead = [];
       <div class="stack" style="gap:14px">
         <p class="eyebrow" style="color:var(--muted)">What the sensors detect</p>
         <div class="apps">
-          <div class="app"><b>Biological molecules</b><span>Uric acid · cortisol · DNA</span></div>
+          <div class="app"><b>Biological molecules</b><span>Uric acid · cortisol · DNA · thrombin (in progress)</span></div>
           <div class="app"><b>Microbes</b><span>Dengue virus · <em>P. aeruginosa</em> (pyocyanin)</span></div>
           <div class="app"><b>Nerve agents</b><span>Sarin simulant DMMP · hydrolysis products</span></div>
           <div class="app"><b>Pesticides</b><span>Organophosphates · acephate · malathion</span></div>
@@ -83,6 +83,28 @@ const extraHead = [];
           <figure><img src={u("assets/img/photos/sensit-phone.jpg")} alt="Smartphone running a voltammetry measurement through a plug-in potentiostat and gold electrode" loading="lazy" width="320" height="220"><figcaption><small>4 · Portable</small><b>Smartphone sensors</b><span>Disposable electrodes read by a plug-in potentiostat and a phone app, plus paper-based tests.</span></figcaption></figure>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="wound" class="band">
+    <div class="wrap section stack" style="gap:30px">
+      <div class="row" style="gap:40px;align-items:center">
+        <div class="stack" style="flex:999 1 480px;gap:12px">
+          <p class="eyebrow">Biosensors · application</p>
+          <h2 class="h2">Sensors for wound status &amp; infection</h2>
+          <p style="font-size:17px;color:var(--ink2)">A wound gives chemical signals about how it is healing and whether bacteria have taken hold. I build electrochemical sensors that read three of those signals: thrombin, uric acid and the bacterial toxin pyocyanin. The aim is a disposable electrode, read by a smartphone potentiostat, that can check a wound without sending samples to a central laboratory.</p>
+        </div>
+        <div class="hero-photo" style="flex:1 1 300px"><img src={u("assets/img/photos/sensit-phone.jpg")} alt="Smartphone potentiostat reading a screen-printed electrode" loading="lazy" style="border-radius:20px;width:100%;height:280px;object-fit:cover"></div>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr))">
+        <div class="card stack" style="gap:10px"><span class="chip chip-c1" style="align-self:flex-start">Infection</span><h3>Pyocyanin</h3><p>A toxin made by <em>Pseudomonas aeruginosa</em>, a common cause of wound and hospital infections. My gold nanoparticle and reduced graphene oxide sensor detects it in buffer, human saliva and urine, and directly in bacterial culture. It is the basis of PseudoSens (patent application filed).</p>
+          <p style="font-size:14px"><a href="https://doi.org/10.1016/j.msec.2020.111625">Materials Science and Engineering: C, 2020</a> · <a href="https://doi.org/10.1016/j.biosx.2024.100441">Review, Biosensors and Bioelectronics: X, 2024</a></p></div>
+        <div class="card stack" style="gap:10px"><span class="chip chip-c2" style="align-self:flex-start">Wound status</span><h3>Uric acid</h3><p>A small molecule that researchers measure in wound fluid as a sign of how a wound is doing. My non-enzymatic sensor uses silicon nanowires on a screen-printed carbon electrode, so it needs no fragile enzyme layer.</p>
+          <p style="font-size:14px"><a href="https://doi.org/10.37934/armne.34.1.8292">Journal of Advanced Research in Micro and Nano Engineering, 2025</a></p></div>
+        <div class="card stack" style="gap:10px"><span class="chip chip-c3" style="align-self:flex-start">Healing · in progress</span><h3>Thrombin</h3><p>The clotting enzyme that drives the first stage of wound healing. I am developing an aptamer sensor for thrombin, starting on the computer: thrombin-binding aptamer variants are folded and screened against 30 proteins to pick the most stable and selective one.</p>
+          <p style="font-size:14px"><a href="#in-silico">How the aptamer is designed →</a></p></div>
+      </div>
+      <p class="note">These are research sensors at laboratory stage, not medical devices. The pyocyanin and uric acid sensors are published; the thrombin sensor is in development.</p>
     </div>
   </section>
 
