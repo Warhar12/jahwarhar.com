@@ -1,0 +1,84 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { u } from '../../lib/url.js';
+const page = {
+  "lang": "en",
+  "title": "MindaDx Wellness — Joint Ventures | Dr. Jahwarhar Izuan Abdul Rashid",
+  "description": "MindaDx Wellness: a research-informed wellness platform from UPNM that combines blood and gut indicators with self-reported wellbeing for personalised wellness recommendations. Prototype at TRL 5.",
+  "canonical": "https://jahwarhar.com/ventures/",
+  "ogType": "profile",
+  "ogTitle": "Ventures — MindaDx | Dr. Jahwarhar Izuan Abdul Rashid",
+  "ogDescription": "MindaDx Wellness: a research-informed wellness platform from UPNM that combines blood and gut indicators with self-reported wellbeing for personalised wellness recommendations. Prototype at TRL 5.",
+  "ogUrl": "https://jahwarhar.com/ventures/",
+  "current": "ventures",
+  "footer": "pro",
+  "skip": [
+    "#main",
+    "Skip to content"
+  ]
+};
+const jsonld = ["{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ProfilePage\",\n  \"mainEntity\": {\n    \"@type\": \"Person\",\n    \"name\": \"Jahwarhar Izuan Abdul Rashid\",\n    \"honorificPrefix\": \"Dr.\",\n    \"url\": \"https://jahwarhar.com/\",\n    \"jobTitle\": \"Senior Lecturer and Deputy Dean (Academic & Undergraduate)\",\n    \"worksFor\": { \"@type\": \"CollegeOrUniversity\", \"name\": \"Universiti Pertahanan Nasional Malaysia\" },\n    \"alumniOf\": [{ \"@type\": \"CollegeOrUniversity\", \"name\": \"Universiti Putra Malaysia\" }, { \"@type\": \"CollegeOrUniversity\", \"name\": \"Universiti Kebangsaan Malaysia\" }],\n    \"identifier\": [\n      { \"@type\": \"PropertyValue\", \"propertyID\": \"ORCID\", \"value\": \"0000-0002-2071-4954\" },\n      { \"@type\": \"PropertyValue\", \"propertyID\": \"Scopus Author ID\", \"value\": \"51764232100\" },\n      { \"@type\": \"PropertyValue\", \"propertyID\": \"ResearcherID\", \"value\": \"J-1534-2019\" }\n    ],\n    \"sameAs\": [\"https://orcid.org/0000-0002-2071-4954\", \"https://scholar.google.com/citations?user=XlFW8UIAAAAJ\", \"https://www.scopus.com/authid/detail.uri?authorId=51764232100\", \"https://www.linkedin.com/in/jahwarhar-izuan-abdul-rashid-phd-703aa141/\"]\n  }\n}"];
+const extraHead = [];
+---
+<Layout {...page} jsonld={jsonld} extraHead={extraHead}>
+<main id="main">
+  <section class="r-hero">
+    <div class="wrap row" style="padding-block:56px 48px;gap:40px;align-items:center">
+      <div class="stack" style="flex:999 1 460px;gap:16px;max-width:760px">
+        <p class="eyebrow">Joint ventures</p>
+        <h1>Turning research into something people can use</h1>
+        <p class="lead">MindaDx Wellness is the technology I am working hardest to move out of the laboratory: a research-informed wellness platform that reads blood and gut indicators alongside how people say they feel.</p>
+      </div>
+      <div class="hero-photo"><img src={u("assets/img/mindadx/hero.svg")} alt="MindaDx Wellness: a blood sample and the gut microbiome combine into a personal wellness report" width="520" height="380" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section id="mindadx" class="wrap section stack" style="gap:32px">
+    <div class="stack" style="gap:12px;max-width:820px">
+      <p class="eyebrow">Flagship venture · Prototype at TRL 5</p>
+      <h2 class="h2"><img class="mdx-logo" src={u("assets/img/brand/mindadx-wellness-logo.png")} alt="MindaDx Wellness" width="276" height="76" style="height:52px"></h2>
+      <p style="font-size:18px;color:var(--ink2)">Mental wellbeing is shaped by more than the brain: signals in the blood and the gut&ndash;brain axis play a part in mood and stress resilience. Yet most wellness tools still rely only on questionnaires, and few use biological data from Malaysian populations. MindaDx Wellness brings blood-based and gut-related indicators together with self-reported wellbeing to give personalised, biologically grounded wellness recommendations.</p>
+      <div class="chips"><span class="chip chip-c1">Prototype validated at TRL 5</span><span class="chip chip-c4">Patent application filed</span><span class="chip chip-c3">University ethics approval, 2026</span><span class="chip chip-c2">Wellness tool, not a medical diagnostic</span></div>
+    </div>
+
+    <div class="flow" role="img" aria-label="MindaDx Wellness workflow: blood and gut indicators and self-reported wellbeing are combined by a wellness model into a personalised wellness report">
+        <div class="flow-step"><div class="flow-imgs"><img class="flow-img" src={u("assets/img/mindadx/blood.svg")} alt="Blood sample" loading="lazy" width="200" height="130"><img class="flow-img" src={u("assets/img/mindadx/gut.svg")} alt="Gut microbiome" loading="lazy" width="200" height="130"></div><small>Input</small><b>Blood &amp; gut indicators</b><span>Blood-based markers and a gut microbiome profile</span></div>
+        <div class="flow-step"><img class="flow-img" src={u("assets/img/mindadx/mood.svg")} alt="Wellbeing questionnaire" loading="lazy" width="200" height="130"><small>Input</small><b>How you feel</b><span>Self-reported wellbeing information</span></div>
+        <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+        <div class="flow-step flow-key"><img class="flow-img" src={u("assets/img/mindadx/model.svg")} alt="Wellness model" loading="lazy" width="200" height="130"><small>Integration</small><b>Wellness model</b><span>Combines biological and wellbeing data, built on Malaysian research data</span></div>
+        <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+        <div class="flow-step"><img class="flow-img" src={u("assets/img/mindadx/report.svg")} alt="Wellness report on a phone" loading="lazy" width="200" height="130"><small>Output</small><b>Personal wellness report</b><span>Personalised, evidence-informed wellness recommendations</span></div>
+      </div>
+
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="svc" style="border:1px solid var(--line)"><span class="eyebrow">Foundation</span><h3>What it is built on</h3>
+        <ul class="ticks">
+          <li>Several years of nationally and institutionally funded research on the gut&ndash;brain axis in Malaysian cohorts</li>
+          <li>Peer-reviewed work on the gut microbiota, lifestyle and mood, with more in preparation</li>
+          <li>A functional prototype validated at Technology Readiness Level 5</li>
+        </ul></div>
+      <div class="svc" style="border:1px solid var(--line)"><span class="eyebrow">Position</span><h3>Where it stands</h3>
+        <ul class="ticks">
+          <li>Intellectual property protected through UPNM, with a patent application filed</li>
+          <li>UPNM research ethics approval obtained in 2026</li>
+          <li>A multidisciplinary UPNM team covering microbiology, AI and data modelling, and medicine, with an industry partner</li>
+        </ul></div>
+      <div class="svc" style="border:1px solid var(--line)"><span class="eyebrow">Road ahead</span><h3>What comes next</h3>
+        <ul class="ticks">
+          <li>A feasibility pilot in a real-world setting, toward TRL 6</li>
+          <li>Checking the full laboratory-to-report workflow with partners in blood biomarker analysis and gut microbiome profiling</li>
+          <li>Market validation with users, healthcare professionals and industry, and a research impact assessment</li>
+        </ul></div>
+    </div>
+
+    <div class="cta-box" style="align-items:center;gap:22px">
+      <div class="stack" style="flex:999 1 520px;gap:8px">
+        <b style="font-size:20px;color:#fff">Talk to me about MindaDx Wellness</b>
+        <p>I welcome conversations with laboratories, workplace wellness and HR programmes, healthcare professionals, and funders and agencies that support translational research. MindaDx Wellness is a general wellness tool at research and development stage: it does not diagnose, treat or screen for any medical condition, there is no approved product and no offer of securities here, and any commercial arrangement would be made through UPNM.</p>
+      </div>
+      <a class="btn btn-light" style="flex:0 0 auto" href="mailto:jahwarhar@upnm.edu.my?subject=MindaDx%20Wellness%20enquiry&cc=jahwarharizuan%40gmail.com">Start a conversation</a>
+    </div>
+  </section>
+
+</main>
+</Layout>

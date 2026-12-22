@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { u } from '../../lib/url.js';
+const page = {
+  "lang": "en",
+  "title": "Student Opportunities — MSc & PhD and Ask Dr J | Dr. Jahwarhar Izuan",
+  "description": "MSc and PhD opportunities with Dr. Jahwarhar Izuan Abdul Rashid at UPNM: open projects in microbiology, biosensors, gut microbiome and digital biology, and how to apply.",
+  "canonical": "https://jahwarhar.com/students/",
+  "ogType": "profile",
+  "ogTitle": "Students — MSc & PhD opportunities | Dr. Jahwarhar Izuan",
+  "ogDescription": "MSc and PhD opportunities with Dr. Jahwarhar Izuan Abdul Rashid at UPNM: open projects in microbiology, biosensors, gut microbiome and digital biology, and how to apply.",
+  "ogUrl": "https://jahwarhar.com/students/",
+  "current": "students",
+  "footer": "pro",
+  "skip": [
+    "#main",
+    "Skip to content"
+  ]
+};
+const jsonld = ["{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ProfilePage\",\n  \"mainEntity\": {\n    \"@type\": \"Person\",\n    \"name\": \"Jahwarhar Izuan Abdul Rashid\",\n    \"honorificPrefix\": \"Dr.\",\n    \"url\": \"https://jahwarhar.com/\",\n    \"jobTitle\": \"Senior Lecturer and Deputy Dean (Academic & Undergraduate)\",\n    \"worksFor\": { \"@type\": \"CollegeOrUniversity\", \"name\": \"Universiti Pertahanan Nasional Malaysia\" },\n    \"alumniOf\": [{ \"@type\": \"CollegeOrUniversity\", \"name\": \"Universiti Putra Malaysia\" }, { \"@type\": \"CollegeOrUniversity\", \"name\": \"Universiti Kebangsaan Malaysia\" }],\n    \"identifier\": [\n      { \"@type\": \"PropertyValue\", \"propertyID\": \"ORCID\", \"value\": \"0000-0002-2071-4954\" },\n      { \"@type\": \"PropertyValue\", \"propertyID\": \"Scopus Author ID\", \"value\": \"51764232100\" },\n      { \"@type\": \"PropertyValue\", \"propertyID\": \"ResearcherID\", \"value\": \"J-1534-2019\" }\n    ],\n    \"sameAs\": [\"https://orcid.org/0000-0002-2071-4954\", \"https://scholar.google.com/citations?user=XlFW8UIAAAAJ\", \"https://www.scopus.com/authid/detail.uri?authorId=51764232100\", \"https://www.linkedin.com/in/jahwarhar-izuan-abdul-rashid-phd-703aa141/\"]\n  }\n}"];
+const extraHead = [];
+---
+<Layout {...page} jsonld={jsonld} extraHead={extraHead}>
+<main id="main">
+  <section class="r-hero">
+    <div class="wrap row" style="padding-block:60px 52px;gap:40px;align-items:center">
+      <div class="stack" style="flex:999 1 460px;gap:16px;max-width:760px">
+        <p class="eyebrow">Student opportunities</p>
+        <h1>Study with me: MSc &amp; PhD</h1>
+        <p class="lead">I supervise MSc and PhD research at UPNM in microbiology, biology, biosensors, gut–brain biomarkers, digital biology and related sciences, for local and international candidates.</p>
+        <div class="row" style="gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#ask-dr-j">Ask Dr J a question</a><a class="btn btn-ghost" href="#projects">See open projects</a></div>
+        <div class="chips"><span class="chip chip-c1">1 PhD and 3 MSc graduated</span><span class="chip chip-c2">1 PhD and 2 MSc in progress</span><span class="chip chip-c3">1 project open now</span></div>
+      </div>
+      <div class="hero-photo"><img src={u("assets/img/photos/kyutech-lab-group.jpg")} alt="With members of a host laboratory at Kyushu Institute of Technology" width="1091" height="829" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="band">
+    <div class="wrap section stack" style="gap:28px">
+      <div class="stack" style="gap:10px;max-width:780px">
+        <p class="eyebrow">Prospective MSc &amp; PhD students</p>
+        <h2 class="h2">Projects you could join</h2>
+        <p class="muted" style="font-size:17px">One project is open now. The others are directions I would be glad to supervise and shape with you, matched to your background and to the funding available, including scholarships such as the Malaysia International Scholarship (MIS) for international candidates.</p>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+        <div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="chip chip-c3">Open now</span><span class="chip">MSc · PhD</span></div><h3>Occupational stress and mental-health blood biomarkers</h3><p>Measure blood biomarkers of stress and mental wellbeing in working adults and link them to how people feel at work. Connected to MindaDx Wellness.</p><p class="muted" style="font-size:14px">You will learn: biomarker assays, study design with human participants, statistics</p></div>
+        <div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="chip chip-c1">Project idea</span><span class="chip">MSc</span></div><h3>A smartphone sensor for a bacterial target</h3><p>Build a nanomaterial electrode read by a smartphone potentiostat to detect a marker of a food-, water- or fish-borne bacterium, then test it on real samples.</p><p class="muted" style="font-size:14px">You will learn: microbiology, electrode fabrication, voltammetry</p></div>
+        <div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="chip chip-c2">Project idea</span><span class="chip">MSc · PhD</span></div><h3>Fungi that damage military assets in the tropics</h3><p>Isolate and identify fungi on naval coatings and stored equipment, by culture and nanopore sequencing, and test ways to slow the damage.</p><p class="muted" style="font-size:14px">You will learn: mycology, DNA sequencing, materials testing</p></div>
+        <div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="chip chip-c4">Project idea</span><span class="chip">MSc · PhD</span></div><h3>Machine learning on gut microbiome and biomarker data</h3><p>Combine gut microbiome profiles, blood biomarkers and lifestyle data from Malaysian cohorts to build and test models of mental wellbeing.</p><p class="muted" style="font-size:14px">You will learn: bioinformatics, R or Python, machine learning</p></div>
+        <div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="chip chip-c5">Project idea</span><span class="chip">MSc</span></div><h3>Designing aptamers on the computer for new protein targets</h3><p>Extend my aptamer work to new proteins: predict aptamer structures, dock them against the target and pick the best candidates for a sensor.</p><p class="muted" style="font-size:14px">You will learn: structure prediction, molecular docking, data analysis</p></div>
+      </div>
+      <p class="muted" style="font-size:15px">Have your own idea in microbiology, biology, biosensors or digital biology? <a href="#join">Tell me about it</a>.</p>
+    </div>
+  </section>
+
+  <section id="ask-dr-j" class="band ask-band">
+    <div class="wrap section stack" style="gap:28px">
+      <div class="row" style="gap:32px;align-items:flex-start">
+        <div class="stack" style="flex:999 1 460px;gap:12px;max-width:760px">
+          <p class="eyebrow">Ask Dr J · your MSc &amp; PhD friend online</p>
+          <h2 class="h2">Ask Dr J</h2>
+          <p class="muted" style="font-size:17px">Stuck on something in your postgraduate journey? Ask me about choosing a supervisor, writing a proposal, lab work, data analysis, thesis writing, publishing or life as a research student. You can ask anonymously, in Malay or English. I read every question, and the ones I answer appear below for everyone to learn from.</p>
+          <div class="chips"><span class="chip chip-c1">Applying for MSc/PhD</span><span class="chip chip-c2">Research proposal</span><span class="chip chip-c3">Lab &amp; data</span><span class="chip chip-c4">Thesis &amp; publishing</span><span class="chip chip-c5">Student life</span></div>
+        </div>
+        <div class="card ask-card stack" style="flex:1 1 300px;gap:12px">
+          <h3>Send your question</h3>
+          <p>Your name is optional. Questions appear only after I have answered them, and never with your email address.</p>
+          <a class="btn btn-primary" id="ask-btn" href="mailto:jahwarhar@upnm.edu.my?subject=Ask%20Dr%20J&amp;cc=jahwarharizuan%40gmail.com" data-form="">Ask a question</a>
+          <p class="ask-note">Answers are general advice from my own experience, not an official UPNM decision. For urgent personal or mental-health concerns, please contact your university&rsquo;s counselling service.</p>
+        </div>
+      </div>
+      <div class="stack" style="gap:14px">
+        <h3 class="qa-head">Questions &amp; answers</h3>
+        <div id="qa-list" class="qa-list" data-csv="" data-json={u("data/ask-dr-j.json")} aria-live="polite">
+          <p class="qa-empty">No answered questions yet. Be the first to ask.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="wrap section">
+    <div class="cta-box" style="align-items:flex-start">
+      <div class="stack" style="flex:999 1 520px;gap:16px">
+        <p class="eyebrow" style="color:var(--onac)">Prospective MSc &amp; PhD students</p>
+        <h2 class="h2">Join my lab</h2>
+        <p style="font-size:18px">I welcome candidates who are curious, careful in the lab and willing to learn data analysis. Projects can be in microbiology, biology, biosensors, biomarkers or a related science, and international applicants are welcome, including through the Malaysia International Scholarship (MIS).</p>
+        <p><strong style="color:#fff">Open now:</strong> occupational stress and mental-health blood biomarkers (MSc/PhD). <a href="#projects" style="color:#fff;text-decoration:underline">See all projects</a>.</p>
+        <ol class="howto" style="padding:0;margin:8px 0 0">
+          <li><b>Email me</b>Send your CV, transcripts and a one-page research idea linked to one theme.</li>
+          <li><b>Meet online</b>We discuss your idea, fit and funding options in a short call.</li>
+          <li><b>Apply to UPNM</b>Submit your application to UPNM postgraduate admissions with my agreement to supervise.</li>
+        </ol>
+      </div>
+      <div class="stack" style="flex:1 1 260px;gap:12px">
+        <a class="btn btn-light" href="mailto:jahwarhar@upnm.edu.my?subject=Postgraduate%20supervision%20enquiry&cc=jahwarharizuan%40gmail.com">Enquire about supervision</a>
+        <a class="btn btn-outline-light" href="https://upnm.edu.my">UPNM postgraduate admissions</a>
+        <a class="btn btn-outline-light" href={u("assets/docs/Jahwarhar-Izuan-CV.pdf")} download>Download my CV (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+</Layout>

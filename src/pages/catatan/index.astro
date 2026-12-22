@@ -1,0 +1,29 @@
+---
+// Essay list. Built from public/data/posts.json: add a new essay there and this page, the RSS feed and the sitemap update by themselves.
+import Layout from '../../layouts/Layout.astro';
+import { u } from '../../lib/url.js';
+import Newsletter from '../../components/Newsletter.astro';
+import data from '../../../public/data/posts.json';
+const BULAN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const tarikh = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${BULAN[m - 1]} ${y}`; };
+const desc = 'Catatan Dr J tentang sains, data, kerjaya dan pendidikan, dalam bahasa Melayu yang mudah.';
+---
+<Layout lang="ms" title="Catatan | Dr J" description={desc} canonical="https://jahwarhar.com/catatan/"
+  ogTitle="Catatan" ogDescription={desc} ogUrl="https://jahwarhar.com/catatan/" footer="simple" skip={['#utama', 'Langkau ke kandungan']}
+  extraHead={['<link rel="alternate" type="application/rss+xml" title="Catatan Dr J" href="https://jahwarhar.com/feed.xml">']}>
+<main id="utama" class="wrap section stack" style="gap:28px">
+  <div class="stack" style="gap:8px;max-width:720px">
+    <p class="eyebrow">Catatan Dr J</p>
+    <h1 class="h2" style="font-size:clamp(34px,5vw,46px)">Sains, data &amp; kerjaya, dalam bahasa mudah</h1>
+    <p class="muted" style="font-size:17px">Oleh Dr. Jahwarhar Izuan Abdul Rashid. Versi bertulis video saya, lengkap dengan sumber data. <a href={u('feed.xml')}>Langgan RSS</a></p>
+  </div>
+  <div class="posts">
+    {data.posts.map((p) => (
+      <a class="post-row" href={u(p.url)}><span class="tag">{p.tag}</span>
+        <span class="title">{p.title}<br><span class="muted" style="font-size:15px;font-weight:400">{p.summary}</span></span>
+        <span class="date">{tarikh(p.date)}</span></a>
+    ))}
+  </div>
+</main>
+<Newsletter />
+</Layout>
