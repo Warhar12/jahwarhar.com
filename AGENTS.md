@@ -50,3 +50,4 @@ The home page is a professional profile for research collaboration, research con
 
 - Pen name on social media: warhar. Do not mention Warhar Lab on the site (owner asked to remove it, 22 Dec 2026).
 - MSc/PhD supervision fields: microbiology, biology, biosensors, gut–brain biomarkers and related sciences.
+- Digital biology is the owner's newest field (AI on biological data, in silico design, smartphone health tools); MindaDx Wellness is its flagship. See Home research area 04 and work-with-me #digital-bio.
