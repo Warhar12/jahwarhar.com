@@ -62,3 +62,7 @@ The home page is a professional profile for research collaboration, research con
 - Moderated Q&A. Students submit via J's own Google Form (button #ask-btn, data-form = form URL; mailto fallback until set).
 - Public list reads a published CSV (data-csv on #qa-list) from a separate public Google Sheet with columns: Date, Topic, Question, Display name, Answer — only rows J marked "Ya". Never expose the private response sheet (it may hold emails).
 - Fallback data/ask-dr-j.json ([] = empty state). Render uses textContent only.
+
+## Home hero & gallery (22 Dec 2026, J approved)
+- Hero right side is a colour studio portrait (.hero-portrait, portrait-studio.jpg); the old photo slideshow was removed (site.js slider code is guarded, harmless).
+- #moments: "Moments from my work" grayscale gallery (.bw-grid/.bw-item), colour on hover or on scroll on touch screens. Every other Home section unchanged.
