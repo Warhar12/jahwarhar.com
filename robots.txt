@@ -1,3 +1,4 @@
 User-agent: *
+Disallow: /astro-preview/
 Allow: /
 Sitemap: https://jahwarhar.com/sitemap.xml
