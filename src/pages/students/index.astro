@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { u } from '../../lib/url.js';
+import Projects from '../../components/Projects.astro';
 const page = {
   "lang": "en",
   "title": "Student Opportunities — MSc & PhD and Ask Dr J | Dr. Jahwarhar Izuan",
@@ -42,13 +43,7 @@ const extraHead = [];
         <h2 class="h2">Projects you could join</h2>
         <p class="muted" style="font-size:17px">One project is open now. The others are directions I would be glad to supervise and shape with you, matched to your background and to the funding available, including scholarships such as the Malaysia International Scholarship (MIS) for international candidates.</p>
       </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-        <div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="chip chip-c3">Open now</span><span class="chip">MSc · PhD</span></div><h3>Occupational stress and mental-health blood biomarkers</h3><p>Measure blood biomarkers of stress and mental wellbeing in working adults and link them to how people feel at work. Connected to MindaDx Wellness.</p><p class="muted" style="font-size:14px">You will learn: biomarker assays, study design with human participants, statistics</p></div>
-        <div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="chip chip-c1">Project idea</span><span class="chip">MSc</span></div><h3>A smartphone sensor for a bacterial target</h3><p>Build a nanomaterial electrode read by a smartphone potentiostat to detect a marker of a food-, water- or fish-borne bacterium, then test it on real samples.</p><p class="muted" style="font-size:14px">You will learn: microbiology, electrode fabrication, voltammetry</p></div>
-        <div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="chip chip-c2">Project idea</span><span class="chip">MSc · PhD</span></div><h3>Fungi that damage military assets in the tropics</h3><p>Isolate and identify fungi on naval coatings and stored equipment, by culture and nanopore sequencing, and test ways to slow the damage.</p><p class="muted" style="font-size:14px">You will learn: mycology, DNA sequencing, materials testing</p></div>
-        <div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="chip chip-c4">Project idea</span><span class="chip">MSc · PhD</span></div><h3>Machine learning on gut microbiome and biomarker data</h3><p>Combine gut microbiome profiles, blood biomarkers and lifestyle data from Malaysian cohorts to build and test models of mental wellbeing.</p><p class="muted" style="font-size:14px">You will learn: bioinformatics, R or Python, machine learning</p></div>
-        <div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="chip chip-c5">Project idea</span><span class="chip">MSc</span></div><h3>Designing aptamers on the computer for new protein targets</h3><p>Extend my aptamer work to new proteins: predict aptamer structures, dock them against the target and pick the best candidates for a sensor.</p><p class="muted" style="font-size:14px">You will learn: structure prediction, molecular docking, data analysis</p></div>
-      </div>
+      <Projects />
       <p class="muted" style="font-size:15px">Have your own idea in microbiology, biology, biosensors or digital biology? <a href="#join">Tell me about it</a>.</p>
     </div>
   </section>

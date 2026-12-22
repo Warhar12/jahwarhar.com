@@ -1,4 +1,6 @@
 ---
+import { metric } from '../../lib/metrics.js';
+import PostList from '../../components/PostList.astro';
 import Layout from '../../layouts/Layout.astro';
 import { u } from '../../lib/url.js';
 const page = {
@@ -61,10 +63,10 @@ const extraHead = ["<meta name=\"claude:search\" content=\"Laman peribadi Dr J, 
 
   <section class="wrap" aria-label="Dalam angka" style="padding-bottom:56px">
     <div class="stats">
-      <div class="stat"><b data-metric="tiktok_followers">33.9K</b><span>pengikut TikTok</span></div>
-      <div class="stat"><b data-metric="tiktok_likes">589K</b><span>likes di TikTok</span></div>
-      <div class="stat"><b data-metric="citations">1,497</b><span>sitasi penyelidikan</span></div>
-      <div class="stat"><b data-metric="grants_rm_j">RM2.48J</b><span>dana daripada <span data-metric="grants_count">20</span> geran</span></div>
+      <div class="stat"><b data-metric="tiktok_followers">{metric("tiktok_followers")}</b><span>pengikut TikTok</span></div>
+      <div class="stat"><b data-metric="tiktok_likes">{metric("tiktok_likes")}</b><span>likes di TikTok</span></div>
+      <div class="stat"><b data-metric="citations">{metric("citations")}</b><span>sitasi penyelidikan</span></div>
+      <div class="stat"><b data-metric="grants_rm_j">{metric("grants_rm_j")}</b><span>dana daripada <span data-metric="grants_count">{metric("grants_count")}</span> geran</span></div>
       <div class="stat"><b>69+</b><span>penerbitan</span></div>
     </div>
   </section>
@@ -148,10 +150,7 @@ const extraHead = ["<meta name=\"claude:search\" content=\"Laman peribadi Dr J, 
       </div>
       <div class="stack" style="gap:12px">
         <div class="row" style="justify-content:space-between;align-items:baseline;gap:12px"><h3 style="font-size:22px">Catatan terkini</h3><a href={u("catatan/")} style="font-weight:600;font-size:15px">Semua catatan →</a></div>
-        <div class="posts" id="post-list" data-count="3">
-          <a class="post-row" href={u("catatan/graduan-bekerja-bawah-kelayakan-2025/")}><span class="tag">Kerjaya &amp; data</span><span class="title">Bidang mana graduan Malaysia paling ramai bekerja di bawah kelayakan?</span></a>
-          <a class="post-row" href={u("catatan/wolbachia-nyamuk-denggi/")}><span class="tag">Sains</span><span class="title">Kenapa DBKL lepaskan 2.6 juta nyamuk Aedes? Kenali Wolbachia</span></a>
-        </div>
+        <PostList count={3} />
       </div>
     </div>
   </section>

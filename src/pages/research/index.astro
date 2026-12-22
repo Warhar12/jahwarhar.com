@@ -1,4 +1,5 @@
 ---
+import PubList from '../../components/PubList.astro';
 import Layout from '../../layouts/Layout.astro';
 import { u } from '../../lib/url.js';
 const page = {
@@ -166,11 +167,7 @@ const extraHead = [];
       <button class="filter" type="button" data-topic="gut-brain" aria-pressed="false">Gut microbiome &amp; mental health</button>
       <button class="filter" type="button" data-topic="other" aria-pressed="false">Other</button>
     </div>
-    <div id="pub-list">
-      <div class="pub"><span class="pub-year">2017</span><div class="pub-body"><b>The strategies of DNA immobilization and hybridization detection mechanism in the construction of electrochemical DNA sensor: a review</b><span><em>Sensing and Bio-Sensing Research 16, 19–31</em> · 408 citations</span></div></div>
-      <div class="pub"><span class="pub-year">2020</span><div class="pub-body"><b>A review on colorimetric methods for determination of organophosphate pesticides using gold and silver nanoparticles</b><span><em>Microchimica Acta 187, 131</em> · 174 citations</span></div></div>
-      <div class="pub"><span class="pub-year">2019</span><div class="pub-body"><b>A review of current advances in the detection of organophosphorus chemical warfare agents based biosensor approaches</b><span><em>Sensing and Bio-Sensing Research 26, 100305</em> · 98 citations</span></div></div>
-    </div>
+    <PubList />
     <button class="btn btn-ghost" id="pub-more" type="button" hidden style="align-self:flex-start">Show all</button>
   </section>
 

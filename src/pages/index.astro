@@ -1,6 +1,8 @@
 ---
+import { metric } from '../lib/metrics.js';
 import Layout from '../layouts/Layout.astro';
 import { u } from '../lib/url.js';
+import News from '../components/News.astro';
 const page = {
   "lang": "en",
   "title": "Dr. Jahwarhar Izuan Abdul Rashid — Senior Lecturer & Researcher, UPNM | Microbiology, biosensors, gut microbiome & digital mental health",
@@ -51,14 +53,14 @@ const extraHead = ["<link rel=\"alternate\" hreflang=\"en\" href=\"https://jahwa
 
   <section aria-label="Research impact" style="border-bottom:1px solid var(--line)">
     <div class="wrap stats" style="padding-top:40px;padding-bottom:40px">
-      <div class="stat"><b data-metric="citations">1,497</b><span>citations (<span data-metric="citations_source">Google Scholar</span>)</span></div>
-      <div class="stat"><b data-metric="h_index">17</b><span>h-index · i10-index <span data-metric="i10_index">23</span></span></div>
+      <div class="stat"><b data-metric="citations">{metric("citations")}</b><span>citations (<span data-metric="citations_source">{metric("citations_source")}</span>)</span></div>
+      <div class="stat"><b data-metric="h_index">{metric("h_index")}</b><span>h-index · i10-index <span data-metric="i10_index">{metric("i10_index")}</span></span></div>
       <div class="stat"><b>69+</b><span>publications, reviews &amp; book chapters</span></div>
-      <div class="stat"><b data-metric="grants_count">20</b><span>research grants · <span data-metric="grants_active">5</span> active</span></div>
-      <div class="stat"><b data-metric="grants_rm_m">RM2.48M</b><span>total grant allocation</span></div>
+      <div class="stat"><b data-metric="grants_count">{metric("grants_count")}</b><span>research grants · <span data-metric="grants_active">{metric("grants_active")}</span> active</span></div>
+      <div class="stat"><b data-metric="grants_rm_m">{metric("grants_rm_m")}</b><span>total grant allocation</span></div>
       <div class="stat"><b>7</b><span>postgraduates (2 PhD · 5 MSc) · 4 graduated, 3 ongoing</span></div>
     </div>
-    <p class="wrap muted" style="font-size:13px;padding-bottom:20px;margin-top:-24px">Citations and h-index from Google Scholar; grants and supervision as of December 2026. Updated <span data-metric="updated">2026-12-17</span>.</p>
+    <p class="wrap muted" style="font-size:13px;padding-bottom:20px;margin-top:-24px">Citations and h-index from Google Scholar; grants and supervision as of December 2026. Updated <span data-metric="updated">{metric("updated")}</span>.</p>
   </section>
 
   <section class="affil" aria-label="Institutions and affiliations">
@@ -153,7 +155,7 @@ const extraHead = ["<link rel=\"alternate\" hreflang=\"en\" href=\"https://jahwa
     <div class="wrap section two-col">
       <div class="stack" style="gap:18px">
         <div class="stack" style="gap:6px"><p class="eyebrow">Latest</p><h2 class="h2">Recent highlights</h2></div>
-        <div class="hl"><a class="hl-item" href="https://doi.org/10.47836/mjmhs.v22i1.1475"><span class="hl-date">2026</span><span class="hl-tag">Paper</span><span class="hl-text">Gut microbiota and lifestyle factors in bipolar and major depressive disorders, <em>Malaysian Journal of Medicine and Health Sciences</em></span></a><a class="hl-item" href="https://doi.org/10.58247/jdset-2026-0901-11"><span class="hl-date">2026</span><span class="hl-tag">Paper</span><span class="hl-text">Reduced graphene oxide immunosensor for cortisol, the stress hormone, <em>Journal of Defence Science Engineering &amp; Technology</em></span></a><a class="hl-item" href={u("ventures/#mindadx")}><span class="hl-date">2026</span><span class="hl-tag">MindaDx</span><span class="hl-text">University ethics approval for the MindaDx Wellness research programme</span></a><div class="hl-item"><span class="hl-date">2026</span><span class="hl-tag">Award</span><span class="hl-text">Winner, #TelaahPensyarah, Ministry of Higher Education</span></div><a class="hl-item" href={u("leadership/#leadership")}><span class="hl-date">Apr 2026</span><span class="hl-tag">Role</span><span class="hl-text">Appointed Deputy Dean (Academic &amp; Undergraduate), Centre for Defence Foundation Studies</span></a><a class="hl-item" href={u("leadership/#international")}><span class="hl-date">Dec 2025</span><span class="hl-tag">Fellowship</span><span class="hl-text">Completed the Matsumae International Foundation fellowship at Kyushu Institute of Technology</span></a></div>
+        <News />
       </div>
       <div class="stack" style="gap:18px">
         <div class="row" style="justify-content:space-between;align-items:flex-end;gap:12px"><div class="stack" style="gap:6px"><p class="eyebrow">Publications</p><h2 class="h2">Key papers</h2></div><a href={u("research/#publications")} style="font-weight:600;font-size:15px">All 69+ publications →</a></div>
@@ -218,8 +220,8 @@ const extraHead = ["<link rel=\"alternate\" hreflang=\"en\" href=\"https://jahwa
         <h2 class="h2">Science communication as “Dr J”</h2>
         <p style="font-size:17px;color:var(--ink2)">Online I go by the pen name <b>warhar</b>. As &ldquo;Dr J&rdquo; I explain science, research careers and higher education in Malay on TikTok, Instagram and in short essays.</p>
         <div class="stats" style="gap:24px 40px">
-          <div class="stat"><b data-metric="tiktok_followers">33.9K</b><span>TikTok followers</span></div>
-          <div class="stat"><b data-metric="tiktok_likes">589.7K</b><span>likes on TikTok</span></div>
+          <div class="stat"><b data-metric="tiktok_followers">{metric("tiktok_followers")}</b><span>TikTok followers</span></div>
+          <div class="stat"><b data-metric="tiktok_likes">{metric("tiktok_likes")}</b><span>likes on TikTok</span></div>
         </div>
       </div>
       <div class="stack" style="flex:1 1 260px;gap:12px">
