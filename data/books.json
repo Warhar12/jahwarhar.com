@@ -1,0 +1,21 @@
+{
+ "_panduan": "Buku di tab Writing. status: 'soon' (akan datang) atau 'out' (sudah terbit). link boleh kosong. cover: gambar kulit buku dalam assets/img/ (pilihan).",
+ "books": [
+  {
+   "title": "Jalan Pulang ke Dalam",
+   "status": "soon",
+   "kind": "Memoir",
+   "summary": "A spiritual memoir, in Malay, about the soul, the mind and love.",
+   "cta": "Want to know when it comes out?",
+   "link": "#subscribe"
+  },
+  {
+   "title": "Belajar Docking dan Simulasi Molekul dengan Mudah",
+   "status": "guide",
+   "kind": "Guidebook",
+   "summary": "A Malay-language guide for anyone who wants to start learning in silico research.",
+   "cta": "Ask about this book",
+   "link": "mailto:jahwarhar@upnm.edu.my?subject=Docking%20guidebook&cc=jahwarharizuan%40gmail.com"
+  }
+ ]
+}

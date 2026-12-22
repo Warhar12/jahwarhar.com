@@ -1,0 +1,30 @@
+---
+// One essay page: put the text between <Article ...> and </Article>.
+// Remember to add the essay to public/data/posts.json too, so it shows in the lists, RSS and sitemap.
+import Layout from '../layouts/Layout.astro';
+import Newsletter from './Newsletter.astro';
+const { title, tag, date, minutes, description, url, source } = Astro.props;
+const BULAN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const [y, m, d] = date.split('-').map(Number);
+const tarikh = `${d} ${BULAN[m - 1]} ${y}`;
+const full = `https://jahwarhar.com${url}`;
+const jsonld = [JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, datePublished: date, inLanguage: 'ms',
+  author: { '@type': 'Person', name: 'Jahwarhar Izuan Abdul Rashid', url: 'https://jahwarhar.com/' },
+  mainEntityOfPage: full, image: 'https://jahwarhar.com/assets/img/og-image.png',
+})];
+---
+<Layout lang="ms" title={`${title} | Dr J`} description={description} canonical={full} ogType="article" ogTitle={title}
+  ogDescription={description} ogUrl={full} current="writing" footer="simple" skip={['#utama', 'Langkau ke kandungan']} jsonld={jsonld}
+  extraHead={['<link rel="alternate" type="application/rss+xml" title="Catatan Dr J" href="https://jahwarhar.com/feed.xml">']}>
+<main id="utama">
+<article class="article">
+  <p class="eyebrow">{tag}</p>
+  <h1>{title}</h1>
+  <p class="meta">Oleh <strong style="color:var(--ink)">Dr. Jahwarhar Izuan Abdul Rashid</strong> · {tarikh} · {minutes} minit bacaan</p>
+  <div style="margin-top:28px"><slot /></div>
+  {source && <p class="note">Diterbitkan asalnya di {source.name}. <a href={source.url}>Baca hantaran asal →</a></p>}
+</article>
+</main>
+<Newsletter />
+</Layout>

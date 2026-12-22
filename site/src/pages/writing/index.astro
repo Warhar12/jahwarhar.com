@@ -1,0 +1,74 @@
+---
+// Writing tab: books (public/data/books.json) and articles & essays (public/data/posts.json).
+import Layout from '../../layouts/Layout.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { u } from '../../lib/url.js';
+import books from '../../../public/data/books.json';
+import posts from '../../../public/data/posts.json';
+const BULAN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const tarikh = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${BULAN[m - 1]} ${y}`; };
+const desc = 'Books, science articles and essays by Dr. Jahwarhar Izuan Abdul Rashid, mostly in Malay: biosensors, microbiology, data and careers explained simply.';
+const href = (l) => (!l ? null : /^(https?:|mailto:|#)/.test(l) ? l : u(l));
+---
+<Layout lang="en" title="Writing — books, science articles and essays | Dr. Jahwarhar Izuan" description={desc}
+  canonical="https://jahwarhar.com/writing/" ogTitle="Writing — Dr. Jahwarhar Izuan" ogDescription={desc} ogUrl="https://jahwarhar.com/writing/"
+  current="writing" footer="pro" extraHead={['<link rel="alternate" type="application/rss+xml" title="Catatan Dr J" href="https://jahwarhar.com/feed.xml">']}>
+<main id="main">
+  <section class="r-hero" id="writing">
+    <div class="wrap row" style="padding-block:60px 52px;gap:40px;align-items:center">
+      <div class="stack" style="flex:999 1 460px;gap:16px;max-width:760px">
+        <p class="eyebrow">Writing</p>
+        <h1>Books, science articles and essays</h1>
+        <p class="lead">I write to make science easier to understand, mostly in Malay: sensor technology, microbiology, data and careers, plus a memoir and a guidebook.</p>
+        <div class="row" style="gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#articles">Read the articles</a><a class="btn btn-ghost" href="#books">See the books</a></div>
+      </div>
+      <div class="hero-photo"><img src={u('assets/img/photos/kyutech-notebook.jpg')} alt="Writing laboratory notes at Kyushu Institute of Technology" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section id="articles" class="paper">
+    <div class="wrap section stack" style="gap:28px">
+      <div class="row" style="justify-content:space-between;align-items:flex-end;gap:16px">
+        <div class="stack" style="gap:8px;max-width:720px">
+          <p class="eyebrow">Articles &amp; essays · in Malay</p>
+          <h2 class="h2">Science, data &amp; careers, explained simply</h2>
+          <p class="muted" style="font-size:17px">Short pieces on new sensor research and the science behind the news. Some first appeared on the SENSOR Malaysia page; others are written versions of my videos.</p>
+        </div>
+        <a href={u('feed.xml')} style="font-weight:600;font-size:15px">RSS feed →</a>
+      </div>
+      <div class="posts">
+        {posts.posts.map((p) => (
+          <a class="post-row" href={u(p.url)}><span class="tag">{p.tag}</span>
+            <span class="title">{p.title}<br><span class="muted" style="font-size:15px;font-weight:400">{p.summary}</span></span>
+            <span class="date">{tarikh(p.date)}</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="books" class="band">
+    <div class="wrap section stack" style="gap:28px">
+      <div class="stack" style="gap:8px;max-width:720px">
+        <p class="eyebrow">Books</p>
+        <h2 class="h2">Books &amp; guides</h2>
+      </div>
+      <div class="row" style="gap:28px">
+        {books.books.map((b) => (
+          <div class="book lift">
+            <div class="book-cover" style="flex-direction:column">{b.cover ? <img src={u(b.cover)} alt={`Cover of ${b.title}`}> : <Fragment>{b.title}<small style="display:block;margin-top:10px;font-family:Inter,sans-serif;font-weight:500;font-size:10px;line-height:1.3">Jahwarhar Izuan Abdul Rashid</small></Fragment>}</div>
+            <div class="stack" style="gap:8px;flex:1 1 0;min-width:0">
+              <span class={b.status === 'soon' ? 'badge badge-soon' : 'badge'}>{b.status === 'soon' ? 'Coming soon' : b.kind}</span>
+              <h3 style="font-size:22px">{b.title}</h3>
+              <p style="font-size:14px;font-weight:600;color:var(--ink2)">by Dr. Jahwarhar Izuan Abdul Rashid</p>
+              <p class="muted" style="font-size:15px">{b.summary}</p>
+              {b.link && <a href={href(b.link)} style="font-weight:600;font-size:14px">{b.cta} →</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <div id="subscribe"></div>
+</main>
+<Newsletter />
+</Layout>
