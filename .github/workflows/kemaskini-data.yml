@@ -1,14 +1,11 @@
-# Automasi jahwarhar.com
-# 1) Setiap Isnin 9 pagi (waktu Malaysia): kemas kini publikasi & angka sitasi dari OpenAlex
-# 2) Setiap kali anda edit fail: jana semula senarai catatan, feed RSS dan sitemap
+# Automasi jahwarhar.com (versi Astro)
+# Setiap Isnin 9 pagi (waktu Malaysia): kemas kini publikasi & angka sitasi dari OpenAlex.
+# Selepas itu laman dibina semula secara automatik oleh deploy.yml.
 name: Kemas kini data laman
 
 on:
   schedule:
     - cron: "17 1 * * 1"   # 01:17 UTC Isnin = 09:17 MYT
-  push:
-    branches: [main]
-    paths: ["data/posts.json", "scripts/**"]
   workflow_dispatch: {}
 
 permissions:
@@ -27,13 +24,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Ambil data terkini dari OpenAlex
-        if: github.event_name != 'push'
         run: python scripts/update_data.py
-      - name: Jana catatan, RSS dan sitemap
-        run: python scripts/build.py
       - name: Simpan perubahan
         run: |
           git config user.name "jahwarhar-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A data catatan feed.xml sitemap.xml
+          git add -A public/data
           if git diff --cached --quiet; then echo "Tiada perubahan."; else git commit -m "Kemas kini automatik: $(date -u +%Y-%m-%d)" && git push; fi

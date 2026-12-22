@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kemas kini automatik data/publications.json dan data/metrics.json dari OpenAlex.
+"""Kemas kini automatik public/data/publications.json dan public/data/metrics.json dari OpenAlex.
 
 OpenAlex ialah pangkalan data akademik terbuka (https://openalex.org) dan percuma.
 Profil: ORCID 0000-0002-2071-4954. Dijalankan setiap minggu oleh GitHub Actions.
@@ -32,7 +32,7 @@ aid = author["id"].rsplit("/", 1)[-1]
 stats = author.get("summary_stats", {})
 
 # --- metrics
-mpath = ROOT / "data/metrics.json"
+mpath = ROOT / "public/data/metrics.json"
 metrics = json.loads(mpath.read_text(encoding="utf-8"))
 if metrics.get("auto", True):
     metrics.update({
@@ -77,7 +77,7 @@ if len(out) < 20:
     sys.exit(0)
 
 out.sort(key=lambda x: (-x["year"], -x["cites"]))
-ppath = ROOT / "data/publications.json"
+ppath = ROOT / "public/data/publications.json"
 old = json.loads(ppath.read_text(encoding="utf-8"))
 ppath.write_text(json.dumps({"_panduan": old.get("_panduan", ""), "source": "OpenAlex (automatik)", "updated": today, "works": out},
                             ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
