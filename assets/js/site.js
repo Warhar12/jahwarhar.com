@@ -55,7 +55,7 @@ async function getJSON(path) {
 })();
 
 /* ---------- angka impak ---------- */
-(async () => {
+window.__metrics = (async () => {
   const els = $$('[data-metric]');
   if (!els.length) return;
   const m = await getJSON('/data/metrics.json');
@@ -175,3 +175,48 @@ async function getJSON(path) {
 
 /* tahun semasa di footer */
 $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+/* ---------- animasi: muncul semasa skrol ---------- */
+(() => {
+  if (reduceMotion() || !('IntersectionObserver' in window)) return;
+  const sel = '.card, .path, .svc, .stat, .pub, .step, .tl, .kp, .hl-item, .flow-step, .video, .gallery figure, .evo figure, .section .h2, .platform, .newsletter, .cta-box';
+  const vh = window.innerHeight;
+  const els = $$(sel).filter((el) => !el.closest('.r-hero, .hero') && el.getBoundingClientRect().top > vh * 0.92);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach((el) => {
+    const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.matches(sel)) : [];
+    const k = Math.max(0, sibs.indexOf(el));
+    el.style.transitionDelay = `${Math.min(k, 4) * 80}ms`;
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+})();
+
+/* ---------- animasi: angka mengira naik ---------- */
+(async () => {
+  if (reduceMotion() || !('IntersectionObserver' in window)) return;
+  try { await window.__metrics; } catch (e) {}
+  const nums = $$('.stats .stat > b');
+  const run = (el) => {
+    const txt = el.textContent.trim();
+    const m = txt.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);
+    if (!m) return;
+    const pre = m[1], raw = m[2], post = m[3];
+    const target = parseFloat(raw.replace(/,/g, ''));
+    const dec = (raw.split('.')[1] || '').length, comma = raw.includes(',');
+    const fmt = (v) => { const s = v.toFixed(dec); return comma ? Number(s).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : s; };
+    const t0 = performance.now(), dur = 1200;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + fmt(target * e) + post;
+      if (p < 1) requestAnimationFrame(step); else el.textContent = txt;
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } });
+  }, { threshold: 0.4 });
+  nums.forEach((el) => io.observe(el));
+})();
