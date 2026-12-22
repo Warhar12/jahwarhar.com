@@ -194,6 +194,22 @@ const extraHead = [];
     <button class="btn btn-ghost" id="pub-more" type="button" hidden style="align-self:flex-start">Show all</button>
   </section>
 
+  <section id="funded-projects" class="wrap section stack" style="gap:28px">
+    <div class="stack" style="gap:10px;max-width:780px">
+      <p class="eyebrow">Funded projects</p>
+      <h2 class="h2">Projects by research grant</h2>
+      <p style="font-size:17px;color:var(--ink2)">The projects behind my research areas, listed by the grant that funds them.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        <article class="card stack" style="gap:10px"><span class="chip chip-c2" style="align-self:flex-start">Gut microbiome &amp; mental health</span><h3 style="font-size:19px">Gut microbiota profiling of individuals with mood disorders and its influence on blood neurotransmitter levels</h3><p class="muted" style="font-size:13.5px;font-family:'IBM Plex Mono',monospace">Principal investigator · FRGS · Nov 2020 – Oct 2023 · J0263 · R0112</p><p>Compared the gut bacteria and blood neurotransmitters, such as glutamate, GABA and serotonin, of people with mood disorders and healthy people, to find biomarkers that come from the gut.</p><p style="font-size:14px"><a href={u("research/#research-gut")}>Gut–brain research →</a></p></article>
+        <article class="card stack" style="gap:10px"><span class="chip chip-c2" style="align-self:flex-start">Gut microbiome &amp; mental health</span><h3 style="font-size:19px">Multi-omic gut microbiome and protein biomarker signatures for machine learning-based classification of bipolar disorder, major depression and healthy states</h3><p class="muted" style="font-size:13.5px;font-family:'IBM Plex Mono',monospace">Principal investigator · UPNM short-term grant · in progress · J0407</p><p>Combines gut microbiome and blood protein data and trains machine-learning models to tell bipolar disorder, major depression and healthy states apart. This is the research base of MindaDx Wellness.</p><p style="font-size:14px"><a href={u("ventures/#mindadx")}>MindaDx Wellness →</a></p></article>
+        <article class="card stack" style="gap:10px"><span class="chip chip-c1" style="align-self:flex-start">Wound &amp; infection sensors</span><h3 style="font-size:19px">Enhancing the performance of a smartphone-powered biosensor for multiple marker detection in wound monitoring</h3><p class="muted" style="font-size:13.5px;font-family:'IBM Plex Mono',monospace">Research fellow · Matsumae International Foundation · Jul – Dec 2025 · Kyushu Institute of Technology, Japan</p><p>Improving a smartphone-read sensor that measures several wound markers at once, hosted by Prof. Shinobu Sato.</p><p style="font-size:14px"><a href="#wound">Wound sensors →</a></p></article>
+        <article class="card stack" style="gap:10px"><span class="chip chip-c1" style="align-self:flex-start">Wound &amp; infection sensors</span><h3 style="font-size:19px">Electrochemical behaviour of pyocyanin on graphene nanocomposite-modified electrodes for diagnosing <em>Pseudomonas aeruginosa</em> infections</h3><p class="muted" style="font-size:13.5px;font-family:'IBM Plex Mono',monospace">Principal investigator · R0080</p><p>Studies how pyocyanin, the toxin of <em>P. aeruginosa</em>, reacts on graphene-based electrodes, toward a quick electrical test for this infection.</p><p style="font-size:14px"><a href="https://doi.org/10.1016/j.msec.2020.111625">Pyocyanin sensor paper, 2020 →</a></p></article>
+        <article class="card stack" style="gap:10px"><span class="chip chip-c1" style="align-self:flex-start">Wound &amp; infection sensors</span><h3 style="font-size:19px">In silico design of novel guanine-rich ssDNA aptamers for pyocyanin detection in a portable electrochemical smart biosensor</h3><p class="muted" style="font-size:13.5px;font-family:'IBM Plex Mono',monospace">Principal investigator · Q0007</p><p>Designs short DNA strands (aptamers) on the computer that catch pyocyanin, so they can be used in a portable, phone-read sensor.</p><p style="font-size:14px"><a href="#in-silico">In silico design →</a></p></article>
+        <article class="card stack" style="gap:10px"><span class="chip chip-c3" style="align-self:flex-start">Defence &amp; materials</span><h3 style="font-size:19px">CENTROP Initiative: standardized protocols for mitigating fungal biofouling on Malaysian Navy coatings using local isolates</h3><p class="muted" style="font-size:13.5px;font-family:'IBM Plex Mono',monospace">Principal investigator · Centre of Tropicalisation, UPNM · PS085</p><p>Builds standard laboratory tests of how well coatings resist the fungi that grow on Navy equipment, using fungi isolated in Malaysia.</p></article>
+    </div>
+  </section>
+
   <section id="grants" class="dark">
     <div class="wrap section stack" style="gap:36px">
       <div class="row" style="justify-content:space-between;align-items:flex-end;gap:16px">
@@ -210,14 +226,7 @@ const extraHead = [];
         <div class="bar-row"><span class="k">RACER <em>· 1 grant</em></span><div class="bar" role="img" aria-label="RM31,400"><i style="width:2%"></i></div><span class="v">RM31,400</span></div>
         <div class="bar-row"><span class="k">Industry <em>· 2 grants</em></span><div class="bar" role="img" aria-label="RM20,000"><i style="width:1.5%"></i></div><span class="v">RM20,000</span></div>
       </div>
-      <div class="stack">
-        <p class="eyebrow" style="color:#9FB3B9;margin-bottom:10px">Selected grants as principal investigator</p>
-        <div class="grant"><code>J0407</code><span>Multi-omic gut microbiome and protein biomarker signatures for machine learning-based classification of bipolar disorder, major depression and healthy states</span></div>
-        <div class="grant"><code>J0263 · R0112</code><span>Gut microbiota profiling of individuals with mood disorders and its influence on blood neurotransmitter levels</span></div>
-        <div class="grant"><code>Q0007</code><span>In silico design of novel guanine-rich ssDNA aptamers for pyocyanin detection in a portable electrochemical smart biosensor</span></div>
-        <div class="grant"><code>PS085</code><span>CENTROP Initiative: standardized protocols for mitigating fungal biofouling on Malaysian Navy coatings using local isolates</span></div>
-        <div class="grant"><code>R0080</code><span>Electrochemical behaviour of pyocyanin on graphene nanocomposite-modified electrodes for diagnosing <em>Pseudomonas aeruginosa</em> infections</span></div>
-      </div>
+      <p style="font-size:16px;color:#C9D6D9">Projects I lead are described above, under <a href="#funded-projects" style="color:#fff">Projects by research grant</a>.</p>
       <div class="stack" style="gap:12px">
         <p class="eyebrow" style="color:#9FB3B9">Also contributing to</p>
         <div class="chips"><span class="chip">Nerve agent &amp; organophosphate detection</span><span class="chip">Sarin–aptamer docking &amp; MD</span><span class="chip">Marine &amp; naval antifouling</span><span class="chip">PFAS molecularly imprinted polymers</span><span class="chip">Infantry psychological fitness biosensors</span><span class="chip">Wound biomarker sensing</span><span class="chip">Nitrocellulose propellant storage</span><span class="chip">Stem cell regeneration</span></div>
