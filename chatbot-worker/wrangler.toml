@@ -1,0 +1,16 @@
+name = "jahwarhar-chatbot"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "https://jahwarhar.com,https://www.jahwarhar.com"
+
+# Each visitor (by IP) can send at most 8 messages a minute.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }
+
+# The Claude API key is a secret, never stored here:
+#   npx wrangler secret put ANTHROPIC_API_KEY

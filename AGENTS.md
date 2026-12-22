@@ -62,3 +62,8 @@ The home page is a professional profile for research collaboration, research con
 - Moderated Q&A. Students submit via J's own Google Form (button #ask-btn, data-form = form URL; mailto fallback until set).
 - Public list reads a published CSV (data-csv on #qa-list) from a separate public Google Sheet with columns: Date, Topic, Question, Display name, Answer — only rows J marked "Ya". Never expose the private response sheet (it may hold emails).
 - Fallback data/ask-dr-j.json ([] = empty state). Render uses textContent only.
+
+## Website assistant (branch `chatbot`, not live yet)
+- chatbot-worker/: Cloudflare Worker (TypeScript, @anthropic-ai/sdk 1.24.0) calling claude-opus-5-6, effort low, fallbacks default, site content as cached system prompt from scripts/build_chat_knowledge.py.
+- Widget: assets/js/chatbot.js (+ assets/css/chatbot.css), loaded only when a page includes the script tag with data-endpoint. Not on any page until J approves.
+- Key lives only as the Worker secret ANTHROPIC_API_KEY. Rebuild knowledge.ts after content changes.
