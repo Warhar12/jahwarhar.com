@@ -31,9 +31,9 @@ async function getJSON(path) {
   const root = me.src.replace(/js\/site\.js.*$/, '');
   const add = (tag, attrs) => { const el = document.createElement(tag); Object.assign(el, attrs); (tag === 'script' ? document.body : document.head).appendChild(el); return el; };
   add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap' });
-  add('link', { rel: 'stylesheet', href: root + 'css/v3.css?v=1' });
+  add('link', { rel: 'stylesheet', href: root + 'css/v3.css?v=2' });
   const mot = add('script', { src: root + 'vendor/motion-15.0.3.js' });
-  mot.onload = () => add('script', { src: root + 'js/v3.js?v=1' });
+  mot.onload = () => add('script', { src: root + 'js/v3.js?v=2' });
   document.documentElement.classList.add('v3');
   const tag = document.createElement('a');
   tag.href = '?design=old'; tag.textContent = 'Preview: new design · back to current';

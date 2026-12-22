@@ -22,8 +22,13 @@
       if (!m) return;
       const [, pre, num, post] = m, target = parseFloat(num.replace(/,/g, '')), dec = (num.split('.')[1] || '').length, comma = num.includes(',');
       const fmt = v => pre + (comma ? Math.round(v).toLocaleString('en-US') : v.toFixed(dec)) + post;
-      b.textContent = fmt(0);
-      M.inView(b, () => { M.animate(0, target, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: v => { b.textContent = fmt(v); } }); }, { amount: 0.6 });
+      // The real figure stays until the stat is on screen, so nobody ever reads a 0.
+      M.inView(b, () => {
+        b.style.minWidth = b.offsetWidth + 'px';
+        try { M.animate(0, target, { duration: 1.4, ease: [0.16, 1, 0.3, 1], onUpdate: v => { b.textContent = fmt(v); }, onComplete: () => { b.textContent = raw; } }); }
+        catch (e) { b.textContent = raw; }
+        setTimeout(() => { b.textContent = raw; }, 1800);
+      }, { amount: 0.3 });
     });
   }
 
