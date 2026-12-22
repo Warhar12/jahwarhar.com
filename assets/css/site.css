@@ -473,3 +473,8 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 .qa-text { white-space: pre-line; line-height: 1.6; }
 .qa-a { background: #EEF6F6; border-radius: 14px; padding: 14px; margin-left: 52px; }
 @media (max-width: 600px) { .qa-a { margin-left: 0; } }
+
+/* ---- v9: kelayakan di bawah nama (Home) ---- */
+.degrees { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 2px; }
+.degrees span { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--ink2); }
+.degrees b { color: #087E83; font-weight: 700; }
