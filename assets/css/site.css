@@ -321,7 +321,7 @@ img { max-width: 100%; display: block; }
 .svc-for { font-size: 13px; color: var(--ac); font-weight: 600; margin-top: auto; padding-top: 6px; line-height: 1.5; }
 .note { font-size: 14px; color: var(--ink2); line-height: 1.6; max-width: 860px; border-left: 3px solid var(--line); padding-left: 16px; }
 .nav-links .short { display: none; }
-@media (max-width: 1280px) { .nav-links .long { display: none; } .nav-links .short { display: inline; } }
+@media (max-width: 1180px) { .nav-links .long { display: none; } .nav-links .short { display: inline; } }
 
 /* ikon pada kad */
 .ico { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: var(--tint); color: var(--ac); flex: 0 0 auto; align-self: flex-start; }
@@ -419,7 +419,8 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 .process li:nth-child(4)::before { background: #6366F1; }
 .process b { font-size: 17px; }
 .process span { font-size: 14px; color: var(--ink2); line-height: 1.5; }
-@media (min-width: 861px) and (max-width: 1360px) { .nav-links { gap: 4px 16px; } }
+@media (min-width: 861px) and (max-width: 1440px) { .nav-links { gap: 4px 14px; font-size: 14px; } }
+@media (min-width: 861px) and (max-width: 1100px) { .nav-links { gap: 4px 11px; font-size: 13.5px; } }
 
 /* ---- v5: slaid foto di hero Home ---- */
 .hero-slider { flex: 1 1 420px; max-width: 540px; min-width: 0; }
