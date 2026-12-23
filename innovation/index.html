@@ -73,6 +73,7 @@
     </div>
     <div class="nav-tools">
       
+      <button class="search-btn" type="button" data-search-open aria-label="Search this site"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
     </div>
   </nav>
@@ -170,8 +171,58 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
 })();
 </script>
+<div class="search-modal" data-search hidden>
+  <div class="search-sheet" role="dialog" aria-modal="true" aria-label="Search this site">
+    <button class="search-close" type="button" data-search-close aria-label="Close search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+    <div id="pagefind-ui"></div>
+  </div>
+</div>
+<script>(function(){const base = "/pagefind/";
+
+(function () {
+  var modal = document.querySelector('[data-search]');
+  if (!modal) return;
+  var loaded = false, ui = null;
+  function load() {
+    if (loaded) return Promise.resolve();
+    loaded = true;
+    var css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = base + 'pagefind-ui.css';
+    document.head.appendChild(css);
+    return import(base + 'pagefind-ui.js').then(function () {
+      ui = new window.PagefindUI({ element: '#pagefind-ui', showSubResults: true, showImages: false });
+    }).catch(function () {
+      document.getElementById('pagefind-ui').innerHTML =
+        '<p style="padding:14px;color:#4B5B66">Search is not available on this preview. It works on the live site.</p>';
+    });
+  }
+  function open() {
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    load().then(function () {
+      var i = modal.querySelector('input');
+      if (i) i.focus();
+    });
+  }
+  function close() { modal.hidden = true; document.documentElement.style.overflow = ''; }
+  document.querySelectorAll('[data-search-open]').forEach(function (b) { b.addEventListener('click', open); });
+  modal.querySelector('[data-search-close]').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) close();
+    if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && modal.hidden) {
+      var tag = (document.activeElement || {}).tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault(); open();
+    }
+  });
+})();
+})();</script>
 <script src="/assets/vendor/motion-15.0.3.js" defer></script>
 <script src="/assets/js/site.js?v=20261222c" defer></script>
 <script src="/assets/js/v3.js?v=20261222c" defer></script>
+
 </body>
 </html>

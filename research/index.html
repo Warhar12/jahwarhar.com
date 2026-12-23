@@ -73,6 +73,7 @@
     </div>
     <div class="nav-tools">
       
+      <button class="search-btn" type="button" data-search-open aria-label="Search this site"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
     </div>
   </nav>
@@ -225,6 +226,63 @@
       <div class="stack" style="gap:6px"><h2 class="h2">Publications</h2><p class="muted">69+ publications, reviews and book chapters in total. Full record on Google Scholar.</p></div>
       <a href="https://scholar.google.com/citations?user=XlFW8UIAAAAJ" style="font-weight:600;font-size:15px">Google Scholar profile →</a>
     </div>
+    <figure class="pubchart">
+  <figcaption>
+    <b>42 indexed works, 2011&ndash;2026</b>
+    <span>Publications per year, from OpenAlex. Updated weekly.</span>
+  </figcaption>
+  <div class="pc-bars" role="img" aria-label="Bar chart of publications per year from 2011 to 2026. 2011: 1, 2012: 1, 2013: 2, 2014: 1, 2015: 2, 2016: 1, 2017: 1, 2018: 3, 2019: 4, 2020: 4, 2021: 3, 2022: 2, 2023: 2, 2024: 4, 2025: 4, 2026: 7.">
+    <div class="pc-col">
+        <div class="pc-bar" style="height:14.285714285714285%" data-n="1"><span>1</span></div>
+        <small>11</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:14.285714285714285%" data-n="1"><span>1</span></div>
+        <small>12</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:28.57142857142857%" data-n="2"><span>2</span></div>
+        <small>13</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:14.285714285714285%" data-n="1"><span>1</span></div>
+        <small>14</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:28.57142857142857%" data-n="2"><span>2</span></div>
+        <small>15</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:14.285714285714285%" data-n="1"><span>1</span></div>
+        <small>16</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:14.285714285714285%" data-n="1"><span>1</span></div>
+        <small>17</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:42.857142857142854%" data-n="3"><span>3</span></div>
+        <small>18</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:57.14285714285714%" data-n="4"><span>4</span></div>
+        <small>19</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:57.14285714285714%" data-n="4"><span>4</span></div>
+        <small>20</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:42.857142857142854%" data-n="3"><span>3</span></div>
+        <small>21</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:28.57142857142857%" data-n="2"><span>2</span></div>
+        <small>22</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:28.57142857142857%" data-n="2"><span>2</span></div>
+        <small>23</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:57.14285714285714%" data-n="4"><span>4</span></div>
+        <small>24</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:57.14285714285714%" data-n="4"><span>4</span></div>
+        <small>25</small>
+      </div><div class="pc-col">
+        <div class="pc-bar" style="height:100%" data-n="7"><span>7</span></div>
+        <small>26</small>
+      </div>
+  </div>
+</figure>
     <div class="stack" style="gap:6px">
       <h3 style="font-size:22px">Key papers</h3>
       <p class="muted" style="font-size:15px">Six papers that show the core of my work: sensor design, chemical threat detection, and the gut–brain and stress biomarker studies.</p>
@@ -373,8 +431,58 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
 })();
 </script>
+<div class="search-modal" data-search hidden>
+  <div class="search-sheet" role="dialog" aria-modal="true" aria-label="Search this site">
+    <button class="search-close" type="button" data-search-close aria-label="Close search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+    <div id="pagefind-ui"></div>
+  </div>
+</div>
+<script>(function(){const base = "/pagefind/";
+
+(function () {
+  var modal = document.querySelector('[data-search]');
+  if (!modal) return;
+  var loaded = false, ui = null;
+  function load() {
+    if (loaded) return Promise.resolve();
+    loaded = true;
+    var css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = base + 'pagefind-ui.css';
+    document.head.appendChild(css);
+    return import(base + 'pagefind-ui.js').then(function () {
+      ui = new window.PagefindUI({ element: '#pagefind-ui', showSubResults: true, showImages: false });
+    }).catch(function () {
+      document.getElementById('pagefind-ui').innerHTML =
+        '<p style="padding:14px;color:#4B5B66">Search is not available on this preview. It works on the live site.</p>';
+    });
+  }
+  function open() {
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    load().then(function () {
+      var i = modal.querySelector('input');
+      if (i) i.focus();
+    });
+  }
+  function close() { modal.hidden = true; document.documentElement.style.overflow = ''; }
+  document.querySelectorAll('[data-search-open]').forEach(function (b) { b.addEventListener('click', open); });
+  modal.querySelector('[data-search-close]').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) close();
+    if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && modal.hidden) {
+      var tag = (document.activeElement || {}).tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault(); open();
+    }
+  });
+})();
+})();</script>
 <script src="/assets/vendor/motion-15.0.3.js" defer></script>
 <script src="/assets/js/site.js?v=20261222c" defer></script>
 <script src="/assets/js/v3.js?v=20261222c" defer></script>
+
 </body>
 </html>
