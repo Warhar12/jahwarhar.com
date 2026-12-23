@@ -2,6 +2,7 @@
 // One layout for every page: <head>, menu, footer and scripts live here, once.
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Social from '../components/Social.astro';
 import { B, u } from '../lib/url.js';
 const {
   lang = 'en', title, description = '', canonical, ogType = 'website', ogTitle, ogDescription, ogUrl,
@@ -45,6 +46,7 @@ const v = '20261222c';
 <Header current={current} lang={lang} langSwitch={langSwitch} contactHref={contactHref} />
 <slot />
 <Footer variant={footer} />
+<Social />
 <script is:inline src={u(`assets/vendor/motion-15.0.3.js`)} defer></script>
 <script is:inline src={u(`assets/js/site.js?v=${v}`)} defer></script>
 <script is:inline src={u(`assets/js/v3.js?v=${v}`)} defer></script>
