@@ -42,6 +42,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build
+          npx pagefind --site dist --root-selector "main"
       - name: Salin hasil binaan ke akar repositori
         run: |
           rsync -a --delete \

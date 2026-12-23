@@ -1,0 +1,31 @@
+---
+// Borang hubungi. Kalau web3forms_key kosong, butang e-mel biasa dipaparkan.
+import cfg from '../../public/data/config.json';
+const key = (cfg.web3forms_key || '').trim();
+const { subject = 'Website enquiry', heading = 'Send me a message', note = 'I reply to every serious enquiry. Your message comes straight to my inbox.' } = Astro.props;
+---
+{key ? (
+<div class="cform">
+  <h3>{heading}</h3>
+  <p class="cform-note">{note}</p>
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value={key}>
+    <input type="hidden" name="subject" value={subject}>
+    <input type="hidden" name="from_name" value="jahwarhar.com">
+    <input type="checkbox" name="botcheck" class="cform-hp" tabindex="-1" autocomplete="off">
+    <div class="cform-row">
+      <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <label>Organisation<input type="text" name="organisation" autocomplete="organization"></label>
+    <label>What would you like to work on?<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn btn-primary" type="submit">Send message</button>
+  </form>
+</div>
+) : (
+<div class="cform cform-fallback">
+  <h3>{heading}</h3>
+  <p class="cform-note">{note}</p>
+  <a class="btn btn-primary" href={`mailto:jahwarhar@upnm.edu.my?subject=${encodeURIComponent(subject)}&cc=jahwarharizuan%40gmail.com`}>Email me</a>
+</div>
+)}

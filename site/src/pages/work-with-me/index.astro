@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import BookCall from '../../components/BookCall.astro';
 import { u } from '../../lib/url.js';
 const page = {
   "lang": "en",
@@ -214,6 +216,12 @@ const extraHead = [];
 
       <p class="note">What this is: advice, study and method design, joint development, training and interpretation of results. What it is not: a routine testing service or accredited compliance testing. Where a result must satisfy a regulator, a customer or a standard, an accredited laboratory should issue it, and I am glad to help you design the testing plan and read the report. Formal consultancy and collaborative projects are arranged through UPNM.</p>
     </div>
+  </section>
+
+  <section id="enquiry" class="wrap section stack" style="gap:20px">
+    <div class="stack" style="gap:8px;max-width:760px"><p class="eyebrow">Get in touch</p><h2 class="h2">Start a conversation</h2></div>
+    <BookCall />
+    <ContactForm subject="Industry & academia enquiry" heading="Tell me what you are working on" note="The sample or product, the question you need answered, and your timeline. I reply to every serious enquiry, and I will say honestly if this is not something I can help with." />
   </section>
 
   <section id="process" class="wrap section stack" style="gap:28px">

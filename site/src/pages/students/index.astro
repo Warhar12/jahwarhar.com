@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import { u } from '../../lib/url.js';
 import Projects from '../../components/Projects.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import BookCall from '../../components/BookCall.astro';
 const page = {
   "lang": "en",
   "title": "Student Opportunities — MSc, PhD, internships and Ask Dr J | Dr. Jahwarhar Izuan",
@@ -114,6 +116,12 @@ const extraHead = [];
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="enquiry" class="wrap section stack" style="gap:20px">
+    <div class="stack" style="gap:8px;max-width:760px"><p class="eyebrow">Get in touch</p><h2 class="h2">Ask about studying or interning here</h2></div>
+    <BookCall />
+    <ContactForm subject="Student enquiry" heading="Tell me about yourself" note="Your background, what you would like to work on, and when you could start. Attach your CV by email if you prefer." />
   </section>
 
   <section id="join" class="wrap section">

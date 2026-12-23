@@ -3,6 +3,7 @@ import { metric } from '../lib/metrics.js';
 import Layout from '../layouts/Layout.astro';
 import { u } from '../lib/url.js';
 import News from '../components/News.astro';
+import Events from '../components/Events.astro';
 const page = {
   "lang": "en",
   "title": "Dr. Jahwarhar Izuan Abdul Rashid — Senior Lecturer & Researcher, UPNM | Microbiology, biosensors, gut microbiome & digital mental health",
@@ -155,6 +156,7 @@ const extraHead = ["<link rel=\"alternate\" hreflang=\"en\" href=\"https://jahwa
     <div class="wrap section two-col">
       <div class="stack" style="gap:18px">
         <div class="stack" style="gap:6px"><p class="eyebrow">Latest</p><h2 class="h2">Recent highlights</h2></div>
+  <Events />
         <News />
       </div>
       <div class="stack" style="gap:18px">

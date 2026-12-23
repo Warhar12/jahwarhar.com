@@ -1,5 +1,6 @@
 ---
 import PubList from '../../components/PubList.astro';
+import PubChart from '../../components/PubChart.astro';
 import Layout from '../../layouts/Layout.astro';
 import { u } from '../../lib/url.js';
 const page = {
@@ -169,6 +170,7 @@ const extraHead = [];
       <div class="stack" style="gap:6px"><h2 class="h2">Publications</h2><p class="muted">69+ publications, reviews and book chapters in total. Full record on Google Scholar.</p></div>
       <a href="https://scholar.google.com/citations?user=XlFW8UIAAAAJ" style="font-weight:600;font-size:15px">Google Scholar profile →</a>
     </div>
+    <PubChart />
     <div class="stack" style="gap:6px">
       <h3 style="font-size:22px">Key papers</h3>
       <p class="muted" style="font-size:15px">Six papers that show the core of my work: sensor design, chemical threat detection, and the gut–brain and stress biomarker studies.</p>

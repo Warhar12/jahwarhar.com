@@ -521,3 +521,55 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 }
 @media print { .social-dock { display: none; } }
 .social-panel[hidden] { display: none; }
+
+/* ---- carta penerbitan ---- */
+.pubchart { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px 18px; display: flex; flex-direction: column; gap: 16px; }
+.pubchart figcaption { display: flex; flex-direction: column; gap: 3px; }
+.pubchart figcaption b { font-size: 17px; }
+.pubchart figcaption span { font-size: 13.5px; color: var(--ink2); }
+.pc-bars { display: flex; align-items: flex-end; gap: 6px; height: 150px; }
+.pc-col { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: 100%; min-width: 0; }
+.pc-bar { width: 100%; max-width: 30px; background: var(--ac); border-radius: 5px 5px 2px 2px; position: relative; display: flex; align-items: flex-start; justify-content: center; }
+.pc-bar[data-n="0"] { background: var(--line); }
+.pc-bar span { position: absolute; top: -17px; font-size: 11px; font-weight: 700; color: var(--ac); }
+.pc-col small { font-size: 11px; color: var(--ink2); }
+@media (max-width: 700px) { .pc-bars { height: 120px; gap: 3px; } .pc-bar span { display: none; } .pc-col small { font-size: 9px; } }
+
+/* ---- acara akan datang ---- */
+.events { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.event { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.event-when { display: flex; flex-direction: column; gap: 2px; }
+.event-when b { font-size: 14px; font-weight: 700; color: var(--ac); }
+.event-when span { font-size: 12.5px; color: var(--ink2); }
+.event-body { display: flex; flex-direction: column; gap: 4px; }
+.event-body h3 { font-size: 19px; }
+.event-body p { font-size: 14.5px; color: var(--ink2); line-height: 1.5; }
+.event-body small { font-size: 13px; color: var(--ink2); }
+
+/* ---- carian dalam laman ---- */
+.search-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid var(--line); background: #fff; border-radius: 10px; color: var(--ink); cursor: pointer; }
+.search-btn:hover { background: var(--tint); }
+.search-btn:focus-visible { outline: 3px solid var(--ac); outline-offset: 2px; }
+.search-modal { position: fixed; inset: 0; z-index: 120; background: rgba(13,33,43,.45); display: flex; align-items: flex-start; justify-content: center; padding: 10vh 16px 16px; }
+.search-modal[hidden] { display: none; }
+.search-sheet { position: relative; background: #fff; border-radius: 18px; width: min(640px, 100%); max-height: 76vh; overflow: auto; padding: 20px; box-shadow: 0 24px 60px rgba(13,33,43,.3); }
+.search-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; background: var(--tint); border-radius: 9px; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.search-sheet { --pagefind-ui-primary: var(--ac); --pagefind-ui-text: var(--ink); --pagefind-ui-border: var(--line); --pagefind-ui-border-radius: 12px; --pagefind-ui-font: inherit; }
+
+/* ---- borang hubungi & tempah panggilan ---- */
+.cform { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.cform h3 { font-size: 21px; }
+.cform-note { font-size: 14.5px; color: var(--ink2); line-height: 1.55; }
+.cform form { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+.cform label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.cform input, .cform textarea { font: inherit; font-weight: 400; font-size: 15px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--tint); color: var(--ink); width: 100%; }
+.cform input:focus, .cform textarea:focus { outline: 2px solid var(--ac); outline-offset: 1px; background: #fff; }
+.cform textarea { resize: vertical; min-height: 110px; }
+.cform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cform-hp { position: absolute; left: -9999px; opacity: 0; }
+.cform button { align-self: flex-start; }
+.cform-fallback { gap: 14px; align-items: flex-start; }
+@media (max-width: 620px) { .cform-row { grid-template-columns: 1fr; } }
+.bookcall { background: var(--ac); color: #fff; border-radius: 16px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.bookcall b { font-size: 18px; display: block; }
+.bookcall span { font-size: 14.5px; color: #D8EFEC; }

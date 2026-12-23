@@ -1,0 +1,14 @@
+---
+// Tempah panggilan. Kalau cal_link kosong, bahagian ini tidak dipaparkan.
+import cfg from '../../public/data/config.json';
+const link = (cfg.cal_link || '').trim();
+---
+{link && (
+<div class="bookcall">
+  <div class="stack" style="gap:6px">
+    <b>Rather talk than type?</b>
+    <span>Pick a 20-minute slot that suits you. No preparation needed, just tell me what you are working on.</span>
+  </div>
+  <a class="btn btn-light" href={link} target="_blank" rel="noopener">Book a call</a>
+</div>
+)}

@@ -73,3 +73,16 @@ The home page is a professional profile for research collaboration, research con
 - Reka bentuk v3 (Fraunces, IBM Plex Mono, teal, Motion) sentiasa aktif; tiada lagi ?design=v3.
 - Laman statik lama: cabang `static-site` (aeb1ff16). Cabang `astro` ialah sejarah pembinaan; tidak digunakan lagi.
 - Pratonton: `PREVIEW=1 npm run build` membina ke base /astro-preview/ dengan noindex.
+
+## Widget dan tetapan
+
+Isi `site/public/data/config.json` untuk menghidupkan ciri berikut. Biarkan kosong untuk mematikannya; laman tetap berfungsi tanpa ralat.
+
+| Kunci | Fungsi | Cara dapat |
+|---|---|---|
+| `web3forms_key` | Borang hubungi di halaman Industry & Academia dan Students. Tanpa kunci, butang e-mel biasa dipaparkan. | Daftar e-mel di web3forms.com, kunci dihantar ke inbox |
+| `cal_link` | Blok "Book a call". Tanpa pautan, blok ini tidak muncul. | Pautan tempahan dari cal.com atau Calendly |
+| `cloudflare_analytics_token` | Statistik pelawat. Tanpa token, tiada skrip dimuatkan. | Cloudflare dashboard, Web Analytics |
+
+Acara akan datang: `site/public/data/events.json`. Acara yang sudah lepas hilang sendiri.
+Carian laman dibina oleh Pagefind selepas `npm run build`, dalam workflow.

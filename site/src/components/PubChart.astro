@@ -1,0 +1,27 @@
+---
+// Carta penerbitan ikut tahun, dibina daripada data OpenAlex yang sama.
+import pubs from '../../public/data/publications.json';
+const works = Array.isArray(pubs) ? pubs : (pubs.works || []);
+const counts = {};
+for (const w of works) if (w.year) counts[w.year] = (counts[w.year] || 0) + 1;
+const years = Object.keys(counts).map(Number).sort((a, b) => a - b);
+const from = years[0], to = years[years.length - 1];
+const bars = [];
+for (let y = from; y <= to; y++) bars.push({ year: y, n: counts[y] || 0 });
+const max = Math.max(...bars.map((b) => b.n), 1);
+const total = works.length;
+---
+<figure class="pubchart">
+  <figcaption>
+    <b>{total} indexed works, {from}&ndash;{to}</b>
+    <span>Publications per year, from OpenAlex. Updated weekly.</span>
+  </figcaption>
+  <div class="pc-bars" role="img" aria-label={`Bar chart of publications per year from ${from} to ${to}. ` + bars.map(b => `${b.year}: ${b.n}`).join(', ') + '.'}>
+    {bars.map((b) => (
+      <div class="pc-col">
+        <div class="pc-bar" style={`height:${Math.max(b.n / max * 100, b.n ? 6 : 1.5)}%`} data-n={b.n}><span>{b.n || ''}</span></div>
+        <small>{String(b.year).slice(2)}</small>
+      </div>
+    ))}
+  </div>
+</figure>

@@ -3,6 +3,9 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Social from '../components/Social.astro';
+import Search from '../components/Search.astro';
+import cfg from '../../public/data/config.json';
+const cfToken = (cfg.cloudflare_analytics_token || '').trim();
 import { B, u } from '../lib/url.js';
 const {
   lang = 'en', title, description = '', canonical, ogType = 'website', ogTitle, ogDescription, ogUrl,
@@ -47,8 +50,12 @@ const v = '20261222c';
 <slot />
 <Footer variant={footer} />
 <Social />
+<Search />
 <script is:inline src={u(`assets/vendor/motion-15.0.3.js`)} defer></script>
 <script is:inline src={u(`assets/js/site.js?v=${v}`)} defer></script>
 <script is:inline src={u(`assets/js/v3.js?v=${v}`)} defer></script>
+{cfToken && (
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token": "${cfToken}"}`}></script>
+)}
 </body>
 </html>

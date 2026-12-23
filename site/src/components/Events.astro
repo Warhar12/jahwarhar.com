@@ -1,0 +1,35 @@
+---
+// Acara akan datang. Yang sudah lepas disembunyikan automatik.
+import data from '../../public/data/events.json';
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const fmt = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const upcoming = (data.events || [])
+  .map((e) => ({ ...e, _d: new Date((e.end || e.date) + 'T00:00:00') }))
+  .filter((e) => e._d >= today)
+  .sort((a, b) => a._d - b._d)
+  .slice(0, 4)
+  .map((e) => ({ ...e, days: Math.round((new Date(e.date + 'T00:00:00') - today) / 86400000) }));
+---
+{upcoming.length > 0 && (
+<section id="events" class="wrap section stack" style="gap:22px">
+  <div class="stack" style="gap:8px;max-width:760px">
+    <p class="eyebrow">What&rsquo;s coming</p>
+    <h2 class="h2">Upcoming events</h2>
+  </div>
+  <div class="events">
+    {upcoming.map((e) => (
+      <article class="event">
+        <div class="event-when">
+          <b>{fmt(e.date)}{e.end ? ` – ${fmt(e.end)}` : ''}</b>
+          <span>{e.days > 0 ? `in ${e.days} day${e.days === 1 ? '' : 's'}` : 'happening now'}</span>
+        </div>
+        <div class="event-body">
+          <h3>{e.link ? <a href={e.link} target="_blank" rel="noopener">{e.name}</a> : e.name}</h3>
+          {e.role && <p>{e.role}</p>}
+          {e.place && <small>{e.place}</small>}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+)}
