@@ -1,0 +1,48 @@
+---
+// "Catatan" block on Home: one featured piece plus the next few, built from public/data/posts.json.
+// Optional "image" field on a post (path under assets/) gives it a cover photo; without one
+// the card falls back to a typographic cover, so a new post never ships with a broken image.
+import { u } from '../lib/url.js';
+import data from '../../public/data/posts.json';
+const { count = 4 } = Astro.props;
+const BULAN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const tarikh = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${BULAN[m - 1]} ${y}`; };
+// Cover image: the post's own "image" field wins; otherwise an abstract cover
+// matched to its tag, so a new post always has a cover and never a broken one.
+const COVER = {
+  'kerjaya & data': 'assets/img/covers/data.svg',
+  'kerjaya': 'assets/img/covers/data.svg',
+  'data': 'assets/img/covers/data.svg',
+  'sains': 'assets/img/covers/bio.svg',
+  'mikrobiologi': 'assets/img/covers/bio.svg',
+  'sains sensor': 'assets/img/covers/sensor.svg',
+  'sensor': 'assets/img/covers/sensor.svg',
+  'biosensor': 'assets/img/covers/sensor.svg',
+};
+const cover = (p) => p.image || COVER[(p.tag || '').trim().toLowerCase()] || 'assets/img/covers/default.svg';
+const posts = (data.posts || []).slice(0, count);
+const [lead, ...rest] = posts;
+---
+{lead && (
+<div class="stories">
+  <a class="story-lead" href={u(lead.url)}>
+    <img class="story-cover" src={u(cover(lead))} alt="" loading="lazy" width="800" height="450">
+    <span class="story-body">
+      <span class="story-meta"><span class="tag">{lead.tag}</span><span class="story-date">{tarikh(lead.date)}</span></span>
+      <span class="story-title">{lead.title}</span>
+      <span class="story-sum">{lead.summary}</span>
+      <span class="story-go">Baca catatan &rarr;</span>
+    </span>
+  </a>
+  {rest.length > 0 && (
+    <div class="story-list">
+      {rest.map((p) => (
+        <a class="story-row" href={u(p.url)}>
+          <span class="story-meta"><span class="tag">{p.tag}</span><span class="story-date">{tarikh(p.date)}</span></span>
+          <span class="story-row-title">{p.title}</span>
+        </a>
+      ))}
+    </div>
+  )}
+</div>
+)}

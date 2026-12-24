@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import { u } from '../lib/url.js';
 import News from '../components/News.astro';
 import Events from '../components/Events.astro';
+import Stories from '../components/Stories.astro';
 const page = {
   "lang": "en",
   "title": "Dr. Jahwarhar Izuan Abdul Rashid — Senior Lecturer & Researcher, UPNM | Microbiology, biosensors, gut microbiome & digital mental health",
@@ -164,6 +165,18 @@ const extraHead = ["<link rel=\"alternate\" hreflang=\"en\" href=\"https://jahwa
         <div class="kps"><a class="kp" href="https://doi.org/10.1016/j.sbsr.2017.09.001" target="_blank" rel="noopener"><span class="kp-year">2017</span><b>The strategies of DNA immobilization and hybridization detection mechanism in the construction of electrochemical DNA sensor: a review</b><span class="kp-venue">Sensing and Bio-Sensing Research · DOI</span></a><a class="kp" href="https://doi.org/10.1007/s00604-019-3893-8" target="_blank" rel="noopener"><span class="kp-year">2020</span><b>A review on colorimetric methods for determination of organophosphate pesticides using gold and silver nanoparticles</b><span class="kp-venue">Microchimica Acta · DOI</span></a><a class="kp" href="https://doi.org/10.1016/j.msec.2020.111625" target="_blank" rel="noopener"><span class="kp-year">2020</span><b>An electrochemical sensor based on gold nanoparticles-functionalized reduced graphene oxide screen printed electrode for the detection of pyocyanin biomarker</b><span class="kp-venue">Materials Science and Engineering: C · DOI</span></a></div>
       </div>
     </div>
+  </section>
+
+  <section id="catatan-home" class="wrap section stack" style="gap:26px">
+    <div class="row" style="justify-content:space-between;align-items:flex-end;gap:16px">
+      <div class="stack" style="gap:8px;max-width:760px">
+        <p class="eyebrow">Writing &middot; in Malay</p>
+        <h2 class="h2">I write about science for readers outside the lab.</h2>
+        <p class="muted" style="font-size:17px">Short pieces in Malay on new sensor research, the science behind the news, and research careers. Written by me, not reposted.</p>
+      </div>
+      <a href={u("writing/")} style="font-weight:600;font-size:15px">All writing &rarr;</a>
+    </div>
+    <Stories />
   </section>
 
   <section id="flagship">

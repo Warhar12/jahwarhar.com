@@ -7,7 +7,7 @@
   --paper: #F7F4EE; --paper2: #EFEAE0; --line: #E2DCD0; --tint: #F1EEE7;
   --dark: #1C1E21; --dark2: #26292D; --dark3: #3A3E43;
   --radius: 12px;
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   /* calm the old rainbow tokens into teal tints */
   --c1: #087E83; --c1b: #E4F1F0; --c2: #087E83; --c2b: #E4F1F0; --c3: #087E83; --c3b: #E4F1F0;
