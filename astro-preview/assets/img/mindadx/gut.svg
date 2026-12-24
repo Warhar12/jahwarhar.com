@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130" role="img" aria-label="Gut with microbiome"><rect width="200" height="130" rx="14" fill="#DCFCE7"/>
+<circle cx="25" cy="110" r="30" fill="#BBF7D0"/>
+<path d="M40 28h120c16 0 16 26 0 26H62c-16 0-16 24 0 24h94c16 0 16 26 0 26H40" fill="none" stroke="#FBCFE8" stroke-width="20" stroke-linecap="round"/>
+<path d="M40 28h120c16 0 16 26 0 26H62c-16 0-16 24 0 24h94c16 0 16 26 0 26H40" fill="none" stroke="#DB2777" stroke-width="3" stroke-linecap="round"/>
+<g fill="#16A34A"><rect x="60" y="23" width="16" height="9" rx="4.5"/><rect x="118" y="73" width="16" height="9" rx="4.5"/><rect x="88" y="99" width="16" height="9" rx="4.5"/></g>
+<g fill="#6366F1"><circle cx="100" cy="28" r="4.5"/><circle cx="140" cy="54" r="4.5"/><circle cx="80" cy="78" r="4.5"/><circle cx="130" cy="104" r="4.5"/></g>
+<g fill="#F59E0B"><circle cx="138" cy="28" r="4.5"/><circle cx="96" cy="54" r="4.5"/><circle cx="60" cy="104" r="4.5"/></g></svg>

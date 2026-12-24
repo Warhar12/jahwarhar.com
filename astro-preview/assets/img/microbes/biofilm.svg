@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Antimicrobial coatings and biofouling"><rect width="320" height="200" fill="#E0F2FE"/>
+<path d="M0 70c40-14 80 14 120 0s80-14 120 0 60 10 80 4V0H0z" fill="#BAE6FD"/>
+<path d="M30 96h260l-24 56H54z" fill="#0EA5E9" stroke="#0369A1" stroke-width="4"/>
+<rect x="110" y="66" width="90" height="30" rx="4" fill="#fff" stroke="#0369A1" stroke-width="4"/><rect x="140" y="46" width="12" height="20" fill="#0369A1"/>
+<rect x="30" y="152" width="260" height="22" fill="#14B8A6" opacity=".25"/>
+<g fill="#16A34A"><circle cx="70" cy="150" r="7"/><circle cx="86" cy="156" r="6"/><circle cx="104" cy="152" r="5"/><circle cx="130" cy="158" r="7"/><circle cx="250" cy="150" r="7"/><circle cx="232" cy="156" r="6"/></g>
+<g stroke="#F59E0B" stroke-width="5" stroke-linecap="round"><path d="M160 152l0 26M150 162l20 10M170 162l-20 10"/></g>
+<g transform="translate(262 42)"><path d="M0-24l20 8v14c0 14-9 24-20 28-11-4-20-14-20-28v-14z" fill="#F43F5E" stroke="#9F1239" stroke-width="4"/><path d="M-8 2l6 6 12-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="Smartphone reading a paper-based biosensor strip and showing the result">
+<rect width="320" height="220" fill="#F2F7F6"/>
+<!-- paper strip -->
+<g transform="rotate(-8 80 140)">
+<rect x="22" y="118" width="128" height="44" rx="6" fill="#FFFFFF" stroke="#13212B" stroke-width="2.2"/>
+<circle cx="48" cy="140" r="11" fill="#C8102E" fill-opacity=".8"/>
+<circle cx="80" cy="140" r="11" fill="#8B2E7A" fill-opacity=".8"/>
+<circle cx="112" cy="140" r="11" fill="#3B4CA8" fill-opacity=".8"/>
+</g>
+<!-- camera rays -->
+<path d="M170 86 L120 126 M170 100 L140 140" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="4 4"/>
+<!-- phone -->
+<rect x="170" y="24" width="112" height="180" rx="18" fill="#13212B"/>
+<rect x="178" y="40" width="96" height="150" rx="10" fill="#FFFFFF"/>
+<rect x="210" y="30" width="32" height="5" rx="2.5" fill="#2B4352"/>
+<text x="186" y="58" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#13212B">Image analysis</text>
+<text x="186" y="80" font-family="Space Grotesk, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">RGB → conc.</text>
+<path d="M186 140 L266 140 M186 140 L186 96" stroke="#E3E8E7" stroke-width="1.5"/>
+<path d="M190 134 L206 126 L222 118 L238 110 L254 102" stroke="#0F766E" stroke-width="2" fill="none"/>
+<g fill="#0F766E"><circle cx="190" cy="134" r="2.5"/><circle cx="206" cy="126" r="2.5"/><circle cx="222" cy="118" r="2.5"/><circle cx="238" cy="110" r="2.5"/><circle cx="254" cy="102" r="2.5"/></g>
+<rect x="186" y="156" width="80" height="22" rx="11" fill="#0F766E"/>
+<text x="226" y="171" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#fff">Detected</text>
+</svg>

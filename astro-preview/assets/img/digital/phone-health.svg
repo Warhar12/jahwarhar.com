@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Smartphone and digital health tools"><rect width="320" height="200" fill="#CCFBF1"/>
+<circle cx="280" cy="170" r="56" fill="#99F6E4"/>
+<rect x="40" y="70" width="70" height="40" rx="6" fill="#F59E0B" stroke="#B45309" stroke-width="4"/><path d="M52 84h46M52 96h30" stroke="#FEF3C7" stroke-width="4" stroke-linecap="round"/>
+<path d="M110 90h30" stroke="#0F766E" stroke-width="4" stroke-dasharray="5 5"/>
+<rect x="140" y="24" width="84" height="154" rx="16" fill="#1E293B"/><rect x="150" y="38" width="64" height="118" rx="6" fill="#fff"/>
+<rect x="158" y="48" width="48" height="10" rx="5" fill="#14B8A6"/>
+<g fill="#6366F1"><rect x="160" y="110" width="8" height="30" rx="2"/><rect x="174" y="96" width="8" height="44" rx="2"/><rect x="188" y="118" width="8" height="22" rx="2"/></g>
+<circle cx="182" cy="78" r="10" fill="#F43F5E"/><path d="M177 78h10M182 73v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(266 70)"><path d="M0 18c-22-14-26-30-14-36 8-4 14 2 14 6 0-4 6-10 14-6 12 6 8 22-14 36z" fill="#F43F5E"/></g>
+<path d="M236 110h18l8-14 10 28 8-14h18" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
