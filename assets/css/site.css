@@ -600,3 +600,19 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 .shot { margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .shot img { width: 100%; max-width: 962px; height: auto; border-radius: var(--radius); background: var(--tint); }
 .shot figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 760px; }
+
+/* ---- Impact stories & media kit (Fasa 3) ---- */
+.impact-list { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.impact { padding: 0; overflow: hidden; }
+.impact > .stack { padding: 22px 24px 26px !important; }
+.impact .card-photo { height: 200px; }
+.impact-steps { margin: 0; display: grid; gap: 12px; }
+.impact-steps > div { display: grid; gap: 2px; }
+.impact-steps dt { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ac); }
+.impact-steps dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink2); }
+.bio-copy p { font-size: 15.5px; line-height: 1.6; color: var(--ink2); }
+.btn-sm { padding: 6px 14px; font-size: 14px; min-height: 0; }
+.kit-photos { display: flex; gap: 20px; flex-wrap: wrap; }
+.kit-photos figure { margin: 0; width: 220px; display: grid; gap: 8px; }
+.kit-photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
+.kit-photos figcaption { font-size: 14px; font-weight: 600; }

@@ -284,3 +284,16 @@ $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); }
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
   document.querySelectorAll('.bw-item').forEach(el => io.observe(el));
 })();
+
+/* ---- Butang salin biodata ---- */
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.copy);
+    if (!el || !navigator.clipboard) return;
+    const label = btn.textContent;
+    navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+      btn.textContent = btn.dataset.copy === 'bio-ms' ? 'Disalin' : 'Copied';
+      setTimeout(() => { btn.textContent = label; }, 2000);
+    }).catch(() => {});
+  });
+});
