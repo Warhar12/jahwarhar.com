@@ -595,3 +595,8 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 .story-row-title { font-size: 17px; font-weight: 600; line-height: 1.35; }
 .story-row:hover .story-row-title { color: var(--ac); }
 @media (max-width: 860px) { .stories { grid-template-columns: 1fr; gap: 24px; } }
+
+/* ---------- tangkapan skrin produk ---------- */
+.shot { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.shot img { width: 100%; max-width: 962px; height: auto; border-radius: var(--radius); background: var(--tint); }
+.shot figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 760px; }
