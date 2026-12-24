@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Catatan Dr J</title>
+  <link>https://jahwarhar.com/catatan/</link>
+  <atom:link href="https://jahwarhar.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Sains, data dan kerjaya dalam bahasa mudah, oleh Dr. Jahwarhar Izuan (UPNM).</description>
+  <language>ms</language>
+  <item>
+    <title>Bidang mana graduan Malaysia paling ramai bekerja di bawah kelayakan?</title>
+    <link>https://jahwarhar.com/catatan/graduan-bekerja-bawah-kelayakan-2025/</link>
+    <guid>https://jahwarhar.com/catatan/graduan-bekerja-bawah-kelayakan-2025/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Data KPT 2025 menunjukkan 27.5% graduan ijazah pertama universiti awam yang bekerja berada dalam pekerjaan di bawah kelayakan. Bidang perkhidmatan dan pendidikan paling tinggi; ICT paling rendah.</description>
+  </item>
+  <item>
+    <title>Kenapa DBKL lepaskan 2.6 juta nyamuk Aedes? Kenali Wolbachia</title>
+    <link>https://jahwarhar.com/catatan/wolbachia-nyamuk-denggi/</link>
+    <guid>https://jahwarhar.com/catatan/wolbachia-nyamuk-denggi/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Nyamuk yang dilepaskan membawa bakteria Wolbachia, yang mengurangkan pembiakan virus denggi dalam badan nyamuk. Ini cara sains melawan denggi tanpa racun serangga.</description>
+  </item>
+  <item>
+    <title>Sensor mikroplastik semakin portable, bagaimana pula penyediaan sampel?</title>
+    <link>https://jahwarhar.com/catatan/sensor-mikroplastik-penyediaan-sampel/</link>
+    <guid>https://jahwarhar.com/catatan/sensor-mikroplastik-penyediaan-sampel/</guid>
+    <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Biosensor dan spektroskopi mudah alih untuk mikroplastik semakin maju, tetapi penyediaan sampel air sebenar masih menjadi cabaran utama.</description>
+  </item>
+  <item>
+    <title>Quantum biosensor: apa bezanya dengan biosensor biasa?</title>
+    <link>https://jahwarhar.com/catatan/quantum-biosensor/</link>
+    <guid>https://jahwarhar.com/catatan/quantum-biosensor/</guid>
+    <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+    <description>Quantum dots dan sensor berlian NV menggunakan sifat kuantum untuk mengesan biomarker. Apa bezanya dengan biosensor elektrokimia dan optik biasa?</description>
+  </item>
+</channel>
+</rss>
