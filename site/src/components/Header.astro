@@ -4,14 +4,12 @@ import { u } from '../lib/url.js';
 const { current = '', langSwitch = null, lang = 'en', contactHref = '#contact' } = Astro.props;
 const tabs = [
   { key: 'home', href: '', label: 'Home' },
-  { key: 'research', href: 'research/', label: 'My Research' },
-  { key: 'work-with-me', href: 'work-with-me/', long: 'Industry & Academia', short: 'Collaborate' },
-  { key: 'ventures', href: 'ventures/', label: 'Joint Ventures' },
-  { key: 'students', href: 'students/', long: 'Student Opportunities', short: 'Students' },
+  { key: 'research', href: 'research/', label: 'Research' },
   { key: 'innovation', href: 'innovation/', label: 'Innovation' },
+  { key: 'work-with-me', href: 'work-with-me/', label: 'Work with me' },
+  { key: 'students', href: 'students/', label: 'Students' },
   { key: 'writing', href: 'writing/', label: 'Writing' },
-  { key: 'leadership', href: 'leadership/', label: 'Career Journey' },
-  { key: 'dr-j', href: 'dr-j/', label: 'Social Media' },
+  { key: 'leadership', href: 'leadership/', label: 'About', also: ['dr-j'] },
 ];
 const menuLabel = lang === 'ms' ? 'Buka menu' : 'Open menu';
 ---
@@ -20,7 +18,7 @@ const menuLabel = lang === 'ms' ? 'Buka menu' : 'Open menu';
     <a class="brand" href={u()} aria-label="Jahwarhar"><img src={u('assets/img/brand/jahwarhar-logo.png')} alt="Jahwarhar" width="730" height="144"></a>
     <div class="nav-links" id="menu">
       {tabs.map((t) => (
-        <a href={u(t.href)} aria-current={t.key === current ? 'page' : undefined}>
+        <a href={u(t.href)} aria-current={(t.key === current || (t.also || []).includes(current)) ? 'page' : undefined}>
           {t.long ? <Fragment><span class="long">{t.long}</span><span class="short">{t.short}</span></Fragment> : t.label}
         </a>
       ))}
