@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Defence and security"><rect width="320" height="200" rx="0" fill="#CCFBF1"/>
+<circle cx="268" cy="44" r="40" fill="#99F6E4"/>
+<path d="M120 30l60 20v44c0 36-26 60-60 72-34-12-60-36-60-72V50z" fill="#0F766E"/>
+<path d="M120 46l44 15v33c0 26-18 44-44 53-26-9-44-27-44-53V61z" fill="#14B8A6"/>
+<path d="M120 76c10 14 16 24 16 32a16 16 0 0 1-32 0c0-8 6-18 16-32z" fill="#fff"/>
+<g stroke="#13212B" stroke-width="4" fill="none" stroke-linecap="round"><path d="M218 150v-44M238 150v-60M258 150v-30"/></g>
+<rect x="206" y="150" width="66" height="6" rx="3" fill="#13212B"/></svg>

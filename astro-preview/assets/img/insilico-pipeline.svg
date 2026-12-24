@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" role="img" aria-label="Three-step in silico workflow: fold an aptamer sequence into its predicted structure, dock it against the target protein, then screen it across a panel of proteins for selectivity">
+<style>
+ .t{font-family:Inter,system-ui,sans-serif}
+ .lab{font-size:12px;font-weight:700;letter-spacing:.07em;fill:#0F766E}
+ .ttl{font-size:15px;font-weight:700;fill:#13212B}
+ .sub{font-size:11.5px;fill:#4B5B66}
+ .seq{font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#4B5B66;letter-spacing:.04em}
+</style>
+<rect width="660" height="300" fill="#F2F7F6"/>
+
+<!-- 1 FOLD -->
+<g class="t">
+ <text x="24" y="34" class="lab">1 · FOLD</text>
+ <text x="24" y="56" class="ttl">Predict the structure</text>
+ <text x="24" y="76" class="seq">5'-GGTTGGTGTGGTTGG-3'</text>
+ <path d="M34 90 L170 90" stroke="#D7E6E3" stroke-width="1.5"/>
+ <!-- stacked G-tetrads -->
+ <g transform="translate(56,108)">
+  <g opacity=".45">
+   <path d="M20 44 L62 28 L104 44 L62 60 Z" fill="none" stroke="#0F766E" stroke-width="2"/>
+   <circle cx="20" cy="44" r="7" fill="#0F766E"/><circle cx="62" cy="28" r="7" fill="#0F766E"/>
+   <circle cx="104" cy="44" r="7" fill="#0F766E"/><circle cx="62" cy="60" r="7" fill="#0F766E"/>
+  </g>
+  <path d="M20 16 L62 0 L104 16 L62 32 Z" fill="none" stroke="#0F766E" stroke-width="2"/>
+  <circle cx="20" cy="16" r="7" fill="#0F766E"/><circle cx="62" cy="0" r="7" fill="#0F766E"/>
+  <circle cx="104" cy="16" r="7" fill="#0F766E"/><circle cx="62" cy="32" r="7" fill="#0F766E"/>
+  <circle cx="62" cy="30" r="5.5" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.5"/>
+  <!-- TT loops -->
+  <path d="M20 16 C4 22 4 40 20 44" fill="none" stroke="#7FB8B1" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M104 16 C120 22 120 40 104 44" fill="none" stroke="#7FB8B1" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M62 0 C40 -14 84 -14 62 0" fill="none" stroke="#7FB8B1" stroke-width="2.5"/>
+ </g>
+ <text x="88" y="212" class="sub">G-quadruplex fold</text>
+ <text x="88" y="228" class="sub">ranked by stability (ΔG)</text>
+</g>
+
+<path d="M196 150 L222 150 M214 143 L222 150 L214 157" stroke="#0F766E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- 2 DOCK -->
+<g class="t">
+ <text x="244" y="34" class="lab">2 · DOCK</text>
+ <text x="244" y="56" class="ttl">Fit it to the target</text>
+ <text x="244" y="76" class="sub">binding site, pose and affinity</text>
+ <path d="M254 90 L400 90" stroke="#D7E6E3" stroke-width="1.5"/>
+ <!-- protein blob with notch -->
+ <path d="M300 104 C346 96 392 122 388 158 C384 196 344 214 310 204 C300 201 296 194 300 188
+          C312 176 312 162 300 152 C290 144 288 112 300 104 Z" fill="#13212B" opacity=".88"/>
+ <path d="M300 104 C346 96 392 122 388 158 C384 196 344 214 310 204" fill="none" stroke="#2B4352" stroke-width="2"/>
+ <text x="352" y="146" class="t" font-size="11.5" font-weight="700" fill="#9FD9D2" text-anchor="middle">target</text>
+ <text x="352" y="161" class="t" font-size="11.5" font-weight="700" fill="#9FD9D2" text-anchor="middle">protein</text>
+ <!-- aptamer docking into notch -->
+ <g transform="translate(252,140)">
+  <path d="M10 16 L34 6 L58 16 L34 26 Z" fill="none" stroke="#0F766E" stroke-width="2"/>
+  <circle cx="10" cy="16" r="5" fill="#0F766E"/><circle cx="34" cy="6" r="5" fill="#0F766E"/>
+  <circle cx="58" cy="16" r="5" fill="#0F766E"/><circle cx="34" cy="26" r="5" fill="#0F766E"/>
+  <path d="M10 16 C0 20 0 32 10 36" fill="none" stroke="#7FB8B1" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M10 36 L34 26" stroke="#7FB8B1" stroke-width="2.5" stroke-linecap="round"/>
+ </g>
+ <g stroke="#5EEAD4" stroke-width="1.6" stroke-dasharray="3 3">
+  <path d="M314 150 L326 147"/><path d="M314 164 L326 167"/><path d="M310 178 L322 184"/>
+ </g>
+ <text x="320" y="232" class="sub" text-anchor="middle">binding site and pose</text>
+</g>
+
+<path d="M414 150 L440 150 M432 143 L440 150 L432 157" stroke="#0F766E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- 3 SCREEN -->
+<g class="t">
+ <text x="462" y="34" class="lab">3 · SCREEN</text>
+ <text x="462" y="56" class="ttl">Test selectivity</text>
+ <text x="462" y="76" class="sub">across a panel of proteins</text>
+ <path d="M472 90 L636 90" stroke="#D7E6E3" stroke-width="1.5"/>
+ <g transform="translate(472,106)">
+  <rect x="0" y="0" width="156" height="96" rx="12" fill="#fff" stroke="#E3E8E7" stroke-width="1.5"/>
+  <g fill="#CFE0DD">
+   <circle cx="22" cy="22" r="7"/><circle cx="48" cy="22" r="7"/><circle cx="74" cy="22" r="7"/><circle cx="100" cy="22" r="7"/><circle cx="126" cy="22" r="7"/>
+   <circle cx="22" cy="48" r="7"/><circle cx="48" cy="48" r="7"/><circle cx="74" cy="48" r="7"/><circle cx="100" cy="48" r="7"/><circle cx="126" cy="48" r="7"/>
+   <circle cx="22" cy="74" r="7"/><circle cx="48" cy="74" r="7"/><circle cx="74" cy="74" r="7"/><circle cx="100" cy="74" r="7"/><circle cx="126" cy="74" r="7"/>
+  </g>
+  <circle cx="48" cy="48" r="9" fill="#0F766E"/>
+  <circle cx="100" cy="22" r="8" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.5"/>
+  <circle cx="74" cy="74" r="8" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.5"/>
+ </g>
+ <g transform="translate(472,212)">
+  <circle cx="7" cy="-4" r="6" fill="#0F766E"/><text x="20" y="0" class="sub">intended target</text>
+  <circle cx="7" cy="14" r="6" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.5"/><text x="20" y="18" class="sub">cross-reactive hits</text>
+ </g>
+</g>
+
+<text x="24" y="272" class="t" font-size="11.5" fill="#4B5B66">Shortlisted candidates then go to the bench as the recognition layer of an electrochemical or colorimetric sensor.</text>
+<text x="24" y="290" class="t" font-size="10.5" fill="#8A9AA3">Schematic of the workflow, not a structural model.</text>
+</svg>
