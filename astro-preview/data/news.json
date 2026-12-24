@@ -1,0 +1,40 @@
+{
+ "_panduan": "Berita terkini di Home (Recent highlights). Tambah yang terbaru di ATAS. Teks antara *bintang* jadi condong (nama jurnal). link boleh kosong, pautan penuh https://..., atau halaman laman ini seperti leadership/#leadership. Laman menunjukkan 6 yang teratas.",
+ "news": [
+  {
+   "date": "2026",
+   "tag": "Paper",
+   "text": "Gut microbiota and lifestyle factors in bipolar and major depressive disorders, *Malaysian Journal of Medicine and Health Sciences*",
+   "link": "https://doi.org/10.47836/mjmhs.v22i1.1475"
+  },
+  {
+   "date": "2026",
+   "tag": "Paper",
+   "text": "Reduced graphene oxide immunosensor for cortisol, the stress hormone, *Journal of Defence Science Engineering & Technology*",
+   "link": "https://doi.org/10.58247/jdset-2026-0901-11"
+  },
+  {
+   "date": "2026",
+   "tag": "MindaDx",
+   "text": "University ethics approval for the MindaDx Wellness research programme",
+   "link": "ventures/#mindadx"
+  },
+  {
+   "date": "2026",
+   "tag": "Award",
+   "text": "Winner, #TelaahPensyarah, Ministry of Higher Education"
+  },
+  {
+   "date": "Apr 2026",
+   "tag": "Role",
+   "text": "Appointed Deputy Dean (Academic & Undergraduate), Centre for Defence Foundation Studies",
+   "link": "leadership/#leadership"
+  },
+  {
+   "date": "Dec 2025",
+   "tag": "Fellowship",
+   "text": "Completed the Matsumae International Foundation fellowship at Kyushu Institute of Technology",
+   "link": "leadership/#international"
+  }
+ ]
+}
