@@ -7,14 +7,22 @@ import Search from '../components/Search.astro';
 import cfg from '../../public/data/config.json';
 const cfToken = (cfg.cloudflare_analytics_token || '').trim();
 import { B, u } from '../lib/url.js';
+import { graphFor, linkArticle } from '../lib/schema.js';
 const {
   lang = 'en', title, description = '', canonical, ogType = 'website', ogTitle, ogDescription, ogUrl,
   current = '', footer = 'pro', skip = ['#main', 'Skip to content'], langSwitch = null,
-  jsonld = [], extraHead = [],
+  jsonld = [], extraHead = [], pageType = 'WebPage',
 } = Astro.props;
 const preview = B !== '/';
 const contactHref = footer === 'pro' ? '#contact' : u('#contact');
 const v = '20261222c';
+// Structured data: the shared site + person graph on every indexable page, then the page's own items (articles).
+const ld = [];
+if (canonical && !preview && ogType !== 'noindex') ld.push(JSON.stringify(graphFor({ pageType, url: canonical, title, description, lang })));
+for (const j of jsonld) {
+  try { const o = JSON.parse(j); if (o['@type'] === 'ProfilePage' || o['@type'] === 'Person') continue; ld.push(JSON.stringify(linkArticle(o))); }
+  catch { ld.push(j); }
+}
 ---
 <!doctype html>
 <html lang={lang} data-base={B.replace(/\/$/, '')}>
@@ -31,6 +39,8 @@ const v = '20261222c';
 <link rel="apple-touch-icon" href={u('assets/img/brand/icon-180.png')}>
 <meta name="theme-color" content="#087E83">
 <meta property="og:type" content={ogType}>
+<meta property="og:site_name" content="Jahwarhar">
+<meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'}>
 {ogTitle && <meta property="og:title" content={ogTitle}>}
 {ogDescription && <meta property="og:description" content={ogDescription}>}
 {ogUrl && <meta property="og:url" content={ogUrl}>}
@@ -41,7 +51,7 @@ const v = '20261222c';
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href={u(`assets/css/site.css?v=${v}`)}>
 <link rel="stylesheet" href={u(`assets/css/v3.css?v=${v}`)}>
-{jsonld.map((j) => <script type="application/ld+json" is:inline set:html={j} />)}
+{ld.map((j) => <script type="application/ld+json" is:inline set:html={j} />)}
 <!-- Cloudflare Web Analytics: paste the script from the Cloudflare dashboard here -->
 </head>
 <body>

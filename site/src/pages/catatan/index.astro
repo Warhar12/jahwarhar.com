@@ -8,7 +8,7 @@ const BULAN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','Se
 const tarikh = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${BULAN[m - 1]} ${y}`; };
 const desc = 'Catatan Dr J tentang sains, data, kerjaya dan pendidikan, dalam bahasa Melayu yang mudah.';
 ---
-<Layout lang="ms" title="Catatan | Dr J" description={desc} canonical="https://jahwarhar.com/catatan/"
+<Layout pageType="CollectionPage" lang="ms" title="Catatan | Dr J" description={desc} canonical="https://jahwarhar.com/catatan/"
   ogTitle="Catatan" ogDescription={desc} ogUrl="https://jahwarhar.com/catatan/" footer="simple" skip={['#utama', 'Langkau ke kandungan']}
   extraHead={['<link rel="alternate" type="application/rss+xml" title="Catatan Dr J" href="https://jahwarhar.com/feed.xml">']}>
 <main id="utama" class="wrap section stack" style="gap:28px">

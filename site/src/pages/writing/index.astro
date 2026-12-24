@@ -10,7 +10,7 @@ const tarikh = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${d
 const desc = 'Books, science articles and essays by Dr. Jahwarhar Izuan Abdul Rashid, mostly in Malay: biosensors, microbiology, data and careers explained simply.';
 const href = (l) => (!l ? null : /^(https?:|mailto:|#)/.test(l) ? l : u(l));
 ---
-<Layout lang="en" title="Writing — books, science articles and essays | Dr. Jahwarhar Izuan" description={desc}
+<Layout pageType="CollectionPage" lang="en" title="Writing — books, science articles and essays | Dr. Jahwarhar Izuan" description={desc}
   canonical="https://jahwarhar.com/writing/" ogTitle="Writing — Dr. Jahwarhar Izuan" ogDescription={desc} ogUrl="https://jahwarhar.com/writing/"
   current="writing" footer="pro" extraHead={['<link rel="alternate" type="application/rss+xml" title="Catatan Dr J" href="https://jahwarhar.com/feed.xml">']}>
 <main id="main">
