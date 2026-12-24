@@ -1,5 +1,5 @@
 {
-  "_panduan": "Senarai catatan. Tambah catatan baru di ATAS. 'url' ialah folder catatan di bawah /catatan/. Fail ini juga menjana feed RSS dan sitemap secara automatik.",
+  "_panduan": "Senarai catatan. Tambah catatan baru di ATAS. 'url' ialah folder catatan di bawah /catatan/. 'image' pilihan: laluan gambar kulit seperti assets/img/photos/nama.jpg; jika kosong, laman pilih kulit abstrak ikut 'tag'. Fail ini juga menjana feed RSS dan sitemap secara automatik.",
   "posts": [
     {
       "url": "/catatan/graduan-bekerja-bawah-kelayakan-2025/",
