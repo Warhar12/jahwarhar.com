@@ -15,7 +15,7 @@ const {
 } = Astro.props;
 const preview = B !== '/';
 const contactHref = footer === 'pro' ? '#contact' : u('#contact');
-const v = '20261222c';
+const v = '20261224a';
 // Structured data: the shared site + person graph on every indexable page, then the page's own items (articles).
 const ld = [];
 if (canonical && !preview && ogType !== 'noindex') ld.push(JSON.stringify(graphFor({ pageType, url: canonical, title, description, lang })));
