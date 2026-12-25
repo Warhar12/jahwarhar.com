@@ -15,7 +15,7 @@ const menuLabel = lang === 'ms' ? 'Buka menu' : 'Open menu';
 ---
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href={u()} aria-label="Jahwarhar"><img src={u('assets/img/brand/jahwarhar-logo.png')} alt="Jahwarhar" width="730" height="144"></a>
+    <a class="brand" href={u()} aria-label="Jahwarhar"><img src={u('assets/img/brand/jahwarhar-logo.webp')} alt="Jahwarhar" width="730" height="144"></a>
     <div class="nav-links" id="menu">
       {tabs.map((t) => (
         <a href={u(t.href)} aria-current={(t.key === current || (t.also || []).includes(current)) ? 'page' : undefined}>

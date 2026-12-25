@@ -19,7 +19,8 @@ const COVER = {
   'sensor': 'assets/img/covers/sensor.svg',
   'biosensor': 'assets/img/covers/sensor.svg',
 };
-const cover = (p) => p.image || COVER[(p.tag || '').trim().toLowerCase()] || 'assets/img/covers/default.svg';
+const webp = (x) => (x && /^assets\/img\/photos\/.+\.jpg$/.test(x)) ? x.replace(/\.jpg$/, '.webp') : x;
+const cover = (p) => webp(p.image) || COVER[(p.tag || '').trim().toLowerCase()] || 'assets/img/covers/default.svg';
 const posts = (data.posts || []).slice(0, count);
 const [lead, ...rest] = posts;
 ---

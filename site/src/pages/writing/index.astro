@@ -10,7 +10,7 @@ const tarikh = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${d
 const desc = 'Books, science articles and essays by Dr. Jahwarhar Izuan Abdul Rashid, mostly in Malay: biosensors, microbiology, data and careers explained simply.';
 const href = (l) => (!l ? null : /^(https?:|mailto:|#)/.test(l) ? l : u(l));
 ---
-<Layout pageType="CollectionPage" lang="en" title="Writing — books, science articles and essays | Dr. Jahwarhar Izuan" description={desc}
+<Layout pageType="CollectionPage" ogImage="assets/img/og/writing.jpg" lang="en" title="Writing — books, science articles and essays | Dr. Jahwarhar Izuan" description={desc}
   canonical="https://jahwarhar.com/writing/" ogTitle="Writing — Dr. Jahwarhar Izuan" ogDescription={desc} ogUrl="https://jahwarhar.com/writing/"
   current="writing" footer="pro" extraHead={['<link rel="alternate" type="application/rss+xml" title="Catatan Dr J" href="https://jahwarhar.com/feed.xml">']}>
 <main id="main">
@@ -22,7 +22,7 @@ const href = (l) => (!l ? null : /^(https?:|mailto:|#)/.test(l) ? l : u(l));
         <p class="lead">I write to make science easier to understand, mostly in Malay: sensor technology, microbiology, data and careers, plus a memoir and a guidebook.</p>
         <div class="row" style="gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#articles">Read the articles</a><a class="btn btn-ghost" href="#books">See the books</a></div>
       </div>
-      <div class="hero-photo"><img src={u('assets/img/photos/kyutech-notebook.jpg')} alt="Writing laboratory notes at Kyushu Institute of Technology" fetchpriority="high"></div>
+      <div class="hero-photo"><img src={u('assets/img/photos/kyutech-notebook.webp')} alt="Writing laboratory notes at Kyushu Institute of Technology" fetchpriority="high"></div>
     </div>
   </section>
 

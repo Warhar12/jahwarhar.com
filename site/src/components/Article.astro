@@ -8,13 +8,14 @@ const BULAN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','Se
 const [y, m, d] = date.split('-').map(Number);
 const tarikh = `${d} ${BULAN[m - 1]} ${y}`;
 const full = `https://jahwarhar.com${url}`;
+const og = `assets/img/og/catatan-${url.split('/').filter(Boolean).pop()}.jpg`;
 const jsonld = [JSON.stringify({
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, datePublished: date, inLanguage: 'ms',
   author: { '@type': 'Person', name: 'Jahwarhar Izuan Abdul Rashid', url: 'https://jahwarhar.com/' },
-  mainEntityOfPage: full, image: 'https://jahwarhar.com/assets/img/og-image.png',
+  mainEntityOfPage: full, image: `https://jahwarhar.com/${og}`,
 })];
 ---
-<Layout lang="ms" title={`${title} | Dr J`} description={description} canonical={full} ogType="article" ogTitle={title}
+<Layout lang="ms" ogImage={og} title={`${title} | Dr J`} description={description} canonical={full} ogType="article" ogTitle={title}
   ogDescription={description} ogUrl={full} current="writing" footer="simple" skip={['#utama', 'Langkau ke kandungan']} jsonld={jsonld}
   extraHead={['<link rel="alternate" type="application/rss+xml" title="Catatan Dr J" href="https://jahwarhar.com/feed.xml">']}>
 <main id="utama">

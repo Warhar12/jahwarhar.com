@@ -11,11 +11,11 @@ import { graphFor, linkArticle } from '../lib/schema.js';
 const {
   lang = 'en', title, description = '', canonical, ogType = 'website', ogTitle, ogDescription, ogUrl,
   current = '', footer = 'pro', skip = ['#main', 'Skip to content'], langSwitch = null,
-  jsonld = [], extraHead = [], pageType = 'WebPage',
+  jsonld = [], extraHead = [], pageType = 'WebPage', ogImage = 'assets/img/og-image.png',
 } = Astro.props;
 const preview = B !== '/';
 const contactHref = footer === 'pro' ? '#contact' : u('#contact');
-const v = '20261224a';
+const v = '20261224b';
 // Structured data: the shared site + person graph on every indexable page, then the page's own items (articles).
 const ld = [];
 if (canonical && !preview && ogType !== 'noindex') ld.push(JSON.stringify(graphFor({ pageType, url: canonical, title, description, lang })));
@@ -44,11 +44,11 @@ for (const j of jsonld) {
 {ogTitle && <meta property="og:title" content={ogTitle}>}
 {ogDescription && <meta property="og:description" content={ogDescription}>}
 {ogUrl && <meta property="og:url" content={ogUrl}>}
-<meta property="og:image" content="https://jahwarhar.com/assets/img/og-image.png">
+<meta property="og:image" content={`https://jahwarhar.com/${ogImage}`}>
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href={u('assets/fonts/newsreader-latin-opsz-normal.woff2')} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={u('assets/fonts/inter-latin-400-normal.woff2')} as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href={u(`assets/css/fonts.css?v=${v}`)}>
 <link rel="stylesheet" href={u(`assets/css/site.css?v=${v}`)}>
 <link rel="stylesheet" href={u(`assets/css/v3.css?v=${v}`)}>
 {ld.map((j) => <script type="application/ld+json" is:inline set:html={j} />)}
@@ -61,7 +61,6 @@ for (const j of jsonld) {
 <Footer variant={footer} />
 <Social />
 <Search />
-<script is:inline src={u(`assets/vendor/motion-15.0.3.js`)} defer></script>
 <script is:inline src={u(`assets/js/site.js?v=${v}`)} defer></script>
 <script is:inline src={u(`assets/js/v3.js?v=${v}`)} defer></script>
 {cfToken && (
