@@ -39,8 +39,9 @@ const [lead, ...rest] = posts;
     <div class="story-list">
       {rest.map((p) => (
         <a class="story-row" href={u(p.url)}>
-          <span class="story-meta"><span class="tag">{p.tag}</span><span class="story-date">{tarikh(p.date)}</span></span>
-          <span class="story-row-title">{p.title}</span>
+          <img class="story-thumb" src={u(cover(p))} alt="" loading="lazy" width="160" height="90">
+          <span class="story-row-text"><span class="story-meta"><span class="tag">{p.tag}</span><span class="story-date">{tarikh(p.date)}</span></span>
+          <span class="story-row-title">{p.title}</span></span>
         </a>
       ))}
     </div>

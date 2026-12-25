@@ -1,5 +1,6 @@
 ---
 import Article from '../../../components/Article.astro';
+import { u } from '../../../lib/url.js';
 ---
 <Article
   title="Sensor mikroplastik semakin portable, bagaimana pula penyediaan sampel?"
@@ -10,6 +11,7 @@ import Article from '../../../components/Article.astro';
   description="Biosensor dan spektroskopi mudah alih untuk mikroplastik semakin maju, tetapi penyediaan sampel air sebenar masih menjadi cabaran utama."
   source={{ name: 'halaman Facebook SENSOR Malaysia (Persatuan Pembangunan Teknologi Sensor Malaysia)', url: 'https://www.facebook.com/share/p/1HDCkxxmnw/' }}>
   <p>Teknologi pengesanan mikroplastik semakin berkembang melalui penggunaan sensor kimia, biosensor dan kaedah spektroskopi mudah alih.</p>
+  <figure class="art-fig"><img src={u('assets/img/catatan/sensor-mikroplastik-infografik.webp')} alt="Infografik: aliran kerja kumpul, asing dan kesan mikroplastik, serta tiga contoh teknologi sensor terkini (2026)" loading="lazy" width="1100" height="1143"><figcaption>Infografik oleh Dr. Jahwarhar Izuan Abdul Rashid.</figcaption></figure>
   <p>Kajian terkini dalam <em>Analytical Chemistry</em> (2026) memperkenalkan biosensor berasaskan aptamer dan CRISPR-Cas12a untuk mengesan mikroplastik polistirena (PS) dan PVC. Mekanismenya melibatkan pengecaman sasaran oleh aptamer, diikuti penguatan isyarat melalui sistem CRISPR yang menghasilkan perubahan warna untuk dianalisis menggunakan telefon pintar.</p>
   <p>Sementara itu, kajian dalam <em>Water Research</em> (2026) menggabungkan elektrokoagulasi bagi mengumpulkan mikroplastik sebelum pengesanan menggunakan teknologi Raman dipertingkat permukaan (SERS).</p>
   <p>Namun, satu cabaran masih ketara, iaitu <strong>penyediaan sampel (sample preparation)</strong>. Sampel air sebenar mengandungi lumpur, bahan organik dan pelbagai zarah yang boleh mengganggu ketepatan pengesanan. Proses penapisan dan pengasingan masih diperlukan walaupun teknologi sensor semakin kecil.</p>

@@ -1,5 +1,6 @@
 ---
 import Article from '../../../components/Article.astro';
+import { u } from '../../../lib/url.js';
 ---
 <Article
   title="Quantum biosensor: apa bezanya dengan biosensor biasa?"
@@ -10,6 +11,7 @@ import Article from '../../../components/Article.astro';
   description="Quantum dots dan sensor berlian NV menggunakan sifat kuantum untuk mengesan biomarker. Apa bezanya dengan biosensor elektrokimia dan optik biasa?"
   source={{ name: 'halaman Facebook SENSOR Malaysia (Persatuan Pembangunan Teknologi Sensor Malaysia)', url: 'https://www.facebook.com/share/p/1KUvvAz7HK/' }}>
   <p>Baru-baru ini, kerajaan mencadangkan penubuhan Jabatan Kuantum di UiTM menjelang tahun 2027. Apabila bercakap tentang <em>quantum technology</em>, ramai mungkin membayangkan <em>quantum computer</em>. Namun, teknologi kuantum juga mempunyai aplikasi dalam bidang perubatan, termasuk pembangunan <strong>quantum biosensor</strong>.</p>
+  <figure class="art-fig"><img src={u('assets/img/catatan/quantum-biosensor-infografik.webp')} alt="Infografik: apa itu quantum biosensor, daripada biomarker ke bioreceptor ke signal, dan perbezaannya dengan biosensor biasa" loading="lazy" width="1100" height="1375"><figcaption>Infografik oleh Dr. Jahwarhar Izuan Abdul Rashid.</figcaption></figure>
   <p>Tetapi apa sebenarnya perbezaan biosensor biasa dengan quantum biosensor?</p>
   <p>Biosensor konvensional berfungsi dengan mengesan interaksi antara biomarker dengan komponen biologi seperti <em>antibodies</em>, <em>enzymes</em> atau <em>aptamers</em>. Interaksi ini kemudiannya ditukarkan kepada signal yang boleh diukur.</p>
   <p>Sebagai contoh, <em>electrochemical biosensor</em> mengesan perubahan arus atau <em>impedance</em> pada permukaan elektrod, manakala <em>optical biosensor</em> mengesan perubahan cahaya seperti <em>fluorescence</em> atau <em>absorbance</em>.</p>
