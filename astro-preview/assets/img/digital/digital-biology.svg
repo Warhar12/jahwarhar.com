@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="Digital biology: DNA linked to a data network"><rect width="320" height="220" fill="#EEF2FF"/>
-<circle cx="290" cy="30" r="60" fill="#E0E7FF"/><circle cx="20" cy="210" r="50" fill="#CCFBF1"/>
-<g fill="none" stroke-width="6" stroke-linecap="round"><path d="M50 20c40 30 40 60 0 90s-40 60 0 90" stroke="#14B8A6"/><path d="M100 20c-40 30-40 60 0 90s40 60 0 90" stroke="#F43F5E"/></g>
-<g stroke="#94A3B8" stroke-width="3"><path d="M60 34h30M68 52h14M60 86h30M60 134h30M68 168h14M60 186h30"/></g>
-<g stroke="#6366F1" stroke-width="3"><path d="M120 110h40M160 110l50-50M160 110l50 0M160 110l50 50M210 60l50 25M210 110l50-25M210 110l50 25M210 160l50-25M260 85l0 50"/></g>
-<g fill="#fff" stroke="#4338CA" stroke-width="4"><circle cx="160" cy="110" r="12"/><circle cx="210" cy="60" r="11"/><circle cx="210" cy="110" r="11"/><circle cx="210" cy="160" r="11"/></g>
-<g fill="#F59E0B" stroke="#B45309" stroke-width="4"><circle cx="260" cy="85" r="13"/><circle cx="260" cy="135" r="13"/></g>
-<circle cx="120" cy="110" r="7" fill="#14B8A6"/></svg>
