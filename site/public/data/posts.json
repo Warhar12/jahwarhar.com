@@ -2,6 +2,13 @@
   "_panduan": "Senarai catatan. Tambah catatan baru di ATAS. 'url' ialah folder catatan di bawah /catatan/. 'image' pilihan: laluan gambar kulit seperti assets/img/photos/nama.jpg; jika kosong, laman pilih kulit abstrak ikut 'tag'. Fail ini juga menjana feed RSS dan sitemap secara automatik.",
   "posts": [
     {
+      "url": "/catatan/future-of-jobs-2027-kemahiran-2032/",
+      "title": "5 tahun lagi, kerja apa ada peluang? Apa kata laporan Future of Jobs 2027",
+      "tag": "Kerjaya & data",
+      "date": "2026-12-25",
+      "summary": "WEF menjangka 89 juta pekerjaan bersih baharu menjelang 2032. Literasi AI kemahiran teras nombor satu, tetapi tujuh daripada 10 kemahiran utama ialah kemahiran manusia."
+    },
+    {
       "url": "/catatan/graduan-bekerja-bawah-kelayakan-2025/",
       "title": "Bidang mana graduan Malaysia paling ramai bekerja di bawah kelayakan?",
       "tag": "Kerjaya & data",
