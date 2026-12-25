@@ -4,12 +4,12 @@ import { u } from '../lib/url.js';
 const { current = '', langSwitch = null, lang = 'en', contactHref = '#contact' } = Astro.props;
 const tabs = [
   { key: 'home', href: '', label: 'Home' },
+  { key: 'leadership', href: 'leadership/', label: 'About', also: ['dr-j'] },
   { key: 'research', href: 'research/', label: 'Research' },
   { key: 'innovation', href: 'innovation/', label: 'Innovation' },
   { key: 'work-with-me', href: 'work-with-me/', label: 'Work with me' },
   { key: 'students', href: 'students/', label: 'Students' },
   { key: 'writing', href: 'writing/', label: 'Writing' },
-  { key: 'leadership', href: 'leadership/', label: 'About', also: ['dr-j'] },
 ];
 const menuLabel = lang === 'ms' ? 'Buka menu' : 'Open menu';
 ---

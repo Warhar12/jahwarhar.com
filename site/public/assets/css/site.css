@@ -623,3 +623,5 @@ a.hl-item:hover .hl-text { color: var(--ac); }
 .art-fig { margin: 28px 0; }
 .art-fig img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .art-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+/* research fields line under the name */
+.fields { margin: -6px 0 0; font-size: clamp(16px,1.5vw,19px); line-height: 1.45; color: #087E83; font-weight: 500; max-width: 720px; }
