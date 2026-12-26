@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Machine learning on biological data"><rect width="320" height="200" fill="#EEF2FF"/>
+<circle cx="40" cy="30" r="46" fill="#E0E7FF"/>
+<rect x="30" y="50" width="110" height="110" rx="10" fill="#fff" stroke="#4338CA" stroke-width="4"/>
+<g fill="#14B8A6"><circle cx="54" cy="128" r="6"/><circle cx="66" cy="112" r="6"/><circle cx="80" cy="132" r="6"/><circle cx="62" cy="138" r="6"/></g>
+<g fill="#F43F5E"><circle cx="104" cy="74" r="6"/><circle cx="118" cy="90" r="6"/><circle cx="96" cy="92" r="6"/><circle cx="114" cy="66" r="6"/></g>
+<path d="M44 74l84 76" stroke="#6366F1" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M150 105h26" stroke="#4338CA" stroke-width="5" stroke-linecap="round"/><path d="M170 96l12 9-12 9" fill="none" stroke="#4338CA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#94A3B8" stroke-width="2.5"><path d="M206 70l40 20M206 70l40 55M206 105l40-15M206 105l40 20M206 140l40-50M206 140l40-15M246 90l40 18M246 125l40-17"/></g>
+<g fill="#6366F1"><circle cx="206" cy="70" r="9"/><circle cx="206" cy="105" r="9"/><circle cx="206" cy="140" r="9"/></g>
+<g fill="#F59E0B"><circle cx="246" cy="90" r="9"/><circle cx="246" cy="125" r="9"/></g>
+<circle cx="286" cy="108" r="12" fill="#22C55E" stroke="#15803D" stroke-width="3"/><path d="M280 108l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>

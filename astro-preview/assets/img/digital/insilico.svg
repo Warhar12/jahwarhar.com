@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="In silico aptamer design and docking"><rect width="320" height="200" fill="#FEF3C7"/>
+<circle cx="290" cy="30" r="50" fill="#FDE68A"/>
+<path d="M60 170V110c0-20 30-20 30 0v-30c0-24 34-24 34 0v20c0 16 24 16 24 0" fill="none" stroke="#F43F5E" stroke-width="6" stroke-linecap="round"/>
+<g fill="#FB7185"><circle cx="60" cy="150" r="5"/><circle cx="60" cy="130" r="5"/><circle cx="90" cy="95" r="5"/><circle cx="124" cy="90" r="5"/><circle cx="148" cy="100" r="5"/></g>
+<path d="M175 112c10-30 40-46 70-40 34 6 50 40 38 66-12 28-48 38-76 28-14-5-22-12-26-20 14 2 24-6 22-16-2-12-18-16-28-18z" fill="#6366F1" stroke="#3730A3" stroke-width="4"/>
+<path d="M156 104c10 0 18 6 18 12" fill="none" stroke="#14B8A6" stroke-width="4" stroke-dasharray="4 4"/>
+<g fill="#C7D2FE"><circle cx="226" cy="104" r="8"/><circle cx="250" cy="126" r="10"/><circle cx="262" cy="96" r="6"/></g></svg>
