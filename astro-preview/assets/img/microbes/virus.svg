@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Viruses"><rect width="320" height="200" fill="#E0E7FF"/>
-<circle cx="50" cy="40" r="50" fill="#C7D2FE"/><circle cx="290" cy="180" r="50" fill="#DDD6FE"/>
-<g stroke="#4338CA" stroke-width="4" stroke-linecap="round"><path d="M130 100h-44M230 100h-0M130 100l-31-31M130 100l-31 31M130 100v-46M130 100v46M130 100l31-31M130 100l31 31M130 100h44"/></g>
-<g fill="#F43F5E"><circle cx="86" cy="100" r="8"/><circle cx="99" cy="69" r="8"/><circle cx="99" cy="131" r="8"/><circle cx="130" cy="54" r="8"/><circle cx="130" cy="146" r="8"/><circle cx="161" cy="69" r="8"/><circle cx="161" cy="131" r="8"/><circle cx="174" cy="100" r="8"/></g>
-<circle cx="130" cy="100" r="32" fill="#6366F1" stroke="#3730A3" stroke-width="4"/>
-<path d="M114 92c8-8 24-8 32 0M114 108c8 8 24 8 32 0" stroke="#E0E7FF" stroke-width="4" fill="none" stroke-linecap="round"/>
-<g transform="translate(232 64)"><polygon points="0,-26 23,-13 23,13 0,26 -23,13 -23,-13" fill="#F59E0B" stroke="#B45309" stroke-width="4"/><rect x="-5" y="26" width="10" height="34" fill="#B45309"/><path d="M-5 60l-16 16M5 60l16 16M0 60v18" stroke="#B45309" stroke-width="4" stroke-linecap="round"/></g>
-<g fill="none" stroke="#14B8A6" stroke-width="4" stroke-linecap="round"><path d="M200 150c10-10 20 10 30 0s20 10 30 0 20 10 30 0"/><path d="M200 166c10-10 20 10 30 0s20 10 30 0 20 10 30 0" stroke="#0EA5E9"/></g></svg>

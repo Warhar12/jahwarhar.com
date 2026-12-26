@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130" role="img" aria-label="Self-reported wellbeing"><rect width="200" height="130" rx="14" fill="#FEF3C7"/>
-<rect x="30" y="22" width="80" height="90" rx="10" fill="#fff" stroke="#B45309" stroke-width="4"/>
-<g stroke="#F59E0B" stroke-width="4" stroke-linecap="round"><path d="M44 44h40M44 66h40M44 88h28"/></g>
-<g fill="#14B8A6"><circle cx="96" cy="44" r="5"/><circle cx="96" cy="66" r="5"/></g>
-<g transform="translate(148 66)"><circle r="30" fill="#FDE68A" stroke="#B45309" stroke-width="4"/><circle cx="-10" cy="-7" r="4" fill="#B45309"/><circle cx="10" cy="-7" r="4" fill="#B45309"/><path d="M-13 8a13 11 0 0 0 26 0" fill="none" stroke="#B45309" stroke-width="4" stroke-linecap="round"/></g></svg>

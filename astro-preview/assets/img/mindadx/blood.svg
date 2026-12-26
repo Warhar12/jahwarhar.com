@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130" role="img" aria-label="Blood sample tube and blood cells"><rect width="200" height="130" rx="14" fill="#FFE4E6"/>
-<circle cx="170" cy="20" r="30" fill="#FECDD3"/>
-<g transform="rotate(-12 70 70)"><rect x="52" y="14" width="34" height="96" rx="17" fill="#fff" stroke="#9F1239" stroke-width="4"/><rect x="50" y="10" width="38" height="18" rx="5" fill="#6366F1"/><path d="M55 58h28v35a14 14 0 0 1-28 0z" fill="#E11D48"/><path d="M55 58h28" stroke="#9F1239" stroke-width="3"/></g>
-<g fill="#F43F5E" stroke="#BE123C" stroke-width="3"><ellipse cx="135" cy="62" rx="20" ry="13"/><ellipse cx="163" cy="88" rx="16" ry="11"/><ellipse cx="128" cy="100" rx="14" ry="10"/></g>
-<g fill="#FDA4AF"><ellipse cx="135" cy="62" rx="8" ry="4"/><ellipse cx="163" cy="88" rx="6" ry="3"/><ellipse cx="128" cy="100" rx="5" ry="3"/></g>
-<circle cx="168" cy="54" r="7" fill="#fff" stroke="#6366F1" stroke-width="3"/></svg>
