@@ -1,7 +1,7 @@
 {
  "_panduan": "Senarai ini dikemas kini automatik setiap minggu dari OpenAlex (lihat .github/workflows/kemaskini-data.yml). Jangan risau jika anda edit manual — skrip hanya menggantikan senarai jika OpenAlex memulangkan sekurang-kurangnya 20 karya.",
  "source": "OpenAlex (automatik)",
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "works": [
   {
    "year": 2026,
@@ -69,19 +69,19 @@
   },
   {
    "year": 2025,
-   "title": "Engineering Metal Oxide Nanofluids for Enhanced Heat Transfer Performance",
-   "venue": "Journal of Advanced Research in Fluid Mechanics and Thermal Sciences",
-   "doi": "10.37934/arfmts.132.2.7098",
-   "cites": 1,
-   "topic": "other"
-  },
-  {
-   "year": 2025,
    "title": "Methodological Insights Into Gut Microbiome Profiling: A Comprehensive Review with Emphasis on Bipolar Disorder and Major Depressive Disorder",
    "venue": "Malaysian Journal of Medicine and Health Sciences",
    "doi": "10.47836/mjmhs.v21.i6.1359",
    "cites": 1,
    "topic": "gut-brain"
+  },
+  {
+   "year": 2025,
+   "title": "Engineering Metal Oxide Nanofluids for Enhanced Heat Transfer Performance",
+   "venue": "Journal of Advanced Research in Fluid Mechanics and Thermal Sciences",
+   "doi": "10.37934/arfmts.132.2.7098",
+   "cites": 1,
+   "topic": "other"
   },
   {
    "year": 2025,
@@ -224,7 +224,7 @@
    "title": "A review on analysis methods for nerve agent hydrolysis products",
    "venue": "Forensic Toxicology",
    "doi": "10.1007/s11419-019-00513-x",
-   "cites": 45,
+   "cites": 46,
    "topic": "chemical"
   },
   {
@@ -272,7 +272,7 @@
    "title": "The strategies of DNA immobilization and hybridization detection mechanism in the construction of electrochemical DNA sensor: A review",
    "venue": "Sensing and Bio-Sensing Research",
    "doi": "10.1016/j.sbsr.2017.09.001",
-   "cites": 376,
+   "cites": 379,
    "topic": "biosensor"
   },
   {
