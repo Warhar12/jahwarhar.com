@@ -1,6 +1,6 @@
 // OrganoBoard service worker: lets the game install as an app and open quickly.
 // Online rooms still need the internet; the game page itself is refreshed whenever the network is there.
-const CACHE = 'organoboard-v9-2';
+const CACHE = 'organoboard-v9-3';
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const CDN = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
