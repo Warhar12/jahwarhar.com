@@ -1883,7 +1883,7 @@
        ========================================================================= */
     const NET_GRACE_MS = 30000;       // time an online player has to reconnect before a bot takes over
     const NET_HOST_SILENCE_MS = 12000; // client treats the Host as lost after this long without a message
-    const NET_CONNECT_TIMEOUT_MS = 12000;
+    const NET_CONNECT_TIMEOUT_MS = 20000;
 
     const NetGame = {
       mode: 'LOCAL', // 'LOCAL' | 'HOST' | 'CLIENT'
@@ -1993,7 +1993,139 @@
       refreshRoleButtons();
     }
 
+    /* =========================================================================
+       v9.1: relay (TURN) servers so phones on different networks can link,
+             clearer join errors, and a Host that survives a short trip to the background
+       ========================================================================= */
+    const ICE_STUN = [
+      { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
+      { urls: ['stun:stun.cloudflare.com:3478'] }
+    ];
+    // Open Relay's shared demo relay. Metered publishes this secret for public use, so it unlocks no account of ours.
+    const OPEN_RELAY = { host: 'staticauth.openrelay.metered.ca', secret: 'openrelayprojectsecret' };
+    // Optional: a small server on the same website can hand out private relay logins (for example a Cloudflare Worker).
+    const TURN_ENDPOINT = (typeof window !== 'undefined' && window.OOBG_TURN_ENDPOINT) || '/api/turn-credentials';
+    const Ice = { servers: null, source: 'stun only', at: 0, waiting: null };
+
+    async function openRelayServers() {
+      if (!(window.crypto && crypto.subtle)) return [];
+      const user = `${Math.floor(Date.now() / 1000) + 24 * 3600}:oobg`;
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey('raw', enc.encode(OPEN_RELAY.secret), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+      const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(user)));
+      let bin = ''; sig.forEach(b => { bin += String.fromCharCode(b); });
+      const h = OPEN_RELAY.host;
+      return [{ urls: [`turn:${h}:80`, `turn:${h}:80?transport=tcp`, `turn:${h}:443`, `turns:${h}:443?transport=tcp`], username: user, credential: btoa(bin) }];
+    }
+
+    function cleanIceList(list) {
+      if (!Array.isArray(list)) return [];
+      return list.map(s => {
+        const urls = (Array.isArray(s && s.urls) ? s.urls : [s && s.urls]).filter(u => typeof u === 'string' && /^(stuns?|turns?):[^\s]+$/i.test(u));
+        if (!urls.length) return null;
+        const out = { urls };
+        if (typeof s.username === 'string') out.username = s.username;
+        if (typeof s.credential === 'string') out.credential = s.credential;
+        return out;
+      }).filter(Boolean);
+    }
+
+    async function fetchTurnEndpoint() {
+      if (!/^https?:$/.test(location.protocol)) return [];
+      const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const t = setTimeout(() => { if (ctl) ctl.abort(); }, 3000);
+      try {
+        const r = await fetch(TURN_ENDPOINT, { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
+        if (!r.ok) return [];
+        const j = await r.json();
+        return cleanIceList(j && j.iceServers).filter(s => s.urls.some(u => /^turns?:/i.test(u)));
+      } catch (e) { return []; } finally { clearTimeout(t); }
+    }
+
+    function ensureIceServers(cb) {
+      if (Ice.servers && Date.now() - Ice.at < 6 * 3600 * 1000) return cb(Ice.servers);
+      if (Ice.waiting) { Ice.waiting.push(cb); return; }
+      Ice.waiting = [cb];
+      const done = (servers, source) => {
+        Ice.servers = servers; Ice.source = source; Ice.at = Date.now();
+        const list = Ice.waiting; Ice.waiting = null;
+        list.forEach(f => { try { f(servers); } catch (e) { console.error(e); } });
+      };
+      (async () => {
+        let turn = await fetchTurnEndpoint(), source = 'private relay';
+        if (!turn.length) { try { turn = await openRelayServers(); source = 'Open Relay'; } catch (e) { turn = []; } }
+        done(ICE_STUN.concat(turn), turn.length ? source : 'stun only');
+      })().catch(() => done(ICE_STUN.slice(), 'stun only'));
+    }
+
+    function peerOptions() {
+      return { config: { iceServers: Ice.servers || ICE_STUN, iceCandidatePoolSize: 2 } };
+    }
+
+    // How did this link go: straight between the devices, or through the relay?
+    function describeLinkType(conn, cb) {
+      const pc = conn && conn.peerConnection;
+      if (!pc || !pc.getStats) return cb('');
+      pc.getStats().then(stats => {
+        let pair = null; const cands = {};
+        stats.forEach(r => {
+          if (r.type === 'transport' && r.selectedCandidatePairId) pair = stats.get(r.selectedCandidatePairId) || pair;
+          if (r.type === 'candidate-pair' && (r.selected || (r.nominated && r.state === 'succeeded')) && !pair) pair = r;
+          if (r.type === 'local-candidate' || r.type === 'remote-candidate') cands[r.id] = r;
+        });
+        const a = pair && cands[pair.localCandidateId], b = pair && cands[pair.remoteCandidateId];
+        if (!a || !b) return cb('');
+        cb(a.candidateType === 'relay' || b.candidateType === 'relay' ? 'via relay' : 'direct');
+      }).catch(() => cb(''));
+    }
+
+    function joinStageMessage(code) {
+      const st = NetGame.joinStage || 'server';
+      if (st === 'server') return `Step 1 of 3 failed: this device cannot reach the online server. Check the internet connection, or switch between Wi-Fi and mobile data.`;
+      if (st === 'link') return `Step 2 of 3 failed: room ${code} was found, but the two devices could not link. The network is blocking the link. Try mobile data or a phone hotspot on this device or the Host's.`;
+      return `Step 3 of 3 failed: linked to room ${code}, but the Host did not reply. Make sure the Host screen is open and the Host phone is not locked.`;
+    }
+
+    /* ---- keep the screen awake during a match, and handle the Host's tab going to the background ---- */
+    const Awake = { lock: null, hiddenAt: 0 };
+    async function keepScreenAwake() {
+      try {
+        const want = (state.players.length > 0 && !state.gameOver) || NetGame.mode === 'HOST';
+        if (!want && Awake.lock) { const l = Awake.lock; Awake.lock = null; l.release().catch(() => {}); return; }
+        if (!('wakeLock' in navigator) || document.visibilityState !== 'visible' || Awake.lock) return;
+        if (!(state.players.length > 0 && !state.gameOver) && NetGame.mode !== 'HOST') return;
+        if (Awake.lock) return;
+        Awake.lock = await navigator.wakeLock.request('screen');
+        Awake.lock.addEventListener('release', () => { Awake.lock = null; });
+      } catch (e) { Awake.lock = null; }
+    }
+    function onVisibilityChangeV91() {
+      const visible = document.visibilityState === 'visible';
+      if (NetGame.mode === 'HOST') {
+        if (!visible) {
+          Awake.hiddenAt = Date.now();
+          broadcastToClients({ type: 'HOST_AWAY' });
+        } else {
+          const away = Awake.hiddenAt ? Date.now() - Awake.hiddenAt : 0;
+          Awake.hiddenAt = 0;
+          const peer = NetGame.peer;
+          try { if (peer && peer.disconnected && !peer.destroyed) peer.reconnect(); } catch (e) {}
+          const now = Date.now();
+          Object.values(NetGame.clients).forEach(c => { c.lastSeen = now; });
+          NetGame.lastTickAt = now;
+          broadcastToClients({ type: 'HOST_BACK' });
+          NetGame.lastPingAt = 0;
+          setTimeout(hostNetTick, 30);
+          if (away > 4000) showToast('📡 You are the Host: keep this screen open so the other players stay connected.', '#38bdf8', 3800);
+        }
+      }
+      if (visible) keepScreenAwake();
+    }
+
     function ensurePeerJSLoaded(onReady, onFail) {
+      ensurePeerJSLoadedRaw(() => ensureIceServers(() => onReady()), onFail);
+    }
+    function ensurePeerJSLoadedRaw(onReady, onFail) {
       if (typeof Peer !== 'undefined') return onReady();
       const sources = [
         'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',
@@ -2036,7 +2168,7 @@
         if (PLAYER_PRESETS[0].mode !== 'HUMAN') PLAYER_PRESETS[0].mode = 'HUMAN';
         document.getElementById('net-host-code').textContent = code;
 
-        const peer = new Peer(`oobg2027-room-${code}`);
+        const peer = new Peer(`oobg2027-room-${code}`, peerOptions());
         NetGame.peer = peer;
 
         peer.on('open', () => {
@@ -2046,6 +2178,9 @@
         });
 
         peer.on('connection', conn => {
+          conn.on('iceStateChanged', st => {
+            if (st === 'failed') setLobbyStatus(`⚠️ A player tried to join room <strong class="text-sky-300">${code}</strong>, but the two devices could not link. One of you can try mobile data or a phone hotspot.`);
+          });
           conn.on('data', msg => handleHostIncomingData(conn, msg));
           conn.on('close', () => handleClientConnectionClosed(conn));
           conn.on('error', () => handleClientConnectionClosed(conn));
@@ -2264,6 +2399,12 @@
     function hostNetTick() {
       if (NetGame.mode !== 'HOST') return;
       const now = Date.now();
+      if (NetGame.lastTickAt && now - NetGame.lastTickAt > 3000) {
+        // this tab was paused (phone screen off or another app): give every player a fresh start
+        Object.values(NetGame.clients).forEach(c => { c.lastSeen = now; });
+        NetGame.lastPingAt = 0;
+      }
+      NetGame.lastTickAt = now;
       if (now - NetGame.lastPingAt > 4000) {
         NetGame.lastPingAt = now;
         broadcastToClients({ type: 'PING', t: now });
@@ -2468,18 +2609,25 @@
         NetGame.hostConn = null;
         if (!isRetry) setClientMsg('Connecting to room ' + code + '...');
 
-        const peer = new Peer();
+        const peer = new Peer(peerOptions());
         NetGame.peer = peer;
+        NetGame.joinStage = 'server';
 
         NetGame.connectTimer = setTimeout(() => {
           if (NetGame.clientStatus === 'connected') return;
-          handleClientConnectFailure('No answer from room ' + code + '. Check the code and that the Host screen is open. On strict school Wi-Fi, try a phone hotspot.');
+          handleClientConnectFailure(joinStageMessage(code));
         }, NET_CONNECT_TIMEOUT_MS);
 
         peer.on('open', () => {
+          NetGame.joinStage = 'link';
+          if (!isRetry) setClientMsg(`Step 1 of 3 done: online server reached. Linking to room ${code}...`);
           const conn = peer.connect(`oobg2027-room-${code}`, { reliable: true });
           NetGame.hostConn = conn;
+          conn.on('iceStateChanged', st => {
+            if (st === 'failed' && NetGame.hostConn === conn && NetGame.clientStatus !== 'connected') handleClientConnectFailure(joinStageMessage(code));
+          });
           conn.on('open', () => {
+            NetGame.joinStage = 'seat';
             NetGame.lastHostMsgAt = Date.now();
             setClientMsg(isRetry ? '🔌 Reconnected! Getting the game back...' : '✅ Connected! Asking for a seat...');
             conn.send({ type: 'JOIN_REQUEST', name: NetGame.myName, key: getDeviceKey() });
@@ -2532,7 +2680,8 @@
       if (NetGame.clientWatch) clearInterval(NetGame.clientWatch);
       NetGame.clientWatch = setInterval(() => {
         if (NetGame.mode !== 'CLIENT' || NetGame.clientStatus !== 'connected') return;
-        if (Date.now() - NetGame.lastHostMsgAt > NET_HOST_SILENCE_MS) {
+        const patience = NetGame.hostAwayAt && Date.now() - NetGame.hostAwayAt < 120000 ? 120000 : NET_HOST_SILENCE_MS;
+        if (Date.now() - NetGame.lastHostMsgAt > patience) {
           try { if (NetGame.hostConn) NetGame.hostConn.close(); } catch (e) {}
           handleHostConnectionLost();
         }
@@ -2552,6 +2701,8 @@
       if (!msg || !msg.type) return;
 
       if (msg.type === 'PING') { sendToHost({ type: 'PONG', t: msg.t }); return; }
+      if (msg.type === 'HOST_AWAY') { NetGame.hostAwayAt = Date.now(); showToast('⏸️ The Host screen is in the background. Waiting for the Host...', '#fbbf24', 3000); return; }
+      if (msg.type === 'HOST_BACK') { NetGame.hostAwayAt = 0; return; }
       if (msg.type === 'CHAT') { showChat(Number(msg.seat), msg.k, msg.i); return; }
       if (msg.type === 'VOICE_ROSTER') { applyVoiceRoster(msg.roster); return; }
       if (msg.type === 'JOIN_REJECTED') {
@@ -2568,6 +2719,7 @@
         NetGame.clientStatus = 'connected';
         startClientWatch();
         setClientMsg(`🎉 You are P${msg.seatIdx + 1} (${msg.presets[msg.seatIdx].name})!`);
+        describeLinkType(NetGame.hostConn, t => { if (t) setClientMsg(`🎉 You are P${msg.seatIdx + 1} (${msg.presets[msg.seatIdx].name})! Link: ${t}.`); });
         setLobbyStatus(`Connected to Room <strong class="text-emerald-300">${msg.roomCode}</strong> as <strong>P${msg.seatIdx + 1}</strong>. ${msg.rejoin ? 'Back in the match!' : 'Waiting for the Host to start...'}`);
         msg.presets.forEach((p, idx) => Object.assign(PLAYER_PRESETS[idx], p));
         setDurationMinutes(msg.duration);
@@ -8612,6 +8764,8 @@
       try { restoreBoardLook(); updateIslandBtn(); } catch (e) {}
       setupSwipeListeners();
       try { initV9(); } catch (e) { console.error(e); }
+      document.addEventListener('visibilitychange', onVisibilityChangeV91);
+      setInterval(keepScreenAwake, 5000);
       document.addEventListener('pointerdown', () => { if (StoryCinema.active) unlockStoryAudio(); }, true);
       document.addEventListener('keydown', () => { if (StoryCinema.active) unlockStoryAudio(); }, true);
       try {
