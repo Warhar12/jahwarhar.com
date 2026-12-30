@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>OHSEM OrganoBoard 3D — OOBG 2027 Interactive Edition</title>
   <meta name="description" content="OrganoBoard, the organic chemistry board game. Developed by the Department of Chemistry and Biology, Centre for Defence Foundation Studies, National Defence University of Malaysia, 2026.">
   <meta name="author" content="Department of Chemistry and Biology, Centre for Defence Foundation Studies, National Defence University of Malaysia">
@@ -14,6 +14,16 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="OrganoBoard">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <script>
+    // v9.7: keep the last JavaScript errors for the diagnostics panel
+    (function () {
+      var E = window.__obErrors = [];
+      function add(msg) { try { E.push(new Date().toTimeString().slice(0, 8) + ' ' + String(msg).slice(0, 220)); if (E.length > 12) E.shift(); } catch (e) {} }
+      window.addEventListener('error', function (e) { add((e.message || 'error') + (e.filename ? ' @' + String(e.filename).split('/').pop() + ':' + e.lineno : '')); });
+      window.addEventListener('unhandledrejection', function (e) { add('promise: ' + (e.reason && (e.reason.message || e.reason) || 'rejected')); });
+    })();
+  </script>
   <script>
     // Catch any runtime/syntax errors and show a clear diagnostic banner instead of a blank screen
     window.__oobgErrors = [];
@@ -743,6 +753,59 @@
     .news-btns button { padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: 12px; }
     #news-all { background: rgba(51,65,85,.9); color: #e2e8f0; } #news-ok { background: #fbbf24; color: #0f172a; }
     .news-btns .hidden { display: none; }
+    /* ---------- v9.7: iPhone / iPad (WebKit) compatibility and graphics quality ---------- */
+    html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html { touch-action: manipulation; }
+    * { -webkit-user-select: none; -webkit-touch-callout: none; }
+    input, textarea, [contenteditable] { -webkit-user-select: text; -webkit-touch-callout: default; }
+    img { -webkit-user-drag: none; }
+    .overflow-y-auto, .custom-scroll, .set-panel, .news-list, .about-panel, .pop-panel { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    /* the 3D board keeps the large-viewport size, so the iPhone address bar appearing or hiding does not move it */
+    #canvas-wrap { bottom: auto; height: 100vh; height: 100lvh; }
+    /* safe areas: notch, Dynamic Island, rounded corners and home indicator (0 on other devices) */
+    #top-hud { margin-top: env(safe-area-inset-top, 0px); margin-left: env(safe-area-inset-left, 0px); margin-right: env(safe-area-inset-right, 0px); }
+    #bottom-hud { margin-bottom: env(safe-area-inset-bottom, 0px); margin-left: env(safe-area-inset-left, 0px); margin-right: env(safe-area-inset-right, 0px); }
+    #chat-feed { margin-bottom: env(safe-area-inset-bottom, 0px); margin-left: env(safe-area-inset-left, 0px); }
+    #voice-fab, #voice-invite { margin-bottom: env(safe-area-inset-bottom, 0px); margin-right: env(safe-area-inset-right, 0px); }
+    #leaderboard { margin-right: env(safe-area-inset-right, 0px); }
+    #audio-mixer-panel { margin-top: env(safe-area-inset-top, 0px); margin-right: env(safe-area-inset-right, 0px); }
+    .pop-panel { margin-top: env(safe-area-inset-top, 0px); margin-right: env(safe-area-inset-right, 0px); }
+    .fixed.inset-0.p-4 { padding: calc(1rem + env(safe-area-inset-top, 0px)) calc(1rem + env(safe-area-inset-right, 0px)) calc(1rem + env(safe-area-inset-bottom, 0px)) calc(1rem + env(safe-area-inset-left, 0px)); }
+    .fixed.inset-0.p-3 { padding: calc(.75rem + env(safe-area-inset-top, 0px)) calc(.75rem + env(safe-area-inset-right, 0px)) calc(.75rem + env(safe-area-inset-bottom, 0px)) calc(.75rem + env(safe-area-inset-left, 0px)); }
+    #credits-screen { padding: calc(20px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px)); }
+    #tour-card { margin-bottom: env(safe-area-inset-bottom, 0px); }
+    .fixed.inset-0 .max-h-\[94vh\], .fixed.inset-0 .max-h-\[92vh\], .fixed.inset-0 .max-h-\[90vh\] { max-height: 94dvh; }
+    #settings-modal .set-panel, #about-modal .about-panel, #news-modal .news-panel { max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+    /* iOS zooms into any text box under 16px when it gets focus; keep them at 16px on touch devices */
+    @supports (-webkit-touch-callout: none) { input, textarea, select { font-size: 16px !important; } }
+
+    /* Focus view: the full-screen-like layout for browsers without the Fullscreen API (iPhone) */
+    body.ob-immersive #players-hud, body.ob-immersive #status-panel { display: none !important; }
+    body.ob-immersive #leaderboard #lb-list { display: none; }
+
+    /* lighter graphics: no live blur behind panels (very costly on iPhone over a 3D scene) */
+    body.gfx-lite .glass-panel, body.gfx-lite [class*="backdrop-blur"], body.gfx-lite .pop-panel { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    body.gfx-lite .glass-panel { background: rgba(10, 16, 36, 0.93); }
+    body.gfx-perf .tour-lit, body.gfx-perf #tour-spot { animation: none !important; }
+
+    /* settings: graphics quality and diagnostics */
+    .set-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(15,23,42,.8); margin-left: 50px; flex-wrap: wrap; }
+    .set-seg button { flex: 1; min-width: 64px; padding: 7px 6px; border-radius: 9px; font-weight: 800; font-size: 12px; color: #cbd5e1; }
+    .set-seg button.on { background: #fbbf24; color: #0f172a; }
+    .set-note { margin-left: 50px; font-size: 11px; color: #94a3b8; margin-top: -2px; }
+    #diag-panel { position: fixed; z-index: 2147482500; left: calc(6px + env(safe-area-inset-left, 0px)); top: calc(6px + env(safe-area-inset-top, 0px)); max-width: min(330px, calc(100vw - 12px));
+      padding: 8px 10px; border-radius: 10px; background: rgba(2,6,23,.88); border: 1px solid rgba(34,197,94,.55); color: #bbf7d0;
+      font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; pointer-events: auto; white-space: pre-wrap; max-height: 70vh; overflow-y: auto; }
+    #diag-panel.hidden { display: none; }
+    #diag-panel .dg-btns { display: flex; gap: 6px; margin-top: 6px; }
+    #diag-panel .dg-btns button { padding: 3px 8px; border-radius: 6px; background: #14532d; color: #dcfce7; font-weight: 700; font-size: 11px; }
+    #diag-panel .dg-err { color: #fca5a5; }
+    #immersive-tip { position: fixed; z-index: 96; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 24px));
+      padding: 12px 14px; border-radius: 16px; background: rgba(15,23,42,.97); border: 1px solid rgba(56,189,248,.6); color: #e2e8f0; font-size: 13px; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+    #immersive-tip.hidden { display: none; }
+    #immersive-tip b { color: #7dd3fc; }
+    #immersive-tip .it-btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+    #immersive-tip .it-btns button { padding: 6px 12px; border-radius: 10px; font-weight: 800; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -833,6 +896,12 @@
     </div>
   </div>
   <!-- v9.2: tour, install help, sound unlock -->
+  <!-- v9.7 diagnostics and the iPhone full-screen tip -->
+  <div id="diag-panel" class="hidden" aria-live="off"><div id="diag-text">Diagnostics</div><div class="dg-btns"><button type="button" onclick="copyDiagnostics()">Copy report</button><button type="button" onclick="setDiagnostics(false)">Close</button></div></div>
+  <div id="immersive-tip" class="hidden" role="status">
+    <div><b>Focus view is on.</b> iPhone browsers cannot hide the address bar. For true full screen, add OrganoBoard to your Home Screen and open it from there.</div>
+    <div class="it-btns"><button type="button" class="bg-slate-700 text-slate-100" onclick="hideImmersiveTip()">OK</button><button type="button" class="bg-sky-500 text-slate-950" onclick="hideImmersiveTip(); openInstallHelp()">📲 Show me how</button></div>
+  </div>
   <!-- v9.6 WHAT'S NEW -->
   <div id="news-modal" class="fixed inset-0 z-[93] hidden items-center justify-center p-3 bg-slate-950/85 backdrop-blur-sm" onclick="if (event.target === this) closeNews()">
     <div class="glass-panel modal-pop rounded-3xl w-full max-w-md p-5 border border-amber-400/45 news-panel" role="dialog" aria-labelledby="news-title">
@@ -851,7 +920,7 @@
         <h3 id="about-title" class="font-display font-extrabold text-xl text-amber-300">🏛️ About OrganoBoard</h3>
         <button type="button" onclick="closeAbout()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 font-bold" aria-label="Close">✕</button>
       </div>
-      <div class="about-game"><b>Ohsem OrganoBoard</b><span>The Organic Chemistry Board Game • Version 9.6</span></div>
+      <div class="about-game"><b>Ohsem OrganoBoard</b><span>The Organic Chemistry Board Game • Version 9.7</span></div>
       <div class="about-dev">Developed by</div>
       <img id="about-logo" class="about-logo" width="1080" height="1080" alt="Chemistry and Biology Department logo">
       <div class="about-inst">
@@ -876,14 +945,17 @@
         <button type="button" id="set-story" class="set-row" onclick="settingsWatchStory()"><span class="set-ico">🎬</span><span class="set-txt"><b>Watch Opening Story</b><small>The cinematic story of Benzene Isle. Skip any time.</small></span></button>
         <button type="button" id="set-sound" class="set-row" onclick="settingsSound()"><span class="set-ico">🔊</span><span class="set-txt"><b>Sound and Music</b><small>Music, sound effects and narration volume.</small></span></button>
         <button type="button" id="set-fullscreen" class="set-row" onclick="settingsFullscreen()"><span class="set-ico">⛶</span><span class="set-txt"><b id="set-fs-label">Fullscreen</b><small>Hide the browser bars for a bigger board.</small></span></button>
+        <div class="set-row" style="cursor:default"><span class="set-ico">🎨</span><span class="set-txt"><b>Graphics quality</b><small id="set-gfx-sub">Auto picks the best quality your device can run smoothly.</small></span></div>
+        <div class="set-seg" id="set-gfx"><button type="button" data-g="AUTO" onclick="setGfxMode('AUTO')">Auto</button><button type="button" data-g="HIGH" onclick="setGfxMode('HIGH')">High</button><button type="button" data-g="BALANCED" onclick="setGfxMode('BALANCED')">Balanced</button><button type="button" data-g="PERFORMANCE" onclick="setGfxMode('PERFORMANCE')">Performance</button></div>
         <button type="button" id="set-install" class="set-row" onclick="settingsInstall()"><span class="set-ico">📲</span><span class="set-txt"><b id="set-inst-label">Install Game</b><small id="set-inst-sub">Add OrganoBoard to your home screen like an app.</small></span></button>
         <button type="button" id="set-rules" class="set-row" onclick="settingsRules()"><span class="set-ico">📘</span><span class="set-txt"><b>Rules</b><small>How to play and how to win.</small></span></button>
         <button type="button" id="set-news" class="set-row" onclick="closeSettings(); openNews(false)"><span class="set-ico">📰</span><span class="set-txt"><b>What's New</b><small>The update log for every version.</small></span></button>
         <button type="button" id="set-about" class="set-row" onclick="openAbout()"><span class="set-ico">🏛️</span><span class="set-txt"><b>About OrganoBoard</b><small>Developed by the Department of Chemistry and Biology, Centre for Defence Foundation Studies.</small></span></button>
         <label class="set-row set-toggle" for="set-playtest"><span class="set-ico">🧪</span><span class="set-txt"><b>Playtest mode</b><small>Ask each player for a short feedback form after the match.</small></span><input type="checkbox" id="set-playtest" onchange="setPlaytest(this.checked); refreshSettings()"></label>
+        <label class="set-row set-toggle" for="set-diag"><span class="set-ico">🩺</span><span class="set-txt"><b>Diagnostics</b><small>Show FPS, screen size, graphics and errors, for testing.</small></span><input type="checkbox" id="set-diag" onchange="setDiagnostics(this.checked)"></label>
         <div id="set-feedback-row" class="set-sub hidden"><button type="button" onclick="settingsFeedback()">📝 Give feedback</button><button type="button" id="set-csv" onclick="downloadFeedbackCSV()">⬇️ Feedback CSV</button></div>
       </div>
-      <div class="set-foot">ORGANOBOARD • VERSION 9.6 • 2026</div>
+      <div class="set-foot">ORGANOBOARD • VERSION 9.7 • 2026</div>
     </div>
   </div>
 
@@ -1175,7 +1247,7 @@
       <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl mx-auto leading-relaxed">
         Explore the 30-space Benzene Hexagon Board, collect <strong>Starting Materials</strong>, <strong>Reactants</strong>, and <strong>Reaction Conditions</strong>, explain your organic synthesis to claim <strong>3D Product Trophies</strong>, and earn top rent!
       </p>
-      <button type="button" id="menu-version" onclick="openNews(false)" title="What's New">v9.6</button>
+      <button type="button" id="menu-version" onclick="openNews(false)" title="What's New">v9.7</button>
       <div id="main-menu" class="main-menu mt-6">
         <button type="button" id="menu-play-local" onclick="enterLobbyFromSplash()" class="mm-btn mm-local"><span class="mm-ico">▶</span><span class="mm-txt"><b>PLAY LOCAL</b><small>Same device, with friends or bots</small></span></button>
         <button type="button" id="splash-online-btn" onclick="openOnlineQuickModal()" class="mm-btn mm-online"><span class="mm-ico">🌐</span><span class="mm-txt"><b>PLAY ONLINE</b><small>Host a room or join with a code</small></span></button>
@@ -4768,6 +4840,8 @@
       }, { passive: false });
       window.addEventListener('resize', () => {
         if (!renderer || !camera) return;
+        if (renderer.__w === wrap.clientWidth && renderer.__h === wrap.clientHeight) return;
+        renderer.__w = wrap.clientWidth; renderer.__h = wrap.clientHeight;
         camera.aspect = wrap.clientWidth / Math.max(1, wrap.clientHeight);
         camera.updateProjectionMatrix();
         renderer.setSize(wrap.clientWidth, wrap.clientHeight);
@@ -9720,6 +9794,7 @@
       try { initV92(); document.getElementById('install-icon').src = OOBG_ICON; } catch (e) { console.error(e); }
       try { initV93(); } catch (e) { console.error(e); }
       try { initV94(); } catch (e) { console.error(e); }
+      try { initV97(); } catch (e) { console.error(e); }
       bootFinishWhenReady();
       document.addEventListener('visibilitychange', onVisibilityChangeV91);
       setInterval(keepScreenAwake, 5000);
@@ -9877,8 +9952,8 @@
 
 
     /* v9.6: version tag, What's New and a one-time update popup */
-    const OB_VERSION = "9.6";
-    const OB_CHANGELOG = [{"v": "9.6", "d": "December 2026", "items": ["Opening credits now name the Centre for Defence Foundation Studies, National Defence University of Malaysia.", "The opening credits are shorter: 3 seconds before the main menu.", "New About OrganoBoard page in Settings.", "New What's New page and a version tag on the main menu."]}, {"v": "9.5", "d": "December 2026", "items": ["Opening credits with the Department of Chemistry and Biology logo.", "Tap the credits to skip them."]}, {"v": "9.4", "d": "December 2026", "items": ["The main menu waits for your choice: Play Local, Play Online, Install Game or Settings.", "Guided tutorial with spotlight, arrows and a tapping hand for every tab.", "Settings with Replay Tutorial, even in the middle of a match.", "New Prof. Joule avatar, and Prof. Benzene is now Dr. Benzene."]}, {"v": "9.3", "d": "December 2026", "items": ["New banknote designs (amounts stay in RM).", "Loading screen that shows real progress.", "Soft click sounds and button animations.", "Playtest mode with a short feedback form."]}, {"v": "9.2", "d": "December 2026", "items": ["Voice chat is on by default, with a microphone level meter.", "Install OrganoBoard as an app on your phone or computer.", "The story now takes place in 2030."]}, {"v": "9.1", "d": "December 2026", "items": ["Online rooms work on strict school Wi-Fi through a relay server.", "Clearer messages when joining a room fails.", "The host can switch apps without closing the room."]}, {"v": "9.0", "d": "December 2026", "items": ["Landscape layout for phones.", "Quick chat and voice chat in online rooms."]}, {"v": "Earlier", "d": "2026", "items": ["3D hexagon board, cinematic opening story and swipe-to-throw dice.", "Banknote animations, trading and secret missions."]}];
+    const OB_VERSION = "9.7";
+    const OB_CHANGELOG = [{"v": "9.7", "d": "December 2026", "items": ["Smoother, steadier play on iPhone and iPad (Safari, Edge and the Home Screen app).", "The board no longer jumps when the address bar appears or hides, and nothing hides under the notch or home bar.", "Graphics quality in Settings: Auto, High, Balanced or Performance.", "Pinch with two fingers to zoom the board, and clearer steps to add the game to the iPhone Home Screen.", "Sound and voice chat come back after you switch apps, plus a Diagnostics panel for testing."]}, {"v": "9.6", "d": "December 2026", "items": ["Opening credits now name the Centre for Defence Foundation Studies, National Defence University of Malaysia.", "The opening credits are shorter: 3 seconds before the main menu.", "New About OrganoBoard page in Settings.", "New What's New page and a version tag on the main menu."]}, {"v": "9.5", "d": "December 2026", "items": ["Opening credits with the Department of Chemistry and Biology logo.", "Tap the credits to skip them."]}, {"v": "9.4", "d": "December 2026", "items": ["The main menu waits for your choice: Play Local, Play Online, Install Game or Settings.", "Guided tutorial with spotlight, arrows and a tapping hand for every tab.", "Settings with Replay Tutorial, even in the middle of a match.", "New Prof. Joule avatar, and Prof. Benzene is now Dr. Benzene."]}, {"v": "9.3", "d": "December 2026", "items": ["New banknote designs (amounts stay in RM).", "Loading screen that shows real progress.", "Soft click sounds and button animations.", "Playtest mode with a short feedback form."]}, {"v": "9.2", "d": "December 2026", "items": ["Voice chat is on by default, with a microphone level meter.", "Install OrganoBoard as an app on your phone or computer.", "The story now takes place in 2030."]}, {"v": "9.1", "d": "December 2026", "items": ["Online rooms work on strict school Wi-Fi through a relay server.", "Clearer messages when joining a room fails.", "The host can switch apps without closing the room."]}, {"v": "9.0", "d": "December 2026", "items": ["Landscape layout for phones.", "Quick chat and voice chat in online rooms."]}, {"v": "Earlier", "d": "2026", "items": ["3D hexagon board, cinematic opening story and swipe-to-throw dice.", "Banknote animations, trading and secret missions."]}];
     function renderNews(onlyLatest) {
       const list = onlyLatest ? OB_CHANGELOG.slice(0, 1) : OB_CHANGELOG;
       const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -9915,6 +9990,393 @@
       setTimeout(maybeShowNewsPopup, 400);
     })();
     document.addEventListener('keydown', e => { if (e.code === 'Escape' && isShown(document.getElementById('news-modal'))) closeNews(); });
+
+    /* =========================================================================
+       v9.7: iPhone / iPad (WebKit) compatibility, graphics quality, diagnostics
+       ========================================================================= */
+    const Platform = (() => {
+      const ua = navigator.userAgent || '';
+      const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const ipad = ios && (/ipad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+      const android = /android/i.test(ua);
+      const webkitOnly = ios || (/safari/i.test(ua) && !/chrome|chromium|crios|edg|android/i.test(ua));
+      const browser = /edgios|edga?\//i.test(ua) ? 'Edge' : /crios|chrome/i.test(ua) ? 'Chrome' : /fxios|firefox/i.test(ua) ? 'Firefox' : /safari/i.test(ua) ? 'Safari' : 'Browser';
+      const engine = ios ? 'WebKit (iOS)' : webkitOnly ? 'WebKit' : /firefox/i.test(ua) ? 'Gecko' : 'Blink';
+      return { ios, ipad, iphone: ios && !ipad, android, webkitOnly, browser, engine };
+    })();
+    function hasFullscreenApi() {
+      const el = document.documentElement;
+      return !!(el.requestFullscreen || el.webkitRequestFullscreen) && (document.fullscreenEnabled !== false || document.webkitFullscreenEnabled === true);
+    }
+
+    /* ---------- graphics quality: Auto (default), High, Balanced, Performance ---------- */
+    const GFX_LEVELS = {
+      HIGH: { pr: 2, shadows: true, ocean: 1, extras: true, lite: false, idleSkip: 0 },
+      BALANCED: { pr: 1.5, shadows: true, ocean: 2, extras: true, lite: true, idleSkip: 2 },
+      PERFORMANCE: { pr: 1, shadows: false, ocean: 0, extras: false, lite: true, idleSkip: 3 }
+    };
+    const Gfx = { mode: 'AUTO', level: 'HIGH', fps: 0, frameMs: 0, frames: 0, winStart: 0, slowWins: 0, autoNote: '', frameNo: 0, lastRenderMs: 0, contextLost: false };
+    try { const m = localStorage.getItem('oobg2027-gfx'); if (GFX_LEVELS[m] || m === 'AUTO') Gfx.mode = m; } catch (e) {}
+    function autoStartLevel() {
+      const mem = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 0;
+      if ((mem && mem <= 2) || (cores && cores <= 2)) return 'PERFORMANCE';
+      if (Platform.ios) return 'BALANCED';        // iPhone and iPad start a step lighter: smooth first, then sharp
+      return 'HIGH';                             // laptops and Android keep the quality they already run well
+    }
+    function applyGfx(level) {
+      const L = GFX_LEVELS[level] || GFX_LEVELS.HIGH;
+      Gfx.level = level;
+      document.body.classList.toggle('gfx-lite', L.lite && (Platform.ios || level === 'PERFORMANCE'));
+      document.body.classList.toggle('gfx-perf', level === 'PERFORMANCE');
+      if (typeof renderer !== 'undefined' && renderer) {
+        const pr = Math.min(window.devicePixelRatio || 1, L.pr);
+        if (Math.abs(renderer.getPixelRatio() - pr) > 0.01) {
+          renderer.setPixelRatio(pr);
+          const wrap = document.getElementById('canvas-wrap');
+          if (wrap) { renderer.setSize(wrap.clientWidth, wrap.clientHeight); renderer.__w = wrap.clientWidth; renderer.__h = wrap.clientHeight; }
+        }
+        if (renderer.shadowMap.enabled !== L.shadows) {
+          renderer.shadowMap.enabled = L.shadows;
+          try { scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); }); } catch (e) {}
+        }
+      }
+      try { if (ProductFX.renderer) ProductFX.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, L.pr)); } catch (e) {}
+      try { steamParticles.forEach(p => { p.visible = L.extras; }); if (fireflySystem) fireflySystem.visible = L.extras; } catch (e) {}
+      refreshGfxSettings();
+    }
+    function setGfxMode(mode) {
+      Gfx.mode = mode;
+      try { localStorage.setItem('oobg2027-gfx', mode); } catch (e) {}
+      Gfx.slowWins = 0; Gfx.autoNote = '';
+      applyGfx(mode === 'AUTO' ? autoStartLevel() : mode);
+    }
+    function refreshGfxSettings() {
+      document.querySelectorAll('#set-gfx button').forEach(b => b.classList.toggle('on', b.dataset.g === Gfx.mode));
+      const sub = document.getElementById('set-gfx-sub');
+      if (sub) sub.textContent = Gfx.mode === 'AUTO' ? `Auto is using ${Gfx.level.charAt(0) + Gfx.level.slice(1).toLowerCase()} on this device${Gfx.autoNote ? ' (' + Gfx.autoNote + ')' : ''}.` : 'Auto picks the best quality your device can run smoothly.';
+    }
+    // measure real frame rate; Auto steps down one level after about 6 slow seconds
+    function gfxFrame(now) {
+      Gfx.frames++;
+      if (!Gfx.winStart) Gfx.winStart = now;
+      const span = now - Gfx.winStart;
+      if (span >= 2000) {
+        Gfx.fps = Math.round(Gfx.frames * 1000 / span);
+        Gfx.frames = 0; Gfx.winStart = now;
+        if (Gfx.mode === 'AUTO' && document.visibilityState === 'visible' && !Gfx.contextLost) {
+          Gfx.slowWins = Gfx.fps < 28 ? Gfx.slowWins + 1 : 0;
+          if (Gfx.slowWins >= 3 && Gfx.level !== 'PERFORMANCE') {
+            Gfx.slowWins = 0;
+            Gfx.autoNote = 'lowered for smooth play';
+            applyGfx(Gfx.level === 'HIGH' ? 'BALANCED' : 'PERFORMANCE');
+          }
+        }
+      }
+    }
+    // a full-screen menu or panel hides most of the board: lighter levels draw it less often then
+    function boardMostlyHidden() {
+      return ['splash-screen', 'setup-modal', 'settings-modal', 'about-modal', 'news-modal', 'install-modal', 'feedback-modal', 'online-quick-modal']
+        .some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden') && el.style.display !== 'none'; })
+        || (typeof ProductFX !== 'undefined' && ProductFX.active);
+    }
+    const __animateV97 = animate;
+    animate = function (now = performance.now()) {
+      gfxFrame(now);
+      Gfx.frameNo++;
+      const L = GFX_LEVELS[Gfx.level] || GFX_LEVELS.HIGH;
+      // lighter levels: the ocean waves move less often (they are recalculated on the processor every frame)
+      let oceanHold = null;
+      if (L.ocean !== 1 && typeof oceanMesh !== 'undefined' && oceanMesh && (L.ocean === 0 || Gfx.frameNo % L.ocean)) { oceanHold = oceanBaseZ; oceanBaseZ = null; }
+      const skip = L.idleSkip && !StoryCinema.active && boardMostlyHidden() && (Gfx.frameNo % L.idleSkip);
+      if (skip) {
+        const r = renderer; renderer = null;               // run the game's frame logic but skip drawing this frame
+        try { __animateV97Inner(now); } finally { renderer = r; if (oceanHold) oceanBaseZ = oceanHold; }
+        return;
+      }
+      const t0 = performance.now();
+      try { __animateV97Inner(now); } finally { if (oceanHold) oceanBaseZ = oceanHold; }
+      Gfx.frameMs = Gfx.frameMs * 0.9 + (performance.now() - t0) * 0.1;
+    };
+    // the original loop schedules itself through requestAnimationFrame(animate), which now calls this wrapper
+    function __animateV97Inner(now) { return __animateV97(now); }
+
+    /* ---------- viewport: no board jump when the address bar shows or hides ---------- */
+    function onViewportResizeV97() {
+      const wrap = document.getElementById('canvas-wrap');
+      if (!wrap || typeof renderer === 'undefined' || !renderer || !camera) return;
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      if (renderer.__w === w && renderer.__h === h) return;
+      renderer.__w = w; renderer.__h = h;
+      camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      if (typeof DiceSwipe !== 'undefined' && DiceSwipe.active) try { resizeSwipeCanvas(); } catch (e) {}
+    }
+    function setAppHeightVar() {
+      const vv = window.visualViewport;
+      document.documentElement.style.setProperty('--app-h', `${Math.round(vv ? vv.height : window.innerHeight)}px`);
+    }
+
+    /* ---------- fullscreen on iPhone: Focus view plus the Home Screen tip ---------- */
+    const Immersive = { on: false };
+    function setImmersive(on) {
+      Immersive.on = !!on;
+      document.body.classList.toggle('ob-immersive', Immersive.on);
+      try { if (Immersive.on) { LB.collapsed = true; document.getElementById('leaderboard').classList.add('lb-collapsed'); } } catch (e) {}
+      try { positionLeaderboard(); } catch (e) {}
+      updateFullscreenBtn();
+    }
+    function hideImmersiveTip() { document.getElementById('immersive-tip').classList.add('hidden'); }
+    const __enterFullscreenV97 = enterFullscreen;
+    enterFullscreen = async function () {
+      if (hasFullscreenApi()) {
+        const ok = await __enterFullscreenV97.apply(this, arguments);
+        if (ok) return true;
+      }
+      if (isStandaloneApp()) return true;     // opened from the Home Screen: already full screen
+      setImmersive(true);
+      document.getElementById('immersive-tip').classList.remove('hidden');
+      return true;
+    };
+    toggleFullscreen = async function () {
+      if (isFullscreen()) {
+        try { if (document.exitFullscreen) await document.exitFullscreen(); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (e) {}
+      } else if (Immersive.on) {
+        setImmersive(false); hideImmersiveTip();
+      } else {
+        await enterFullscreen();
+      }
+      setTimeout(updateFullscreenBtn, 200);
+    };
+    const __isFullscreenV97 = isFullscreen;
+    updateFullscreenBtn = function () {
+      const b = document.getElementById('btn-fullscreen');
+      const on = __isFullscreenV97() || Immersive.on;
+      if (b) b.textContent = on ? '⛶ Exit Full' : (hasFullscreenApi() || isStandaloneApp() ? '⛶ Fullscreen' : '⛶ Focus view');
+    };
+
+    /* ---------- Install Game on iPhone and iPad ---------- */
+    const __openInstallHelpV97 = openInstallHelp;
+    openInstallHelp = function () {
+      const macSafari = !Platform.ios && Platform.engine === 'WebKit' && Platform.browser === 'Safari';
+      if ((!Platform.ios && !macSafari) || location.protocol === 'file:') return __openInstallHelpV97.apply(this, arguments);
+      const m = document.getElementById('install-modal');
+      let steps;
+      if (macSafari) steps = [
+        'In Safari, open the <b>File</b> menu (or the <b>Share</b> button <b>⬆️</b>).',
+        'Choose <b>Add to Dock</b>, then click <b>Add</b>.',
+        'OrganoBoard then opens in its own window from the Dock.'
+      ];
+      else if (Platform.browser === 'Safari') steps = [
+        'Tap the <b>Share</b> button <b>⬆️</b>. In Safari it is in the bottom bar (on iPad, at the top), or inside the <b>⋯</b> menu.',
+        'Scroll down and tap <b>Add to Home Screen</b>.',
+        'If you see <b>Open as Web App</b>, keep it switched on.',
+        'Tap <b>Add</b>. Open OrganoBoard from your Home Screen for full screen.'
+      ];
+      else steps = [
+        `In ${Platform.browser}, tap the <b>Share</b> button <b>⬆️</b> in the address bar, or open the <b>⋯</b> menu and choose <b>Share</b>.`,
+        'Tap <b>Add to Home Screen</b>. If it is not in the list, open this page in Safari and add it from there.',
+        'If you see <b>Open as Web App</b>, keep it switched on, then tap <b>Add</b>.',
+        'Open OrganoBoard from your Home Screen for full screen.'
+      ];
+      document.getElementById('install-steps').innerHTML = steps.map((t, i) => `<li><span class="inst-num">${i + 1}</span><span>${t}</span></li>`).join('');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    };
+    // the browser install event never fires on iPhone, so the button always opens the steps there
+    const __installAppV97 = installApp;
+    installApp = function () { if (Platform.ios || (Platform.engine === 'WebKit' && Platform.browser === 'Safari')) { openInstallHelp(); return; } return __installAppV97.apply(this, arguments); };
+
+    /* ---------- touch: pinch to zoom the board, no page zoom or pull-to-refresh ---------- */
+    const Pinch = { pts: new Map(), startDist: 0, startRadius: 0, active: false };
+    function initTouchV97() {
+      const wrap = document.getElementById('canvas-wrap');
+      if (wrap) {
+        wrap.addEventListener('pointerdown', e => {
+          if (e.pointerType !== 'touch') return;
+          Pinch.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (Pinch.pts.size === 2 && !StoryCinema.active && !DiceSwipe.active) {
+            const [a, b] = [...Pinch.pts.values()];
+            Pinch.startDist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+            Pinch.startRadius = camRig.targetRadius; Pinch.active = true;
+            camRig.dragging = false; camRig.dragMoved = true; wrap.classList.remove('grabbing');
+          }
+        });
+        window.addEventListener('pointermove', e => {
+          if (!Pinch.pts.has(e.pointerId)) return;
+          Pinch.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (Pinch.active && Pinch.pts.size >= 2) {
+            const [a, b] = [...Pinch.pts.values()];
+            const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+            camRig.targetRadius = THREE.MathUtils.clamp(Pinch.startRadius * Pinch.startDist / d, 8.5, 34);
+            camRig.dragging = false;
+          }
+        });
+        const end = e => { Pinch.pts.delete(e.pointerId); if (Pinch.pts.size < 2) Pinch.active = false; };
+        window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+      }
+      // Safari ignores "no zoom" in the viewport tag: stop pinch and double-tap page zoom here instead
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+    }
+
+    /* ---------- audio and microphone on iOS: resume after the app comes back ---------- */
+    function resumeAllAudio() {
+      try { if (AudioEngine.ctx && AudioEngine.ctx.state !== 'running') AudioEngine.ctx.resume(); } catch (e) {}
+      try { if (typeof Voice !== 'undefined' && Voice.ctx && Voice.ctx.state !== 'running') Voice.ctx.resume(); } catch (e) {}
+      try { document.querySelectorAll('#voice-audio audio').forEach(a => { if (a.paused) { const p = a.play(); if (p && p.catch) p.catch(() => {}); } }); } catch (e) {}
+    }
+    async function recoverMicV97() {
+      if (typeof Voice === 'undefined' || !Voice.joined || Voice.listenOnly || !Voice.micTrack) return;
+      if (Voice.micTrack.readyState !== 'ended') return;
+      try {
+        const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+        const track = mic.getAudioTracks()[0];
+        if (!track) return;
+        Object.values(Voice.calls).forEach(rec => {
+          const pc = rec && rec.call && rec.call.peerConnection;
+          if (!pc) return;
+          pc.getSenders().filter(s => s.track === null || (s.track && s.track.kind === 'audio')).forEach(s => { try { s.replaceTrack(track); } catch (e) {} });
+        });
+        Voice.stream = mic; Voice.micTrack = track;
+        try { const ctx = voiceCtx(); const an = ctx.createAnalyser(); an.fftSize = 512; ctx.createMediaStreamSource(mic).connect(an); Voice.localAnalyser = an; } catch (e) {}
+        applyMicState();
+        showToast('🎙️ Microphone back on', '#34d399', 1800);
+      } catch (e) {
+        showToast('🎙️ Tap 🎙️ Voice to turn your microphone back on.', '#fbbf24', 3200);
+      }
+    }
+    function initAudioV97() {
+      // iOS counts a finished tap (touchend), not a touch start, as permission to play sound
+      const unlock = () => {
+        resumeAllAudio();
+        try { if (typeof StoryCinema !== 'undefined' && StoryCinema.active) unlockStoryAudio(); } catch (e) {}
+      };
+      document.addEventListener('touchend', unlock, { passive: true, capture: true });
+      document.addEventListener('click', unlock, { passive: true, capture: true });
+      const back = () => { if (document.visibilityState === 'visible') { resumeAllAudio(); setTimeout(recoverMicV97, 400); } };
+      document.addEventListener('visibilitychange', back);
+      window.addEventListener('pageshow', back);
+      window.addEventListener('focus', resumeAllAudio);
+    }
+
+    /* ---------- WebGL: survive a lost context (iOS frees GPU memory in the background) ---------- */
+    function initWebglWatchV97() {
+      if (typeof renderer === 'undefined' || !renderer) return;
+      const c = renderer.domElement;
+      c.addEventListener('webglcontextlost', e => {
+        e.preventDefault(); Gfx.contextLost = true; (window.__obErrors || []).push('WebGL context lost');
+        setTimeout(() => { if (Gfx.contextLost) showToast('🖥️ The 3D board is reloading. If it stays blank, reload the page.', '#fbbf24', 4200); }, 3500);
+      }, false);
+      c.addEventListener('webglcontextrestored', () => {
+        Gfx.contextLost = false;
+        try { for (let i = 0; i < 30; i++) refreshTileVisual(i); } catch (e) {}
+        applyGfx(Gfx.level);
+      }, false);
+    }
+
+    /* ---------- diagnostics: ?debug=1 or Settings ---------- */
+    const Diag = { on: false, timer: 0, glInfo: null };
+    function glInfo() {
+      if (Diag.glInfo) return Diag.glInfo;
+      const out = { version: 'none', gpu: '?', maxTex: '?' };
+      try {
+        const gl = renderer && renderer.getContext();
+        if (gl) {
+          out.version = (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) ? 'WebGL 2' : 'WebGL 1';
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          out.gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+          out.maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+        }
+      } catch (e) {}
+      return (Diag.glInfo = out);
+    }
+    function safeAreaInsets() {
+      let p = document.getElementById('diag-sa');
+      if (!p) { p = document.createElement('div'); p.id = 'diag-sa'; p.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.appendChild(p); }
+      const s = getComputedStyle(p);
+      return [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(v => parseInt(v) || 0).join('/');
+    }
+    function diagnosticsText() {
+      const vv = window.visualViewport, g = glInfo();
+      const info = renderer ? renderer.info : null;
+      const lines = [
+        `OrganoBoard v${typeof OB_VERSION !== 'undefined' ? OB_VERSION : '?'}  ${new Date().toTimeString().slice(0, 8)}`,
+        `FPS ${Gfx.fps}  frame ${Gfx.frameMs.toFixed(1)} ms`,
+        `Graphics ${Gfx.mode === 'AUTO' ? 'Auto → ' : ''}${Gfx.level}  pixel ratio ${renderer ? renderer.getPixelRatio() : '-'}  shadows ${renderer ? (renderer.shadowMap.enabled ? 'on' : 'off') : '-'}`,
+        `Canvas ${renderer ? renderer.domElement.width + 'x' + renderer.domElement.height : '-'}  draw calls ${info ? info.render.calls : '-'}  triangles ${info ? info.render.triangles : '-'}`,
+        `Textures ${info ? info.memory.textures : '-'}  geometries ${info ? info.memory.geometries : '-'}${performance.memory ? '  JS heap ' + Math.round(performance.memory.usedJSHeapSize / 1048576) + ' MB' : ''}`,
+        `Viewport ${innerWidth}x${innerHeight}  visual ${vv ? Math.round(vv.width) + 'x' + Math.round(vv.height) : '-'}  screen ${screen.width}x${screen.height}  DPR ${devicePixelRatio}`,
+        `Safe area T/R/B/L ${safeAreaInsets()}  ${innerWidth > innerHeight ? 'landscape' : 'portrait'}`,
+        `Mode ${isStandaloneApp() ? 'installed app (standalone)' : 'browser tab'}  fullscreen ${isFullscreen() ? 'yes' : Immersive.on ? 'Focus view' : 'no'}${hasFullscreenApi() ? '' : ' (no Fullscreen API)'}`,
+        `Engine ${Platform.engine}  browser ${Platform.browser}${Platform.ios ? (Platform.ipad ? ' on iPad' : ' on iPhone') : Platform.android ? ' on Android' : ''}`,
+        `WebGL ${Gfx.contextLost ? 'LOST' : g.version}  GPU ${String(g.gpu).slice(0, 60)}  max texture ${g.maxTex}`,
+        `Sound ${AudioEngine.ctx ? AudioEngine.ctx.state : 'not started'}  voice ${typeof Voice !== 'undefined' && Voice.joined ? (Voice.listenOnly ? 'listening' : 'mic ' + (Voice.micTrack ? Voice.micTrack.readyState : '-')) : 'off'}  online ${NetGame.mode}`,
+        `Errors (${(window.__obErrors || []).length}):`
+      ];
+      const errs = (window.__obErrors || []).concat(window.__oobgErrors || []).slice(-5);
+      return lines.join('\n') + (errs.length ? '\n' + errs.join('\n') : ' none');
+    }
+    function renderDiagnostics() {
+      const t = document.getElementById('diag-text');
+      if (!t) return;
+      const txt = diagnosticsText();
+      const parts = txt.split('\nErrors');
+      t.innerHTML = '';
+      t.appendChild(document.createTextNode(parts[0] + '\n'));
+      const er = document.createElement('span'); er.className = (window.__obErrors || []).length ? 'dg-err' : ''; er.textContent = 'Errors' + (parts[1] || '');
+      t.appendChild(er);
+    }
+    function setDiagnostics(on) {
+      Diag.on = !!on;
+      try { localStorage.setItem('oobg2027-diag', Diag.on ? '1' : '0'); } catch (e) {}
+      document.getElementById('diag-panel').classList.toggle('hidden', !Diag.on);
+      const cb = document.getElementById('set-diag'); if (cb) cb.checked = Diag.on;
+      clearInterval(Diag.timer);
+      if (Diag.on) { renderDiagnostics(); Diag.timer = setInterval(renderDiagnostics, 600); }
+    }
+    function copyDiagnostics() {
+      const txt = diagnosticsText() + '\nUA ' + navigator.userAgent;
+      const done = () => showToast('📋 Diagnostics copied. Paste it in a message.', '#34d399', 2400);
+      try { navigator.clipboard.writeText(txt).then(done, () => fallback()); } catch (e) { fallback(); }
+      function fallback() { const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
+    }
+    const __refreshSettingsV97 = refreshSettings;
+    refreshSettings = function () {
+      __refreshSettingsV97.apply(this, arguments);
+      refreshGfxSettings();
+      const cb = document.getElementById('set-diag'); if (cb) cb.checked = Diag.on;
+      const fs = document.getElementById('set-fs-label');
+      if (fs && !hasFullscreenApi() && !isStandaloneApp()) {
+        fs.textContent = Immersive.on ? 'Exit Focus View' : 'Focus View';
+        const sm = fs.parentElement && fs.parentElement.querySelector('small');
+        if (sm) sm.textContent = 'Hide the side panels for a bigger board. For full screen, add the game to your Home Screen.';
+      }
+    };
+
+    function initV97() {
+      setAppHeightVar();
+      if (window.visualViewport) { visualViewport.addEventListener('resize', setAppHeightVar); visualViewport.addEventListener('scroll', setAppHeightVar); }
+      window.addEventListener('resize', onViewportResizeV97);
+      window.addEventListener('orientationchange', () => { setTimeout(() => { setAppHeightVar(); onViewportResizeV97(); try { checkOrientation(); } catch (e) {} }, 350); });
+      if (renderer) { const w = document.getElementById('canvas-wrap'); renderer.__w = w.clientWidth; renderer.__h = w.clientHeight; }
+      applyGfx(Gfx.mode === 'AUTO' ? autoStartLevel() : Gfx.mode);
+      initTouchV97();
+      initAudioV97();
+      initWebglWatchV97();
+      updateFullscreenBtn();
+      if (isStandaloneApp()) {     // opened from the Home Screen: it is already full screen
+        const fb = document.getElementById('btn-fullscreen'); if (fb) fb.style.display = 'none';
+        const fr = document.getElementById('set-fullscreen'); if (fr) fr.style.display = 'none';
+      }
+      if (!hasFullscreenApi()) {
+        const hint = document.getElementById('rotate-hint');
+        if (hint) hint.textContent = 'The board is easier to see in landscape. Turn your phone sideways. For full screen, add OrganoBoard to your Home Screen.';
+        const btn = document.querySelector('#rotate-overlay .ro-btn');
+        if (btn && !isStandaloneApp()) { btn.textContent = '📲 Add to Home Screen'; btn.onclick = () => openInstallHelp(); }
+        else if (btn) btn.style.display = 'none';
+      }
+      let dbg = false;
+      try { const q = new URLSearchParams(location.search).get('debug'); dbg = q === '1' || (q !== '0' && localStorage.getItem('oobg2027-diag') === '1'); } catch (e) {}
+      if (dbg) setDiagnostics(true);
+    }
 
     // Safely inject Online Multiplayer button onto Splash Screen & check ?room=XXXX invite URL
     function initOnlineSplashAndParams() {
