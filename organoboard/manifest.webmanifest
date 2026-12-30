@@ -2,7 +2,7 @@
   "id": "./",
   "name": "OHSEM OrganoBoard 3D",
   "short_name": "OrganoBoard",
-  "description": "The organic chemistry board game: collect cards, build reactions and win Product Trophies.",
+  "description": "The organic chemistry board game: collect cards, build reactions and win Product Trophies. Developed by the Department of Chemistry and Biology, Centre for Defence Foundation Studies, National Defence University of Malaysia, 2026.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
