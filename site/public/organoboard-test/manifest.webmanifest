@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "OHSEM OrganoBoard 3D (Test)",
+  "short_name": "OrganoBoard Test",
+  "description": "The organic chemistry board game: collect cards, build reactions and win Product Trophies. Developed by the Department of Chemistry and Biology, Centre for Defence Foundation Studies, National Defence University of Malaysia, 2026.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#0b1124",
+  "theme_color": "#0f172a",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
